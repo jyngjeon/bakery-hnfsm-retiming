@@ -1,0 +1,14 @@
+g,orig_group,batch,p,product_name,s,stage_name,ST,CT,PT,assigned_k,assigned_l,assigned_resource
+1,1,1,1,P1,1,Preparation,0,9,9,,1.0,E1 (l=1)
+1,1,1,1,P1,2,Kneading,9,27,18,1.0,,Kneader (k=1)
+1,1,1,1,P1,3,Dividing,27,36,9,,1.0,E1 (l=1)
+1,1,1,1,P1,4,Dough rest,36,61,25,,,NONE
+1,1,1,2,P2,1,Dividing,36,46,10,,1.0,E1 (l=1)
+1,1,1,2,P2,2,Dough rest,46,76,30,,,NONE
+1,1,1,1,P1,5,Baking,61,103,42,2.0,,Oven (k=2)
+1,1,1,2,P2,3,Proofing,76,156,80,,,NONE
+1,1,1,1,P1,6,Cooling,103,128,25,,,NONE
+1,1,1,1,P1,7,Packaging,128,132,4,,1.0,E1 (l=1)
+1,1,1,2,P2,4,Baking,156,201,45,2.0,,Oven (k=2)
+1,1,1,2,P2,5,Cooling,201,237,36,,,NONE
+1,1,1,2,P2,6,Packaging,237,244,7,,1.0,E1 (l=1)

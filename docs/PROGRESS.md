@@ -237,3 +237,13 @@ OIDT는 구획별 합집합 정의 기준이다.
   - Random infeasible 비율 `0.0%` (`0 / 150,000`). Feasible 해의 중앙값은 `(1278, 3313)`으로 단일 표본이 원래 순서 `(1202, 2409)`를 지배할 확률은 `0.62%`에 그치나, 누적 pooled front `(995, 2989) … (1174, 1525)`은 원래 순서를 지배한다.
   - 300세대(15,000회) 비교에서 **Random pooled front 11개 해 전부가 NSGA-II front에 지배(`11/11`)**되고, NSGA-II는 하나도 지배되지 않는다(`0/7`).
   - 모든 지표에서 **NSGA-II가 Random보다 유의하게 우수**하다(seed 1–10 Wilcoxon 양측 검정): RHA `90.44` vs `60.26` (`p = 0.00195`), DPF_raw `90.7` vs `362.7`분 (`p = 0.00195`), min_makespan `986.5` vs `1047.0` (`p = 0.00391`), min_oidt `1330.0` vs `1739.5` (`p = 0.00195`).
+
+## 12. Gantt chart 대조 및 BK50 최소 OIDT 1208 원인 확인 (2026-12-02)
+
+- 코드·스크립트: `src/bakery/gantt.py`, `tests/test_gantt.py`(전체 22개 테스트 통과), `experiments/stage2-gantt-audit.py`, 결과 `results/stage2-gantt-audit/`(`summary.json`, `schedules/*.csv`, `figures/*.png`, `bk50-9vs10-compartments.csv`), 보기 `notebooks/stage2-gantt.ipynb`.
+- **Gantt oven idle 구간과 OIDT 대조**: Table 1 예제(`244, 53`), BK15 원래 순서(`519, 273`)·E1(`471, 119`)·E2(`491, 74`), BK50 원래 순서(`1202, 2409`)·seed 1 최소 OIDT(`1056, 1243`)·전체 최소 OIDT(`1022, 1208`) 모두 `verify_schedule` PASS이며, 각 오븐 구획의 idle gap 구간 길이 합이 `oidt_union`과 정확히 일치함을 확인했다.
+  - 특히 BK15 E2 `(491, 74)`에서는 `Oven A1`의 co-baking 중복 시간 `86`분이 M2에서 이중 차감되어 `oidt_m2 = -12`가 되는 현상을 Gantt 상에서 직접 확인했다.
+- **BK50 최소 OIDT 1208(< 논문 E2 1243) 원인 분석**:
+  1. **OIDT 정의 (`union` vs `M2`)**: `1208`은 구획별 점유구간 합집합(`union`) 기준이다. 동일 스케줄에 논문 식 M2를 그대로 적용하면 `co-bake overlap = 1059`분이 이중 차감되어 **`oidt_m2 = 149`**로 한 자릿수 규모까지 떨어진다. 따라서 논문 E2 `1243`은 무제한 중첩 기준 M2가 아니라 합집합 기준과 같은 스케일이다.
+  2. **오븐 구획 수 (9 vs 10, Oven 7 누락)**: `1208` 순서(`seed 8`)에 누락된 10번째 구획(`Oven 7`, `Oven B`)을 복원해 디코딩해도 결과는 `(1022, 1208)`로 동일하다(`Oven 6` 2건, `Oven 8` 3건으로 여유가 있어 5번째 구획으로 넘치지 않기 때문). 반면 `iter=300` front 73개 순서 중 22개(예: `seed 1`의 `(1056, 1243)`)에서는 10구획일 때 greedy `first_fit`이 5번째 구획(`Oven 7`)에 그룹을 먼저 배치해 오히려 긴 유휴구간이 생기며 `(1136, 2503)`으로 악화되었다.
+  3. **seed 수 및 makespan 트레이드오프**: 논문 R1 프로토콜(1 run, `seed 1`)에서의 최소 OIDT는 **`1243`**(`(1056, 1243)`)으로 논문 E2와 같다. `1208`은 10개 seed 중 `seed 8` 한 곳에서만 나왔으며, `makespan = 1022`로 논문 E2(`995`)보다 27분 길어 더 높은 makespan을 감수하고 OIDT를 35분 줄인 트레이드오프 해다(10개 seed 최소 OIDT 중앙값 `1330.0`).

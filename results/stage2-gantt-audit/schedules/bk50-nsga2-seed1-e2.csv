@@ -1,0 +1,680 @@
+g,orig_group,batch,p,product_name,s,stage_name,ST,CT,PT,assigned_k,assigned_l,assigned_resource
+10,10,1,1,Small bread,1,Preparation,0,6,6,,1.0,Emp1 (l=1)
+22,22,1,1,Small-round bread p-i,1,Preparation,0,3,3,,3.0,Emp3 (l=3)
+32,32,1,1,Wholemeal sourdough,1,Preparation,0,5,5,,2.0,Emp2 (l=2)
+1,1,1,1,Pastry type I,1,Discharge refrigerator,3,5,2,,3.0,Emp3 (l=3)
+22,22,1,1,Small-round bread p-i,2,Kneading,3,16,13,2.0,,Kneader 2 (k=2)
+1,1,1,1,Pastry type I,2,Baking,5,56,51,21.0,,Oven 9 (k=21)
+2,2,1,1,Pita,1,Discharge refrigerator,5,7,2,,3.0,Emp3 (l=3)
+32,32,1,1,Wholemeal sourdough,2,Kneading,5,15,10,1.0,,Kneader 1 (k=1)
+38,38,1,1,Sunflower seed bread,1,Preparation,5,21,16,,2.0,Emp2 (l=2)
+10,10,1,1,Small bread,2,Kneading,6,21,15,3.0,,Kneader 3 (k=3)
+2,2,1,1,Pita,2,Dividing,7,10,3,5.0,,Divider 2 (k=5)
+2,2,1,1,Pita,3,Shaping,10,20,10,9.0,,Rolling Machine (k=9)
+3,3,1,1,layer cake,1,Discharge refrigerator,10,12,2,,3.0,Emp3 (l=3)
+60,35,2,1,Bread 2057,1,Preparation,11,16,5,,1.0,Emp1 (l=1)
+3,3,1,1,layer cake,2,Dividing,12,21,9,,3.0,Emp3 (l=3)
+32,32,1,1,Wholemeal sourdough,3,Proofing,15,315,300,,,NONE
+22,22,1,1,Small-round bread p-i,3,Dividing,16,26,10,5.0,,Divider 2 (k=5)
+60,35,2,1,Bread 2057,2,Kneading,16,44,28,2.0,,Kneader 2 (k=2)
+2,2,1,1,Pita,4,Proofing,20,110,90,,,NONE
+3,3,1,1,layer cake,3,Decoration,21,41,20,,2.0,Emp2 (l=2)
+10,10,1,1,Small bread,3,Shaping,21,40,19,13.0,,Shaper (k=13)
+38,38,1,1,Sunflower seed bread,2,Kneading,21,50,29,3.0,,Kneader 3 (k=3)
+57,27,2,1,Bread 8020,1,Preparation,24,34,10,,1.0,Emp1 (l=1)
+22,22,1,1,Small-round bread p-i,4,forming and shaping,26,146,120,,3.0,Emp3 (l=3)
+57,27,2,1,Bread 8020,2,Kneading,34,49,15,1.0,,Kneader 1 (k=1)
+10,10,1,1,Small bread,4,Dough rest,40,85,45,,,NONE
+60,35,2,1,Bread 2057,3,Dividing,44,54,10,5.0,,Divider 2 (k=5)
+16,16,1,1,Bread 1000g,1,Preparation,47,50,3,,1.0,Emp1 (l=1)
+57,27,2,1,Bread 8020,3,Dividing,49,57,8,4.0,,Divider 1 (k=4)
+16,16,1,1,Bread 1000g,2,Kneading,50,64,14,3.0,,Kneader 3 (k=3)
+38,38,1,1,Sunflower seed bread,3,Kneading discharge,50,56,6,,1.0,Emp1 (l=1)
+33,33,1,1,Wholemeal bread dough,1,Preparation,54,64,10,,2.0,Emp2 (l=2)
+60,35,2,1,Bread 2057,4,Dough rest,54,84,30,,,NONE
+1,1,1,1,Pastry type I,3,Refining,56,58,2,,1.0,Emp1 (l=1)
+38,38,1,1,Sunflower seed bread,4,Dough rest,56,96,40,,,NONE
+57,27,2,1,Bread 8020,4,Dough rest,57,83,26,,,NONE
+1,1,1,1,Pastry type I,4,Transfer to freezer,58,59,1,,1.0,Emp1 (l=1)
+58,34,2,1,Bread 2055,1,Preparation,59,62,3,,1.0,Emp1 (l=1)
+58,34,2,1,Bread 2055,2,Kneading,62,94,32,2.0,,Kneader 2 (k=2)
+16,16,1,1,Bread 1000g,3,Dividing,64,99,35,4.0,,Divider 1 (k=4)
+33,33,1,1,Wholemeal bread dough,2,Kneading,64,77,13,3.0,,Kneader 3 (k=3)
+36,36,1,1,Brioche,1,Preparation,64,72,8,,2.0,Emp2 (l=2)
+54,20,2,1,Seed bread II,1,Preparation,69,77,8,,1.0,Emp1 (l=1)
+36,36,1,1,Brioche,2,Kneading,72,96,24,1.0,,Kneader 1 (k=1)
+33,33,1,1,Wholemeal bread dough,3,Dividing,77,86,9,5.0,,Divider 2 (k=5)
+54,20,2,1,Seed bread II,2,Kneading,77,85,8,3.0,,Kneader 3 (k=3)
+57,27,2,1,Bread 8020,5,Shaping,83,96,13,13.0,,Shaper (k=13)
+60,35,2,1,Bread 2057,5,Shaping,84,89,5,,2.0,Emp2 (l=2)
+6,6,1,1,Pastry dough,1,Preparation,85,90,5,3.0,,Kneader 3 (k=3)
+10,10,1,1,Small bread,5,Refining,85,95,10,,1.0,Emp1 (l=1)
+54,20,2,1,Seed bread II,3,Dough rest,85,108,23,,,NONE
+33,33,1,1,Wholemeal bread dough,4,Dough rest,86,126,40,,,NONE
+12,12,1,1,Rye bread,1,Preparation,89,94,5,,2.0,Emp2 (l=2)
+60,35,2,1,Bread 2057,6,Proofing,89,139,50,,,NONE
+6,6,1,1,Pastry dough,2,Kneading 1,90,106,16,3.0,,Kneader 3 (k=3)
+12,12,1,1,Rye bread,2,Kneading,94,112,18,2.0,,Kneader 2 (k=2)
+58,34,2,1,Bread 2055,3,Dividing,94,100,6,5.0,,Divider 2 (k=5)
+10,10,1,1,Small bread,6,Proofing,95,155,60,,,NONE
+36,36,1,1,Brioche,3,Discharge kneading,96,98,2,,2.0,Emp2 (l=2)
+38,38,1,1,Sunflower seed bread,5,Shaping,96,119,23,,1.0,Emp1 (l=1)
+57,27,2,1,Bread 8020,6,Refrigeration,96,146,50,,,NONE
+36,36,1,1,Brioche,4,Dough rest,98,138,40,,,NONE
+16,16,1,1,Bread 1000g,4,Dough rest,99,134,35,,,NONE
+58,34,2,1,Bread 2055,4,Dough rest,100,130,30,,,NONE
+46,9,3,1,Mix bread 1000g,1,Preparation,102,106,4,,2.0,Emp2 (l=2)
+6,6,1,1,Pastry dough,3,Dividing,106,110,4,,2.0,Emp2 (l=2)
+46,9,3,1,Mix bread 1000g,2,Kneading,106,115,9,3.0,,Kneader 3 (k=3)
+54,20,2,1,Seed bread II,4,Shaping,108,118,10,13.0,,Shaper (k=13)
+2,2,1,1,Pita,5,Baking,110,137,27,21.0,,Oven 9 (k=21)
+6,6,1,1,Pastry dough,4,Rolling,110,132,22,9.0,,Rolling Machine (k=9)
+12,12,1,1,Rye bread,3,Dividing,112,118,6,4.0,,Divider 1 (k=4)
+49,15,2,1,Bread 500g,1,Preparation,112,115,3,,2.0,Emp2 (l=2)
+46,9,3,1,Mix bread 1000g,3,Dividing,115,120,5,5.0,,Divider 2 (k=5)
+49,15,2,1,Bread 500g,2,Kneading,115,129,14,3.0,,Kneader 3 (k=3)
+12,12,1,1,Rye bread,4,Dough rest,118,173,55,,,NONE
+54,20,2,1,Seed bread II,5,Proofing,118,183,65,,,NONE
+38,38,1,1,Sunflower seed bread,6,Refining,119,124,5,,1.0,Emp1 (l=1)
+46,9,3,1,Mix bread 1000g,4,Refining,120,125,5,,2.0,Emp2 (l=2)
+38,38,1,1,Sunflower seed bread,7,Proofing,124,236,112,,,NONE
+46,9,3,1,Mix bread 1000g,5,Proofing,125,185,60,,,NONE
+33,33,1,1,Wholemeal bread dough,5,Shaping,126,138,12,,2.0,Emp2 (l=2)
+49,15,2,1,Bread 500g,3,Dividing,129,164,35,4.0,,Divider 1 (k=4)
+58,34,2,1,Bread 2055,5,Shaping,130,134,4,,1.0,Emp1 (l=1)
+6,6,1,1,Pastry dough,5,Freezing 1,132,167,35,,,NONE
+16,16,1,1,Bread 1000g,5,Load baking,134,137,3,,1.0,Emp1 (l=1)
+58,34,2,1,Bread 2055,6,Dough rest,134,164,30,,,NONE
+2,2,1,1,Pita,6,Transfer to cooling room,137,139,2,,1.0,Emp1 (l=1)
+16,16,1,1,Bread 1000g,6,Baking,137,197,60,18.0,,Oven 5 (k=18)
+33,33,1,1,Wholemeal bread dough,6,Proofing,138,248,110,,,NONE
+36,36,1,1,Brioche,5,Shaping,138,168,30,,2.0,Emp2 (l=2)
+60,35,2,1,Bread 2057,7,Baking,139,179,40,19.0,,Oven 6 (k=19)
+22,22,1,1,Small-round bread p-i,5,Proofing,146,206,60,,,NONE
+40,40,1,1,Bread 750g,1,Preparation,146,151,5,,1.0,Emp1 (l=1)
+57,27,2,1,Bread 8020,7,Refining,146,156,10,,3.0,Emp3 (l=3)
+40,40,1,1,Bread 750g,2,Kneading,151,164,13,3.0,,Kneader 3 (k=3)
+10,10,1,2,Small bread -1,1,Load baking,155,157,2,,1.0,Emp1 (l=1)
+44,8,2,1,Bread 2201,1,Preparation,156,162,6,,3.0,Emp3 (l=3)
+57,27,2,1,Bread 8020,8,Proofing,156,251,95,,,NONE
+10,10,1,2,Small bread -1,2,Baking,157,182,25,17.0,,Oven 4 (k=17)
+10,10,1,3,Small bread -2,1,Load baking,157,159,2,,1.0,Emp1 (l=1)
+10,10,1,3,Small bread -2,2,Baking,159,184,25,17.0,,Oven 4 (k=17)
+10,10,1,4,Small bread -3,1,Load baking,159,161,2,,1.0,Emp1 (l=1)
+10,10,1,4,Small bread -3,2,Baking,161,186,25,17.0,,Oven 4 (k=17)
+62,40,2,1,Bread 750g,1,Preparation,161,166,5,,1.0,Emp1 (l=1)
+44,8,2,1,Bread 2201,2,Kneading 1,162,174,12,1.0,,Kneader 1 (k=1)
+40,40,1,1,Bread 750g,3,Dividing,164,179,15,4.0,,Divider 1 (k=4)
+49,15,2,1,Bread 500g,4,Dough rest,164,199,35,,,NONE
+58,34,2,1,Bread 2055,7,Shaping,164,168,4,,3.0,Emp3 (l=3)
+62,40,2,1,Bread 750g,2,Kneading,166,179,13,3.0,,Kneader 3 (k=3)
+6,6,1,1,Pastry dough,6,Rolling,167,208,41,9.0,,Rolling Machine (k=9)
+36,36,1,1,Brioche,6,Proofing,168,258,90,,,NONE
+58,34,2,1,Bread 2055,8,Dough rest,168,198,30,,,NONE
+30,30,1,1,Sourdough,1,Preparation,169,179,10,,1.0,Emp1 (l=1)
+24,24,1,1,Bread with potatoes,1,Preparation,170,180,10,,2.0,Emp2 (l=2)
+12,12,1,1,Rye bread,5,Shaping,173,185,12,13.0,,Shaper (k=13)
+44,8,2,1,Bread 2201,3,Dough rest,174,224,50,,,NONE
+17,17,1,1,Flat bread,1,Preparation,179,191,12,,3.0,Emp3 (l=3)
+30,30,1,1,Sourdough,2,Kneading,179,195,16,3.0,,Kneader 3 (k=3)
+40,40,1,1,Bread 750g,4,Dough rest,179,209,30,,,NONE
+60,35,2,1,Bread 2057,8,Cooling,179,239,60,,,NONE
+62,40,2,1,Bread 750g,3,Dividing,179,194,15,4.0,,Divider 1 (k=4)
+24,24,1,1,Bread with potatoes,2,Kneader,180,197,17,2.0,,Kneader 2 (k=2)
+10,10,1,2,Small bread -1,3,Discharge baking,182,185,3,,1.0,Emp1 (l=1)
+54,20,2,1,Seed bread II,6,Baking,183,228,45,21.0,,Oven 9 (k=21)
+10,10,1,3,Small bread -2,3,Discharge baking,184,187,3,,2.0,Emp2 (l=2)
+12,12,1,1,Rye bread,6,Proofing,185,275,90,,,NONE
+46,9,3,1,Mix bread 1000g,6,Baking,185,240,55,14.0,,Oven 1 (k=14)
+10,10,1,4,Small bread -3,3,Discharge baking,186,189,3,,1.0,Emp1 (l=1)
+20,20,1,1,Seed bread II,1,Preparation,188,196,8,,2.0,Emp2 (l=2)
+17,17,1,1,Flat bread,2,Kneading,191,212,21,1.0,,Kneader 1 (k=1)
+35,35,1,1,Bread 2057,1,Preparation,192,197,5,,1.0,Emp1 (l=1)
+62,40,2,1,Bread 750g,4,Dough rest,194,224,30,,,NONE
+30,30,1,1,Sourdough,3,Discharge kneading,195,199,4,,3.0,Emp3 (l=3)
+20,20,1,1,Seed bread II,2,Kneading,196,204,8,3.0,,Kneader 3 (k=3)
+16,16,1,1,Bread 1000g,7,Discharge baking,197,199,2,,1.0,Emp1 (l=1)
+24,24,1,1,Bread with potatoes,3,Dough rest,197,262,65,,,NONE
+35,35,1,1,Bread 2057,2,Kneading,197,225,28,2.0,,Kneader 2 (k=2)
+58,34,2,1,Bread 2055,9,Dividing,198,219,21,5.0,,Divider 2 (k=5)
+16,16,1,1,Bread 1000g,8,Cooling,199,299,100,,,NONE
+30,30,1,1,Sourdough,4,Dough rest,199,207,8,,,NONE
+49,15,2,1,Bread 500g,5,Load baking,199,202,3,,1.0,Emp1 (l=1)
+49,15,2,1,Bread 500g,6,Baking,202,262,60,19.0,,Oven 6 (k=19)
+20,20,1,1,Seed bread II,3,Dough rest,204,227,23,,,NONE
+22,22,1,1,Small-round bread p-i,6,Load baking,206,209,3,,1.0,Emp1 (l=1)
+30,30,1,1,Sourdough,5,Transfer to long fermentation,207,209,2,,3.0,Emp3 (l=3)
+6,6,1,1,Pastry dough,7,Shaping,208,241,33,,2.0,Emp2 (l=2)
+22,22,1,1,Small-round bread p-i,7,Baking,209,264,55,18.0,,Oven 5 (k=18)
+22,22,1,2,Small-round bread p-ii,1,Load baking,209,212,3,,1.0,Emp1 (l=1)
+40,40,1,2,Bread 750g p-i,1,Load baking,209,212,3,,3.0,Emp3 (l=3)
+17,17,1,1,Flat bread,3,Cutting and forming,212,262,50,23.0,,Cutting and forming machine (k=23)
+22,22,1,2,Small-round bread p-ii,2,Baking,212,267,55,18.0,,Oven 5 (k=18)
+22,22,1,3,Small-round bread p-iii,1,Load baking,212,215,3,,1.0,Emp1 (l=1)
+40,40,1,2,Bread 750g p-i,2,Baking,212,257,45,17.0,,Oven 4 (k=17)
+40,40,1,3,Bread 750g p-ii,1,Load baking,212,215,3,,3.0,Emp3 (l=3)
+22,22,1,3,Small-round bread p-iii,2,Baking,215,270,55,18.0,,Oven 5 (k=18)
+22,22,1,4,Small-round bread p-iV,1,Load baking,215,218,3,,1.0,Emp1 (l=1)
+40,40,1,3,Bread 750g p-ii,2,Baking,215,260,45,17.0,,Oven 4 (k=17)
+55,21,2,1,Long bread,1,Preparation,215,230,15,,3.0,Emp3 (l=3)
+22,22,1,4,Small-round bread p-iV,2,Baking,218,273,55,18.0,,Oven 5 (k=18)
+58,34,2,1,Bread 2055,10,Proofing,219,269,50,,,NONE
+44,8,2,1,Bread 2201,4,Dividing,224,230,6,4.0,,Divider 1 (k=4)
+62,40,2,2,Bread 750g p-i,1,Load baking,224,227,3,,1.0,Emp1 (l=1)
+35,35,1,1,Bread 2057,3,Dividing,225,235,10,5.0,,Divider 2 (k=5)
+20,20,1,1,Seed bread II,4,Shaping,227,237,10,13.0,,Shaper (k=13)
+62,40,2,2,Bread 750g p-i,2,Baking,227,272,45,20.0,,Oven 8 (k=20)
+62,40,2,3,Bread 750g p-ii,1,Load baking,227,230,3,,1.0,Emp1 (l=1)
+44,8,2,1,Bread 2201,5,Shaping,230,236,6,,1.0,Emp1 (l=1)
+55,21,2,1,Long bread,2,Kneading,230,251,21,3.0,,Kneader 3 (k=3)
+62,40,2,3,Bread 750g p-ii,2,Baking,230,275,45,20.0,,Oven 8 (k=20)
+35,35,1,1,Bread 2057,4,Dough rest,235,265,30,,,NONE
+38,38,1,1,Sunflower seed bread,8,Refining,236,241,5,,1.0,Emp1 (l=1)
+44,8,2,1,Bread 2201,6,Proofing,236,316,80,,,NONE
+20,20,1,1,Seed bread II,5,Proofing,237,302,65,,,NONE
+60,35,2,1,Bread 2057,9,Freezing,239,249,10,,,NONE
+46,9,3,1,Mix bread 1000g,7,Transfer to cooling room,240,243,3,,3.0,Emp3 (l=3)
+38,38,1,1,Sunflower seed bread,9,Load baking,241,246,5,,1.0,Emp1 (l=1)
+47,10,2,1,Small bread,1,Preparation,245,251,6,,2.0,Emp2 (l=2)
+38,38,1,1,Sunflower seed bread,10,Baking,246,311,65,21.0,,Oven 9 (k=21)
+33,33,1,1,Wholemeal bread dough,7,Refining,248,258,10,,1.0,Emp1 (l=1)
+60,35,2,1,Bread 2057,10,Packaging,249,254,5,,3.0,Emp3 (l=3)
+47,10,2,1,Small bread,2,Kneading,251,266,15,3.0,,Kneader 3 (k=3)
+55,21,2,1,Long bread,3,Dough rest,251,275,24,,,NONE
+57,27,2,1,Bread 8020,9,Load baking,251,254,3,,2.0,Emp2 (l=2)
+57,27,2,1,Bread 8020,10,Baking,254,306,52,14.0,,Oven 1 (k=14)
+60,35,2,1,Bread 2057,11,Storage,254,256,2,,2.0,Emp2 (l=2)
+40,40,1,2,Bread 750g p-i,3,Discharge baking,257,259,2,,3.0,Emp3 (l=3)
+33,33,1,2,Wholemeal bread p-i,1,Load baking,258,261,3,,1.0,Emp1 (l=1)
+36,36,1,2,Brioche,1,Load baking,258,260,2,,2.0,Emp2 (l=2)
+40,40,1,2,Bread 750g p-i,4,Cooling,259,339,80,,,NONE
+36,36,1,2,Brioche,2,Baking,260,300,40,22.0,,Oven 10 (k=22)
+36,36,1,3,Brioche,1,Load baking,260,262,2,,2.0,Emp2 (l=2)
+40,40,1,3,Bread 750g p-ii,3,Discharge baking,260,262,2,,3.0,Emp3 (l=3)
+33,33,1,2,Wholemeal bread p-i,2,Baking,261,316,55,17.0,,Oven 4 (k=17)
+33,33,1,3,Wholemeal bread p-ii,1,Load baking,261,264,3,,1.0,Emp1 (l=1)
+17,17,1,1,Flat bread,4,Refining,262,265,3,,3.0,Emp3 (l=3)
+24,24,1,1,Bread with potatoes,4,Proofing,262,352,90,,,NONE
+36,36,1,3,Brioche,2,Baking,262,302,40,22.0,,Oven 10 (k=22)
+40,40,1,3,Bread 750g p-ii,4,Cooling,262,342,80,,,NONE
+49,15,2,1,Bread 500g,7,Discharge baking,262,264,2,,2.0,Emp2 (l=2)
+22,22,1,1,Small-round bread p-i,8,Discharge baking,264,265,1,,2.0,Emp2 (l=2)
+33,33,1,3,Wholemeal bread p-ii,2,Baking,264,319,55,17.0,,Oven 4 (k=17)
+33,33,1,4,Wholemeal bread p-iii,1,Load baking,264,267,3,,1.0,Emp1 (l=1)
+49,15,2,1,Bread 500g,8,Cooling,264,364,100,,,NONE
+8,8,1,1,Bread 2201,1,Preparation,265,271,6,,2.0,Emp2 (l=2)
+17,17,1,1,Flat bread,5,Dough rest,265,320,55,,,NONE
+35,35,1,1,Bread 2057,5,Shaping,265,270,5,,3.0,Emp3 (l=3)
+47,10,2,1,Small bread,3,Shaping,266,285,19,13.0,,Shaper (k=13)
+22,22,1,2,Small-round bread p-ii,3,Discharge baking,267,268,1,,1.0,Emp1 (l=1)
+33,33,1,4,Wholemeal bread p-iii,2,Baking,267,322,55,17.0,,Oven 4 (k=17)
+58,34,2,1,Bread 2055,11,Baking,269,303,34,19.0,,Oven 6 (k=19)
+22,22,1,3,Small-round bread p-iii,3,Discharge baking,270,271,1,,1.0,Emp1 (l=1)
+35,35,1,1,Bread 2057,6,Proofing,270,320,50,,,NONE
+8,8,1,1,Bread 2201,2,Kneading 1,271,283,12,1.0,,Kneader 1 (k=1)
+62,40,2,2,Bread 750g p-i,3,Discharge baking,272,274,2,,2.0,Emp2 (l=2)
+22,22,1,4,Small-round bread p-iV,3,Discharge baking,273,274,1,,1.0,Emp1 (l=1)
+62,40,2,2,Bread 750g p-i,4,Cooling,274,354,80,,,NONE
+12,12,1,1,Rye bread,7,Refining,275,280,5,,2.0,Emp2 (l=2)
+43,6,3,1,Pastry dough,1,Preparation,275,280,5,3.0,,Kneader 3 (k=3)
+55,21,2,1,Long bread,4,Shaping,275,320,45,,3.0,Emp3 (l=3)
+62,40,2,3,Bread 750g p-ii,3,Discharge baking,275,277,2,,1.0,Emp1 (l=1)
+62,40,2,3,Bread 750g p-ii,4,Cooling,277,357,80,,,NONE
+12,12,1,1,Rye bread,8,Transfer to freezing,280,282,2,,1.0,Emp1 (l=1)
+27,27,1,1,Bread 8020,1,Preparation,280,290,10,,2.0,Emp2 (l=2)
+43,6,3,1,Pastry dough,2,Kneading 1,280,296,16,3.0,,Kneader 3 (k=3)
+19,19,1,1,Seed bread I,1,Preparation,282,290,8,,1.0,Emp1 (l=1)
+8,8,1,1,Bread 2201,3,Dough rest,283,333,50,,,NONE
+47,10,2,1,Small bread,4,Dough rest,285,330,45,,,NONE
+19,19,1,1,Seed bread I,2,Kneading,290,309,19,2.0,,Kneader 2 (k=2)
+27,27,1,1,Bread 8020,2,Kneading,290,305,15,1.0,,Kneader 1 (k=1)
+9,9,1,1,Mix bread 1000g,1,Preparation,293,297,4,,1.0,Emp1 (l=1)
+43,6,3,1,Pastry dough,3,Dividing,296,300,4,,2.0,Emp2 (l=2)
+9,9,1,1,Mix bread 1000g,2,Kneading,297,306,9,3.0,,Kneader 3 (k=3)
+16,16,1,1,Bread 1000g,9,Packaging,299,309,10,,1.0,Emp1 (l=1)
+36,36,1,2,Brioche,3,Discharge baking,300,302,2,,2.0,Emp2 (l=2)
+43,6,3,1,Pastry dough,4,Rolling,300,322,22,9.0,,Rolling Machine (k=9)
+20,20,1,1,Seed bread II,6,Baking,302,347,45,22.0,,Oven 10 (k=22)
+36,36,1,2,Brioche,4,Cooling,302,392,90,,,NONE
+36,36,1,3,Brioche,3,Discharge baking,302,304,2,,2.0,Emp2 (l=2)
+58,34,2,1,Bread 2055,12,Cooling,303,353,50,,,NONE
+36,36,1,3,Brioche,4,Cooling,304,394,90,,,NONE
+27,27,1,1,Bread 8020,3,Dividing,305,313,8,4.0,,Divider 1 (k=4)
+9,9,1,1,Mix bread 1000g,3,Dividing,306,311,5,5.0,,Divider 2 (k=5)
+57,27,2,1,Bread 8020,11,Discharge baking,306,309,3,,2.0,Emp2 (l=2)
+19,19,1,1,Seed bread I,3,Dough rest,309,322,13,,,NONE
+57,27,2,1,Bread 8020,12,Cooling,309,389,80,,,NONE
+9,9,1,1,Mix bread 1000g,4,Refining,311,316,5,,2.0,Emp2 (l=2)
+38,38,1,1,Sunflower seed bread,11,Discharge baking,311,313,2,,1.0,Emp1 (l=1)
+27,27,1,1,Bread 8020,4,Dough rest,313,339,26,,,NONE
+38,38,1,1,Sunflower seed bread,12,Cooling,313,383,70,,,NONE
+32,32,1,1,Wholemeal sourdough,4,Transfer to storage,315,316,1,,1.0,Emp1 (l=1)
+9,9,1,1,Mix bread 1000g,5,Proofing,316,376,60,,,NONE
+33,33,1,2,Wholemeal bread p-i,3,Discharge baking,316,319,3,,1.0,Emp1 (l=1)
+44,8,2,1,Bread 2201,7,Shaping,316,329,13,,2.0,Emp2 (l=2)
+33,33,1,3,Wholemeal bread p-ii,3,Discharge baking,319,322,3,,1.0,Emp1 (l=1)
+17,17,1,1,Flat bread,6,Load baking,320,324,4,,3.0,Emp3 (l=3)
+35,35,1,1,Bread 2057,7,Baking,320,360,40,18.0,,Oven 5 (k=18)
+55,21,2,1,Long bread,5,Proofing,320,380,60,,,NONE
+19,19,1,1,Seed bread I,4,Shaping,322,332,10,13.0,,Shaper (k=13)
+33,33,1,4,Wholemeal bread p-iii,3,Discharge baking,322,325,3,,1.0,Emp1 (l=1)
+43,6,3,1,Pastry dough,5,Freezing 1,322,357,35,,,NONE
+17,17,1,1,Flat bread,7,Baking,324,369,45,21.0,,Oven 9 (k=21)
+26,26,1,1,Bread 8011,1,Preparation,324,334,10,,3.0,Emp3 (l=3)
+51,16,3,1,Bread 1000g,1,Preparation,325,328,3,,1.0,Emp1 (l=1)
+51,16,3,1,Bread 1000g,2,Kneading,328,342,14,3.0,,Kneader 3 (k=3)
+44,8,2,1,Bread 2201,8,Refining,329,336,7,,1.0,Emp1 (l=1)
+47,10,2,1,Small bread,5,Refining,330,340,10,,2.0,Emp2 (l=2)
+19,19,1,1,Seed bread I,5,Proofing,332,377,45,,,NONE
+8,8,1,1,Bread 2201,4,Dividing,333,339,6,4.0,,Divider 1 (k=4)
+26,26,1,1,Bread 8011,2,Kneading,334,349,15,2.0,,Kneader 2 (k=2)
+28,28,1,1,Cornbread,1,Preparation,336,339,3,,3.0,Emp3 (l=3)
+44,8,2,1,Bread 2201,9,Load baking,336,338,2,,1.0,Emp1 (l=1)
+44,8,2,1,Bread 2201,10,Baking,338,373,35,17.0,,Oven 4 (k=17)
+8,8,1,1,Bread 2201,5,Shaping,339,345,6,,3.0,Emp3 (l=3)
+27,27,1,1,Bread 8020,5,Shaping,339,352,13,13.0,,Shaper (k=13)
+28,28,1,1,Cornbread,2,Kneading,339,351,12,1.0,,Kneader 1 (k=1)
+40,40,1,2,Bread 750g p-i,5,Packaging,339,349,10,,1.0,Emp1 (l=1)
+47,10,2,1,Small bread,6,Proofing,340,400,60,,,NONE
+40,40,1,3,Bread 750g p-ii,5,Packaging,342,352,10,,2.0,Emp2 (l=2)
+51,16,3,1,Bread 1000g,3,Dividing,342,377,35,4.0,,Divider 1 (k=4)
+8,8,1,1,Bread 2201,6,Proofing,345,425,80,,,NONE
+25,25,1,1,Oval shaped bread,1,Preparation,345,352,7,,3.0,Emp3 (l=3)
+28,28,1,2,Chia seed bread,1,Preparation,346,351,5,,,NONE
+26,26,1,1,Bread 8011,3,Dough rest,349,375,26,,,NONE
+28,28,1,1,Cornbread,3,Dividing,351,354,3,,1.0,Emp1 (l=1)
+28,28,1,2,Chia seed bread,2,Kneading,351,359,8,1.0,,Kneader 1 (k=1)
+11,11,1,1,Corn rye bread,1,Preparation,352,358,6,,3.0,Emp3 (l=3)
+24,24,1,1,Bread with potatoes,5,Load baking,352,354,2,,2.0,Emp2 (l=2)
+25,25,1,1,Oval shaped bread,2,Kneading,352,363,11,3.0,,Kneader 3 (k=3)
+27,27,1,1,Bread 8020,6,Refrigeration,352,402,50,,,NONE
+58,34,2,1,Bread 2055,13,Freezing,353,473,120,,,NONE
+24,24,1,1,Bread with potatoes,6,Baking,354,419,65,22.0,,Oven 10 (k=22)
+28,28,1,1,Cornbread,4,Dough rest,354,383,29,,,NONE
+62,40,2,2,Bread 750g p-i,5,Packaging,354,364,10,,1.0,Emp1 (l=1)
+43,6,3,1,Pastry dough,6,Rolling,357,398,41,9.0,,Rolling Machine (k=9)
+62,40,2,3,Bread 750g p-ii,5,Packaging,357,367,10,,2.0,Emp2 (l=2)
+11,11,1,1,Corn rye bread,2,Kneading,358,372,14,2.0,,Kneader 2 (k=2)
+28,28,1,2,Chia seed bread,3,Dividing,359,363,4,,3.0,Emp3 (l=3)
+35,35,1,1,Bread 2057,8,Cooling,360,420,60,,,NONE
+14,14,1,1,Dough B,1,Preparation,363,370,7,,3.0,Emp3 (l=3)
+25,25,1,1,Oval shaped bread,3,Dividing,363,375,12,5.0,,Divider 2 (k=5)
+28,28,1,2,Chia seed bread,4,Dough rest,363,390,27,,,NONE
+49,15,2,1,Bread 500g,9,Packaging,364,374,10,,1.0,Emp1 (l=1)
+17,17,1,1,Flat bread,8,Discharge baking,369,371,2,,2.0,Emp2 (l=2)
+14,14,1,1,Dough B,2,Kneading,370,391,21,3.0,,Kneader 3 (k=3)
+17,17,1,1,Flat bread,9,Cooling,371,401,30,,,NONE
+11,11,1,1,Corn rye bread,3,Dividing,372,374,2,,3.0,Emp3 (l=3)
+44,8,2,1,Bread 2201,11,Discharge baking,373,375,2,,2.0,Emp2 (l=2)
+11,11,1,1,Corn rye bread,4,Dough rest,374,409,35,,,NONE
+25,25,1,1,Oval shaped bread,4,Dough rest,375,427,52,,,NONE
+26,26,1,1,Bread 8011,4,Shaping,375,388,13,13.0,,Shaper (k=13)
+44,8,2,1,Bread 2201,12,Transfer to cooling room,375,377,2,,1.0,Emp1 (l=1)
+9,9,1,1,Mix bread 1000g,6,Baking,376,431,55,15.0,,Oven 2 (k=15)
+11,11,1,2,Pumpkin seed bread,1,Preparation,377,382,5,,,NONE
+19,19,1,1,Seed bread I,6,Baking,377,422,45,21.0,,Oven 9 (k=21)
+51,16,3,1,Bread 1000g,4,Dough rest,377,412,35,,,NONE
+55,21,2,1,Long bread,6,Load baking,380,382,2,,1.0,Emp1 (l=1)
+11,11,1,2,Pumpkin seed bread,2,Kneading,382,393,11,1.0,,Kneader 1 (k=1)
+55,21,2,1,Long bread,7,Baking,382,422,40,14.0,,Oven 1 (k=14)
+55,21,2,2,Long bread-ii,1,Load baking,382,384,2,,2.0,Emp2 (l=2)
+28,28,1,1,Cornbread,5,Shaping,383,395,12,,3.0,Emp3 (l=3)
+38,38,1,1,Sunflower seed bread,13,Packaging,383,393,10,,1.0,Emp1 (l=1)
+55,21,2,2,Long bread-ii,2,Baking,384,424,40,14.0,,Oven 1 (k=14)
+55,21,2,3,Long bread-iii,1,Load baking,384,386,2,,2.0,Emp2 (l=2)
+55,21,2,3,Long bread-iii,2,Baking,386,426,40,14.0,,Oven 1 (k=14)
+26,26,1,1,Bread 8011,5,Refrigeration,388,438,50,,,NONE
+57,27,2,1,Bread 8020,13,Packaging,389,399,10,,2.0,Emp2 (l=2)
+28,28,1,2,Chia seed bread,5,Shaping,390,398,8,,5.0,Emp5 (l=5)
+14,14,1,1,Dough B,3,Dividing,391,406,15,4.0,,Divider 1 (k=4)
+36,36,1,2,Brioche,5,Freezing,392,442,50,,,NONE
+11,11,1,2,Pumpkin seed bread,3,Dividing,393,394,1,,1.0,Emp1 (l=1)
+11,11,1,2,Pumpkin seed bread,4,Dough rest,394,419,25,,,NONE
+36,36,1,3,Brioche,5,Freezing,394,444,50,,,NONE
+28,28,1,1,Cornbread,6,Proofing,395,458,63,,,NONE
+45,9,2,1,Mix bread 1000g,1,Preparation,397,401,4,,3.0,Emp3 (l=3)
+28,28,1,2,Chia seed bread,6,Proofing,398,453,55,,,NONE
+43,6,3,1,Pastry dough,7,Shaping,398,431,33,,5.0,Emp5 (l=5)
+21,21,1,1,Long bread,1,Preparation,400,415,15,,4.0,Emp4 (l=4)
+47,10,2,2,Small bread -1,1,Load baking,400,402,2,,1.0,Emp1 (l=1)
+17,17,1,1,Flat bread,10,Packaging,401,406,5,,2.0,Emp2 (l=2)
+45,9,2,1,Mix bread 1000g,2,Kneading,401,410,9,3.0,,Kneader 3 (k=3)
+27,27,1,1,Bread 8020,7,Refining,402,412,10,,3.0,Emp3 (l=3)
+47,10,2,2,Small bread -1,2,Baking,402,427,25,17.0,,Oven 4 (k=17)
+47,10,2,3,Small bread -2,1,Load baking,402,404,2,,1.0,Emp1 (l=1)
+47,10,2,3,Small bread -2,2,Baking,404,429,25,17.0,,Oven 4 (k=17)
+47,10,2,4,Small bread -3,1,Load baking,404,406,2,,1.0,Emp1 (l=1)
+14,14,1,1,Dough B,4,Dough rest,406,444,38,,,NONE
+47,10,2,4,Small bread -3,2,Baking,406,431,25,17.0,,Oven 4 (k=17)
+11,11,1,1,Corn rye bread,5,Shaping,409,424,15,,1.0,Emp1 (l=1)
+45,9,2,1,Mix bread 1000g,3,Dividing,410,415,5,5.0,,Divider 2 (k=5)
+27,27,1,1,Bread 8020,8,Proofing,412,507,95,,,NONE
+51,16,3,1,Bread 1000g,5,Load baking,412,415,3,,2.0,Emp2 (l=2)
+59,34,3,1,Bread 2055,1,Preparation,412,415,3,,3.0,Emp3 (l=3)
+21,21,1,1,Long bread,2,Kneading,415,436,21,3.0,,Kneader 3 (k=3)
+45,9,2,1,Mix bread 1000g,4,Refining,415,420,5,,4.0,Emp4 (l=4)
+48,12,2,1,Rye bread,1,Preparation,415,420,5,,3.0,Emp3 (l=3)
+51,16,3,1,Bread 1000g,6,Baking,415,475,60,18.0,,Oven 5 (k=18)
+59,34,3,1,Bread 2055,2,Kneading,415,447,32,2.0,,Kneader 2 (k=2)
+11,11,1,2,Pumpkin seed bread,5,Shaping,419,429,10,,2.0,Emp2 (l=2)
+35,35,1,1,Bread 2057,9,Freezing,420,430,10,,,NONE
+45,9,2,1,Mix bread 1000g,5,Proofing,420,480,60,,,NONE
+48,12,2,1,Rye bread,2,Kneading,420,438,18,1.0,,Kneader 1 (k=1)
+11,11,1,1,Corn rye bread,6,Proofing,424,489,65,,,NONE
+8,8,1,1,Bread 2201,7,Shaping,425,438,13,,3.0,Emp3 (l=3)
+25,25,1,1,Oval shaped bread,5,Load baking,427,430,3,,4.0,Emp4 (l=4)
+47,10,2,2,Small bread -1,3,Discharge baking,427,430,3,,1.0,Emp1 (l=1)
+11,11,1,2,Pumpkin seed bread,6,Proofing,429,489,60,,,NONE
+47,10,2,3,Small bread -2,3,Discharge baking,429,432,3,,2.0,Emp2 (l=2)
+25,25,1,1,Oval shaped bread,6,Baking,430,495,65,14.0,,Oven 1 (k=14)
+35,35,1,1,Bread 2057,10,Packaging,430,435,5,,4.0,Emp4 (l=4)
+9,9,1,1,Mix bread 1000g,7,Transfer to cooling room,431,434,3,,5.0,Emp5 (l=5)
+47,10,2,4,Small bread -3,3,Discharge baking,431,434,3,,1.0,Emp1 (l=1)
+53,19,2,1,Seed bread I,1,Preparation,432,440,8,,2.0,Emp2 (l=2)
+35,35,1,1,Bread 2057,11,Storage,435,437,2,,1.0,Emp1 (l=1)
+21,21,1,1,Long bread,3,Dough rest,436,460,24,,,NONE
+8,8,1,1,Bread 2201,8,Refining,438,445,7,,3.0,Emp3 (l=3)
+26,26,1,1,Bread 8011,6,Refining,438,448,10,,4.0,Emp4 (l=4)
+48,12,2,1,Rye bread,3,Dividing,438,444,6,4.0,,Divider 1 (k=4)
+53,19,2,1,Seed bread I,2,Kneading,440,459,19,1.0,,Kneader 1 (k=1)
+50,16,2,1,Bread 1000g,1,Preparation,441,444,3,,2.0,Emp2 (l=2)
+36,36,1,2,Brioche,6,Packaging,442,452,10,,1.0,Emp1 (l=1)
+14,14,1,2,Bread 213,1,Shaping,444,450,6,,5.0,Emp5 (l=5)
+36,36,1,3,Brioche,6,Packaging,444,454,10,,2.0,Emp2 (l=2)
+48,12,2,1,Rye bread,4,Dough rest,444,499,55,,,NONE
+50,16,2,1,Bread 1000g,2,Kneading,444,458,14,3.0,,Kneader 3 (k=3)
+8,8,1,1,Bread 2201,9,Load baking,445,447,2,,3.0,Emp3 (l=3)
+8,8,1,1,Bread 2201,10,Baking,447,482,35,17.0,,Oven 4 (k=17)
+59,34,3,1,Bread 2055,3,Dividing,447,453,6,5.0,,Divider 2 (k=5)
+26,26,1,1,Bread 8011,7,Proofing,448,543,95,,,NONE
+14,14,1,2,Bread 213,2,Proofing,450,515,65,,,NONE
+14,14,1,3,Bread 214,1,Shaping,450,460,10,,4.0,Emp4 (l=4)
+34,34,1,1,Bread 2055,1,Preparation,450,453,3,,5.0,Emp5 (l=5)
+28,28,1,2,Chia seed bread,7,Refining,453,458,5,,1.0,Emp1 (l=1)
+34,34,1,1,Bread 2055,2,Kneading,453,485,32,2.0,,Kneader 2 (k=2)
+59,34,3,1,Bread 2055,4,Dough rest,453,483,30,,,NONE
+28,28,1,1,Cornbread,7,Load baking,458,461,3,,1.0,Emp1 (l=1)
+28,28,1,2,Chia seed bread,8,Load baking,458,461,3,,2.0,Emp2 (l=2)
+50,16,2,1,Bread 1000g,3,Dividing,458,493,35,4.0,,Divider 1 (k=4)
+53,19,2,1,Seed bread I,3,Dough rest,459,472,13,,,NONE
+14,14,1,3,Bread 214,2,Proofing,460,510,50,,,NONE
+14,14,1,4,Bread 215,1,Shaping,460,466,6,,5.0,Emp5 (l=5)
+21,21,1,1,Long bread,4,Shaping,460,505,45,,4.0,Emp4 (l=4)
+28,28,1,1,Cornbread,8,Baking,461,511,50,21.0,,Oven 9 (k=21)
+28,28,1,2,Chia seed bread,9,Baking,461,511,50,21.0,,Oven 9 (k=21)
+14,14,1,4,Bread 215,2,Proofing,466,531,65,,,NONE
+14,14,1,5,Bread 216,1,Shaping,466,476,10,,2.0,Emp2 (l=2)
+53,19,2,1,Seed bread I,4,Shaping,472,482,10,13.0,,Shaper (k=13)
+58,34,2,1,Bread 2055,14,Packaging,473,478,5,,1.0,Emp1 (l=1)
+51,16,3,1,Bread 1000g,7,Discharge baking,475,477,2,,5.0,Emp5 (l=5)
+14,14,1,5,Bread 216,2,Proofing,476,546,70,,,NONE
+51,16,3,1,Bread 1000g,8,Cooling,477,577,100,,,NONE
+58,34,2,1,Bread 2055,15,Storage,478,479,1,,1.0,Emp1 (l=1)
+45,9,2,1,Mix bread 1000g,6,Baking,480,535,55,15.0,,Oven 2 (k=15)
+8,8,1,1,Bread 2201,11,Discharge baking,482,484,2,,1.0,Emp1 (l=1)
+53,19,2,1,Seed bread I,5,Proofing,482,527,45,,,NONE
+59,34,3,1,Bread 2055,5,Shaping,483,487,4,,5.0,Emp5 (l=5)
+8,8,1,1,Bread 2201,12,Transfer to cooling room,484,486,2,,1.0,Emp1 (l=1)
+34,34,1,1,Bread 2055,3,Dividing,485,491,6,5.0,,Divider 2 (k=5)
+59,34,3,1,Bread 2055,6,Dough rest,487,517,30,,,NONE
+11,11,1,1,Corn rye bread,7,Load baking,489,492,3,,1.0,Emp1 (l=1)
+11,11,1,2,Pumpkin seed bread,7,Load baking,489,492,3,,5.0,Emp5 (l=5)
+34,34,1,1,Bread 2055,4,Dough rest,491,521,30,,,NONE
+11,11,1,1,Corn rye bread,8,Baking,492,542,50,22.0,,Oven 10 (k=22)
+11,11,1,2,Pumpkin seed bread,8,Baking,492,542,50,22.0,,Oven 10 (k=22)
+37,37,1,1,Challah,1,Preparation,492,498,6,,1.0,Emp1 (l=1)
+50,16,2,1,Bread 1000g,4,Dough rest,493,528,35,,,NONE
+25,25,1,1,Oval shaped bread,7,Discharge baking,495,499,4,,5.0,Emp5 (l=5)
+37,37,1,1,Challah,2,Kneading,498,513,15,2.0,,Kneader 2 (k=2)
+25,25,1,1,Oval shaped bread,8,Cooling,499,559,60,,,NONE
+48,12,2,1,Rye bread,5,Shaping,499,511,12,13.0,,Shaper (k=13)
+13,13,1,1,Dark malt buns,1,Preparation,500,503,3,,5.0,Emp5 (l=5)
+13,13,1,1,Dark malt buns,2,Kneading 1,503,514,11,1.0,,Kneader 1 (k=1)
+56,26,2,1,Bread 8011,1,Preparation,503,513,10,,5.0,Emp5 (l=5)
+21,21,1,1,Long bread,5,Proofing,505,565,60,,,NONE
+27,27,1,1,Bread 8020,9,Load baking,507,510,3,,4.0,Emp4 (l=4)
+14,14,1,3,Bread 214,3,Load baking,510,512,2,,4.0,Emp4 (l=4)
+27,27,1,1,Bread 8020,10,Baking,510,562,52,14.0,,Oven 1 (k=14)
+48,12,2,1,Rye bread,6,Proofing,511,601,90,,,NONE
+14,14,1,3,Bread 214,4,Baking,512,547,35,16.0,,Oven 3 (k=16)
+29,29,1,1,Multigrain bread,1,Preparation,513,525,12,,5.0,Emp5 (l=5)
+37,37,1,1,Challah,3,Discharge kneading,513,515,2,,4.0,Emp4 (l=4)
+56,26,2,1,Bread 8011,2,Kneading,513,528,15,2.0,,Kneader 2 (k=2)
+13,13,1,1,Dark malt buns,3,Dough rest,514,540,26,,,NONE
+14,14,1,2,Bread 213,3,Load baking,515,517,2,,4.0,Emp4 (l=4)
+37,37,1,1,Challah,4,Dough rest,515,539,24,,,NONE
+14,14,1,2,Bread 213,4,Baking,517,559,42,16.0,,Oven 3 (k=16)
+59,34,3,1,Bread 2055,7,Shaping,517,521,4,,4.0,Emp4 (l=4)
+34,34,1,1,Bread 2055,5,Shaping,521,525,4,,4.0,Emp4 (l=4)
+59,34,3,1,Bread 2055,8,Dough rest,521,551,30,,,NONE
+23,23,1,1,Baguettes 500g,1,Preparation,525,535,10,,5.0,Emp5 (l=5)
+29,29,1,1,Multigrain bread,2,Kneading,525,534,9,3.0,,Kneader 3 (k=3)
+34,34,1,1,Bread 2055,6,Dough rest,525,555,30,,,NONE
+53,19,2,1,Seed bread I,6,Baking,527,572,45,21.0,,Oven 9 (k=21)
+50,16,2,1,Bread 1000g,5,Load baking,528,531,3,,4.0,Emp4 (l=4)
+56,26,2,1,Bread 8011,3,Dough rest,528,554,26,,,NONE
+14,14,1,4,Bread 215,3,Load baking,531,533,2,,4.0,Emp4 (l=4)
+50,16,2,1,Bread 1000g,6,Baking,531,591,60,17.0,,Oven 4 (k=17)
+14,14,1,4,Bread 215,4,Baking,533,579,46,16.0,,Oven 3 (k=16)
+29,29,1,1,Multigrain bread,3,Discharge kneading,534,536,2,,4.0,Emp4 (l=4)
+23,23,1,1,Baguettes 500g,2,Kneader,535,552,17,3.0,,Kneader 3 (k=3)
+45,9,2,1,Mix bread 1000g,7,Transfer to cooling room,535,538,3,,5.0,Emp5 (l=5)
+29,29,1,1,Multigrain bread,4,Dividing,536,541,5,5.0,,Divider 2 (k=5)
+37,37,1,1,Challah,5,Shaping,539,549,10,,5.0,Emp5 (l=5)
+13,13,1,1,Dark malt buns,4,Dividing,540,541,1,,4.0,Emp4 (l=4)
+13,13,1,5,Wheat baguettes,1,Proofing,540,620,80,,,NONE
+13,13,1,1,Dark malt buns,5,Shaping,541,543,2,,4.0,Emp4 (l=4)
+13,13,1,3,Wheatbread,1,Dividing,541,549,8,4.0,,Divider 1 (k=4)
+29,29,1,1,Multigrain bread,5,Dough rest,541,581,40,,,NONE
+13,13,1,1,Dark malt buns,6,Proofing,543,628,85,,,NONE
+13,13,1,2,Wholegrain croissant,1,Proofing,543,663,120,,,NONE
+13,13,1,4,Wheat buns,1,Proofing,543,623,80,,,NONE
+26,26,1,1,Bread 8011,8,Load baking,543,546,3,,4.0,Emp4 (l=4)
+14,14,1,5,Bread 216,3,Load baking,546,547,1,,4.0,Emp4 (l=4)
+26,26,1,1,Bread 8011,9,Baking,546,598,52,15.0,,Oven 2 (k=15)
+14,14,1,3,Bread 214,5,Cooling,547,549,2,,4.0,Emp4 (l=4)
+14,14,1,5,Bread 216,4,Baking,547,572,25,16.0,,Oven 3 (k=16)
+13,13,1,3,Wheatbread,2,Proofing,549,579,30,,,NONE
+13,13,1,6,Wheat roll,1,Dividing,549,557,8,,4.0,Emp4 (l=4)
+37,37,1,1,Challah,6,Proofing,549,639,90,,,NONE
+59,34,3,1,Bread 2055,9,Dividing,551,572,21,5.0,,Divider 2 (k=5)
+23,23,1,1,Baguettes 500g,3,Dough rest,552,617,65,,,NONE
+56,26,2,1,Bread 8011,4,Shaping,554,567,13,13.0,,Shaper (k=13)
+34,34,1,1,Bread 2055,7,Shaping,555,559,4,,5.0,Emp5 (l=5)
+13,13,1,6,Wheat roll,2,Proofing,557,587,30,,,NONE
+14,14,1,2,Bread 213,5,Discharge baking,559,561,2,,4.0,Emp4 (l=4)
+25,25,1,1,Oval shaped bread,9,Packaging,559,564,5,,5.0,Emp5 (l=5)
+34,34,1,1,Bread 2055,8,Dough rest,559,589,30,,,NONE
+27,27,1,1,Bread 8020,11,Discharge baking,562,565,3,,4.0,Emp4 (l=4)
+21,21,1,1,Long bread,6,Load baking,565,567,2,,4.0,Emp4 (l=4)
+27,27,1,1,Bread 8020,12,Cooling,565,645,80,,,NONE
+42,6,2,1,Pastry dough,1,Preparation,566,571,5,3.0,,Kneader 3 (k=3)
+21,21,1,1,Long bread,7,Baking,567,607,40,14.0,,Oven 1 (k=14)
+21,21,1,2,Long bread-ii,1,Load baking,567,569,2,,4.0,Emp4 (l=4)
+56,26,2,1,Bread 8011,5,Refrigeration,567,617,50,,,NONE
+21,21,1,2,Long bread-ii,2,Baking,569,609,40,14.0,,Oven 1 (k=14)
+21,21,1,3,Long bread-iii,1,Load baking,569,571,2,,4.0,Emp4 (l=4)
+21,21,1,3,Long bread-iii,2,Baking,571,611,40,14.0,,Oven 1 (k=14)
+42,6,2,1,Pastry dough,2,Kneading 1,571,587,16,3.0,,Kneader 3 (k=3)
+14,14,1,5,Bread 216,5,Cooling,572,574,2,,4.0,Emp4 (l=4)
+59,34,3,1,Bread 2055,10,Proofing,572,622,50,,,NONE
+51,16,3,1,Bread 1000g,9,Packaging,577,587,10,,5.0,Emp5 (l=5)
+13,13,1,3,Wheatbread,3,Baking,579,599,20,16.0,,Oven 3 (k=16)
+14,14,1,4,Bread 215,5,Cooling,579,581,2,,4.0,Emp4 (l=4)
+29,29,1,1,Multigrain bread,6,Shaping,581,596,15,,4.0,Emp4 (l=4)
+13,13,1,6,Wheat roll,3,Baking,587,607,20,16.0,,Oven 3 (k=16)
+42,6,2,1,Pastry dough,3,Dividing,587,591,4,,5.0,Emp5 (l=5)
+34,34,1,1,Bread 2055,9,Dividing,589,610,21,5.0,,Divider 2 (k=5)
+42,6,2,1,Pastry dough,4,Rolling,591,613,22,9.0,,Rolling Machine (k=9)
+50,16,2,1,Bread 1000g,7,Discharge baking,591,593,2,,5.0,Emp5 (l=5)
+50,16,2,1,Bread 1000g,8,Cooling,593,693,100,,,NONE
+29,29,1,1,Multigrain bread,7,Fermentation,596,681,85,,5.0,Emp5 (l=5)
+26,26,1,1,Bread 8011,10,Discharge baking,598,601,3,,4.0,Emp4 (l=4)
+26,26,1,1,Bread 8011,11,Cooling,601,681,80,,,NONE
+48,12,2,1,Rye bread,7,Refining,601,606,5,,4.0,Emp4 (l=4)
+4,4,1,1,Baguettes 250,1,Kneading,603,625,22,1.0,,Kneader 1 (k=1)
+48,12,2,1,Rye bread,8,Transfer to freezing,606,608,2,,4.0,Emp4 (l=4)
+34,34,1,1,Bread 2055,10,Proofing,610,660,50,,,NONE
+42,6,2,1,Pastry dough,5,Freezing 1,613,648,35,,,NONE
+23,23,1,1,Baguettes 500g,4,Shaping,617,629,12,,,NONE
+56,26,2,1,Bread 8011,6,Refining,617,627,10,,4.0,Emp4 (l=4)
+13,13,1,5,Wheat baguettes,2,Baking,620,635,15,14.0,,Oven 1 (k=14)
+59,34,3,1,Bread 2055,11,Baking,622,656,34,17.0,,Oven 4 (k=17)
+13,13,1,4,Wheat buns,2,Baking,623,638,15,14.0,,Oven 1 (k=14)
+4,4,1,1,Baguettes 250,2,Dividing,625,637,12,4.0,,Divider 1 (k=4)
+56,26,2,1,Bread 8011,7,Proofing,627,722,95,,,NONE
+13,13,1,1,Dark malt buns,7,Load baking,628,631,3,,4.0,Emp4 (l=4)
+23,23,1,1,Baguettes 500g,5,Refrigeration,629,669,40,,,NONE
+13,13,1,1,Dark malt buns,8,Baking,631,648,17,14.0,,Oven 1 (k=14)
+41,4,2,1,Baguettes 250,1,Kneading,633,655,22,1.0,,Kneader 1 (k=1)
+4,4,1,1,Baguettes 250,3,Shaping,637,649,12,13.0,,Shaper (k=13)
+37,37,1,1,Challah,7,Load baking,639,642,3,,4.0,Emp4 (l=4)
+37,37,1,1,Challah,8,Baking,642,672,30,15.0,,Oven 2 (k=15)
+27,27,1,1,Bread 8020,13,Packaging,645,655,10,,4.0,Emp4 (l=4)
+42,6,2,1,Pastry dough,6,Rolling,648,689,41,9.0,,Rolling Machine (k=9)
+4,4,1,1,Baguettes 250,4,Proofing,649,759,110,,,NONE
+41,4,2,1,Baguettes 250,2,Dividing,655,667,12,4.0,,Divider 1 (k=4)
+59,34,3,1,Bread 2055,12,Cooling,656,706,50,,,NONE
+34,34,1,1,Bread 2055,11,Baking,660,694,34,18.0,,Oven 5 (k=18)
+13,13,1,2,Wholegrain croissant,2,Load baking,663,665,2,,4.0,Emp4 (l=4)
+13,13,1,2,Wholegrain croissant,3,Baking,665,680,15,14.0,,Oven 1 (k=14)
+41,4,2,1,Baguettes 250,3,Shaping,667,679,12,13.0,,Shaper (k=13)
+23,23,1,1,Baguettes 500g,6,Proofing,669,779,110,,,NONE
+37,37,1,1,Challah,9,Discharge baking,672,675,3,,4.0,Emp4 (l=4)
+37,37,1,1,Challah,10,Cooling,675,735,60,,,NONE
+61,35,3,1,Bread 2057,1,Preparation,676,681,5,,4.0,Emp4 (l=4)
+41,4,2,1,Baguettes 250,4,Proofing,679,789,110,,,NONE
+26,26,1,1,Bread 8011,12,Packaging,681,691,10,,4.0,Emp4 (l=4)
+29,29,1,1,Multigrain bread,8,Load baking,681,683,2,,5.0,Emp5 (l=5)
+61,35,3,1,Bread 2057,2,Kneading,681,709,28,1.0,,Kneader 1 (k=1)
+29,29,1,1,Multigrain bread,9,Baking,683,738,55,17.0,,Oven 4 (k=17)
+42,6,2,1,Pastry dough,7,Shaping,689,722,33,,5.0,Emp5 (l=5)
+50,16,2,1,Bread 1000g,9,Packaging,693,703,10,,4.0,Emp4 (l=4)
+34,34,1,1,Bread 2055,12,Cooling,694,744,50,,,NONE
+59,34,3,1,Bread 2055,13,Freezing,706,826,120,,,NONE
+39,39,1,1,Bread rolls,1,Preparation,708,720,12,,4.0,Emp4 (l=4)
+61,35,3,1,Bread 2057,3,Dividing,709,719,10,5.0,,Divider 2 (k=5)
+61,35,3,1,Bread 2057,4,Dough rest,719,749,30,,,NONE
+39,39,1,1,Bread rolls,2,Kneading,720,741,21,3.0,,Kneader 3 (k=3)
+56,26,2,1,Bread 8011,8,Load baking,722,725,3,,4.0,Emp4 (l=4)
+56,26,2,1,Bread 8011,9,Baking,725,777,52,14.0,,Oven 1 (k=14)
+4,4,1,2,Baguettes 250 p-i,1,Load baking,726,728,2,,4.0,Emp4 (l=4)
+4,4,1,2,Baguettes 250 p-i,2,Baking,728,750,22,18.0,,Oven 5 (k=18)
+4,4,1,3,Baguettes 250 p-ii,1,Load baking,728,730,2,,4.0,Emp4 (l=4)
+4,4,1,3,Baguettes 250 p-ii,2,Baking,730,752,22,18.0,,Oven 5 (k=18)
+4,4,1,4,Baguettes 250 p-iii,1,Load baking,730,732,2,,4.0,Emp4 (l=4)
+4,4,1,4,Baguettes 250 p-iii,2,Baking,732,754,22,18.0,,Oven 5 (k=18)
+37,37,1,1,Challah,11,Packaging,735,750,15,,5.0,Emp5 (l=5)
+29,29,1,1,Multigrain bread,10,Discharge baking,738,740,2,,4.0,Emp4 (l=4)
+29,29,1,1,Multigrain bread,11,Cooling,740,800,60,,,NONE
+39,39,1,1,Bread rolls,3,Kneading discharge,741,745,4,,4.0,Emp4 (l=4)
+34,34,1,1,Bread 2055,13,Freezing,744,864,120,,,NONE
+39,39,1,1,Bread rolls,4,Dough rest,745,780,35,,,NONE
+52,18,2,1,Dough C,1,Preparation,745,749,4,,4.0,Emp4 (l=4)
+52,18,2,1,Dough C,2,Kneading,749,756,7,3.0,,Kneader 3 (k=3)
+61,35,3,1,Bread 2057,5,Shaping,749,754,5,,4.0,Emp4 (l=4)
+4,4,1,2,Baguettes 250 p-i,3,Discharge baking,750,752,2,,5.0,Emp5 (l=5)
+4,4,1,3,Baguettes 250 p-ii,3,Discharge baking,752,754,2,,5.0,Emp5 (l=5)
+4,4,1,4,Baguettes 250 p-iii,3,Discharge baking,754,756,2,,4.0,Emp4 (l=4)
+61,35,3,1,Bread 2057,6,Proofing,754,804,50,,,NONE
+41,4,2,2,Baguettes 250 p-i,1,Load baking,756,758,2,,4.0,Emp4 (l=4)
+41,4,2,2,Baguettes 250 p-i,2,Baking,758,780,22,17.0,,Oven 4 (k=17)
+41,4,2,3,Baguettes 250 p-ii,1,Load baking,758,760,2,,4.0,Emp4 (l=4)
+52,18,2,2,Bread 1101,1,Dividing,758,764,6,4.0,,Divider 1 (k=4)
+41,4,2,3,Baguettes 250 p-ii,2,Baking,760,782,22,17.0,,Oven 4 (k=17)
+41,4,2,4,Baguettes 250 p-iii,1,Load baking,760,762,2,,4.0,Emp4 (l=4)
+41,4,2,4,Baguettes 250 p-iii,2,Baking,762,784,22,17.0,,Oven 4 (k=17)
+52,18,2,2,Bread 1101,2,Molding,764,781,17,,5.0,Emp5 (l=5)
+5,5,1,1,Butter roll,1,Preparation,766,771,5,,4.0,Emp4 (l=4)
+5,5,1,1,Butter roll,2,Kneading 1,771,781,10,3.0,,Kneader 3 (k=3)
+56,26,2,1,Bread 8011,10,Discharge baking,777,780,3,,4.0,Emp4 (l=4)
+23,23,1,1,Baguettes 500g,7,Baking,779,806,27,14.0,,Oven 1 (k=14)
+39,39,1,1,Bread rolls,5,Shaping,780,800,20,,4.0,Emp4 (l=4)
+41,4,2,2,Baguettes 250 p-i,3,Discharge baking,780,782,2,,6.0,Emp6 (l=6)
+56,26,2,1,Bread 8011,11,Cooling,780,860,80,,,NONE
+5,5,1,1,Butter roll,3,Discharge Kneading 1,781,782,1,,5.0,Emp5 (l=5)
+52,18,2,2,Bread 1101,3,Dough rest,781,860,79,,,NONE
+52,18,2,3,Bread 1102,1,Dividing,781,784,3,4.0,,Divider 1 (k=4)
+5,5,1,1,Butter roll,4,Dividing,782,784,2,,5.0,Emp5 (l=5)
+41,4,2,3,Baguettes 250 p-ii,3,Discharge baking,782,784,2,,6.0,Emp6 (l=6)
+5,5,1,1,Butter roll,5,Rolling,784,800,16,9.0,,Rolling Machine (k=9)
+41,4,2,4,Baguettes 250 p-iii,3,Discharge baking,784,786,2,,5.0,Emp5 (l=5)
+52,18,2,3,Bread 1102,2,Molding,784,794,10,,6.0,Emp6 (l=6)
+15,15,1,1,Bread 500g,1,Preparation,794,797,3,,6.0,Emp6 (l=6)
+52,18,2,3,Bread 1102,3,Dough rest,794,844,50,,,NONE
+52,18,2,4,Bread 1103,1,Dividing,795,800,5,4.0,,Divider 1 (k=4)
+15,15,1,1,Bread 500g,2,Kneading,797,811,14,3.0,,Kneader 3 (k=3)
+5,5,1,1,Butter roll,6,Refrigeration,800,862,62,,,NONE
+5,5,1,2,Vanilla horn,1,Rolling,800,850,50,9.0,,Rolling Machine (k=9)
+29,29,1,1,Multigrain bread,12,Packaging,800,810,10,,4.0,Emp4 (l=4)
+39,39,1,1,Bread rolls,6,Refining,800,805,5,,6.0,Emp6 (l=6)
+52,18,2,4,Bread 1103,2,Molding,800,819,19,,7.0,Emp7 (l=7)
+61,35,3,1,Bread 2057,7,Baking,804,844,40,17.0,,Oven 4 (k=17)
+39,39,1,1,Bread rolls,7,Proofing,805,905,100,,,NONE
+23,23,1,1,Baguettes 500g,8,Storing,806,816,10,,6.0,Emp6 (l=6)
+15,15,1,1,Bread 500g,3,Dividing,811,846,35,4.0,,Divider 1 (k=4)
+31,31,1,1,Sourdough old,1,Bring fermented dough - old,817,820,3,,6.0,Emp6 (l=6)
+52,18,2,4,Bread 1103,3,Dough rest,819,858,39,,,NONE
+31,31,1,1,Sourdough old,2,Molding,820,850,30,,7.0,Emp7 (l=7)
+59,34,3,1,Bread 2055,14,Packaging,826,831,5,,6.0,Emp6 (l=6)
+59,34,3,1,Bread 2055,15,Storage,831,832,1,,6.0,Emp6 (l=6)
+31,31,1,2,Sourdough Bread,1,Load baking,832,837,5,,6.0,Emp6 (l=6)
+31,31,1,2,Sourdough Bread,2,Baking,837,892,55,14.0,,Oven 1 (k=14)
+52,18,2,3,Bread 1102,4,Baking,844,866,22,17.0,,Oven 4 (k=17)
+61,35,3,1,Bread 2057,8,Cooling,844,904,60,,,NONE
+15,15,1,1,Bread 500g,4,Dough rest,846,881,35,,,NONE
+31,31,1,3,Sourdough Bread-2,1,Load baking,847,852,5,,6.0,Emp6 (l=6)
+5,5,1,2,Vanilla horn,2,Shaping,850,860,10,,7.0,Emp7 (l=7)
+31,31,1,3,Sourdough Bread-2,2,Baking,852,907,55,14.0,,Oven 1 (k=14)
+52,18,2,4,Bread 1103,4,Baking,858,884,26,17.0,,Oven 4 (k=17)
+5,5,1,2,Vanilla horn,3,Transfer freezing,860,861,1,,7.0,Emp7 (l=7)
+52,18,2,2,Bread 1101,4,Baking,860,884,24,17.0,,Oven 4 (k=17)
+56,26,2,1,Bread 8011,12,Packaging,860,870,10,,6.0,Emp6 (l=6)
+5,5,1,1,Butter roll,7,Rolling,862,922,60,9.0,,Rolling Machine (k=9)
+34,34,1,1,Bread 2055,14,Packaging,864,869,5,,7.0,Emp7 (l=7)
+34,34,1,1,Bread 2055,15,Storage,869,870,1,,7.0,Emp7 (l=7)
+15,15,1,1,Bread 500g,5,Load baking,881,884,3,,6.0,Emp6 (l=6)
+15,15,1,1,Bread 500g,6,Baking,884,944,60,17.0,,Oven 4 (k=17)
+31,31,1,2,Sourdough Bread,3,Discharge baking,892,897,5,,6.0,Emp6 (l=6)
+18,18,1,1,Dough C,1,Preparation,893,897,4,,7.0,Emp7 (l=7)
+18,18,1,1,Dough C,2,Kneading,897,904,7,3.0,,Kneader 3 (k=3)
+31,31,1,2,Sourdough Bread,4,Cooling,897,987,90,,,NONE
+61,35,3,1,Bread 2057,9,Freezing,904,914,10,,,NONE
+39,39,1,2,Bread rolls p-i,1,Load baking,905,908,3,,6.0,Emp6 (l=6)
+18,18,1,2,Bread 1101,1,Dividing,906,912,6,4.0,,Divider 1 (k=4)
+31,31,1,3,Sourdough Bread-2,3,Discharge baking,907,912,5,,7.0,Emp7 (l=7)
+39,39,1,2,Bread rolls p-i,2,Baking,908,948,40,14.0,,Oven 1 (k=14)
+39,39,1,3,Bread rolls p-ii,1,Load baking,908,911,3,,6.0,Emp6 (l=6)
+39,39,1,3,Bread rolls p-ii,2,Baking,911,951,40,14.0,,Oven 1 (k=14)
+18,18,1,2,Bread 1101,2,Molding,912,929,17,,7.0,Emp7 (l=7)
+31,31,1,3,Sourdough Bread-2,4,Cooling,912,987,75,,,NONE
+61,35,3,1,Bread 2057,10,Packaging,914,919,5,,6.0,Emp6 (l=6)
+61,35,3,1,Bread 2057,11,Storage,919,921,2,,6.0,Emp6 (l=6)
+5,5,1,1,Butter roll,8,Shaping,922,945,23,,6.0,Emp6 (l=6)
+18,18,1,2,Bread 1101,3,Dough rest,929,1008,79,,,NONE
+18,18,1,3,Bread 1102,1,Dividing,929,932,3,4.0,,Divider 1 (k=4)
+18,18,1,3,Bread 1102,2,Molding,932,942,10,,7.0,Emp7 (l=7)
+18,18,1,3,Bread 1102,3,Dough rest,942,992,50,,,NONE
+18,18,1,4,Bread 1103,1,Dividing,943,948,5,4.0,,Divider 1 (k=4)
+15,15,1,1,Bread 500g,7,Discharge baking,944,946,2,,7.0,Emp7 (l=7)
+5,5,1,1,Butter roll,9,Transfer freezing,945,946,1,,6.0,Emp6 (l=6)
+15,15,1,1,Bread 500g,8,Cooling,946,1046,100,,,NONE
+18,18,1,4,Bread 1103,2,Molding,948,967,19,,7.0,Emp7 (l=7)
+39,39,1,2,Bread rolls p-i,3,Discharge baking,948,950,2,,6.0,Emp6 (l=6)
+39,39,1,2,Bread rolls p-i,4,Cooling,950,1000,50,,,NONE
+39,39,1,3,Bread rolls p-ii,3,Discharge baking,951,953,2,,6.0,Emp6 (l=6)
+39,39,1,3,Bread rolls p-ii,4,Cooling,953,1003,50,,,NONE
+18,18,1,4,Bread 1103,3,Dough rest,967,1006,39,,,NONE
+31,31,1,2,Sourdough Bread,5,Boxing,987,992,5,,6.0,Emp6 (l=6)
+31,31,1,3,Sourdough Bread-2,5,Boxing,987,992,5,,,NONE
+7,7,1,1,Wholegrain butter roll,1,Preparation,989,993,4,,7.0,Emp7 (l=7)
+18,18,1,3,Bread 1102,4,Baking,992,1014,22,17.0,,Oven 4 (k=17)
+7,7,1,1,Wholegrain butter roll,2,Kneading 1,993,1002,9,3.0,,Kneader 3 (k=3)
+39,39,1,2,Bread rolls p-i,5,Packaging,1000,1005,5,,6.0,Emp6 (l=6)
+7,7,1,1,Wholegrain butter roll,3,Dividing,1002,1005,3,5.0,,Divider 2 (k=5)
+39,39,1,3,Bread rolls p-ii,5,Packaging,1003,1008,5,,7.0,Emp7 (l=7)
+7,7,1,1,Wholegrain butter roll,4,Shaping,1005,1040,35,,6.0,Emp6 (l=6)
+18,18,1,4,Bread 1103,4,Baking,1006,1032,26,17.0,,Oven 4 (k=17)
+18,18,1,2,Bread 1101,4,Baking,1008,1032,24,17.0,,Oven 4 (k=17)
+7,7,1,1,Wholegrain butter roll,5,Transfer to freezer,1040,1042,2,,6.0,Emp6 (l=6)
+15,15,1,1,Bread 500g,9,Packaging,1046,1056,10,,6.0,Emp6 (l=6)

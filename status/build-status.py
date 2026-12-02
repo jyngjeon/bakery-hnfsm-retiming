@@ -28,7 +28,7 @@ OUT = REPO_ROOT / "status" / "index.html"
 # "section" = the bold heading in docs/TODO.md (C); progress and status are computed from its checkboxes.
 STAGES = [
     {"no": 1, "name": "NSGA-II 구현·검증 마무리", "section": "1. NSGA-II 구현·검증 마무리",
-     "note": "NSGA-II Table 5 연결·R1/R2·논문 대조·R0·makespan 하한 완료. Gantt, BK50 OIDT 원인 확인 남음"},
+     "note": "완료 (9/9). Table 5·R0·하한·Gantt 대조·BK50 OIDT 1208 원인 확인까지 마침"},
     {"no": 2, "name": "Retiming 구현·검증", "section": "2. Retiming",
      "note": "명세만 있음. 전수탐색 부분문제 검증, 예비 검증 코드 위치 확인"},
     {"no": 3, "name": "B0 vs P1·Ablation", "section": "3. 개선안 비교 (B0 vs P1)",
@@ -41,10 +41,8 @@ STAGES = [
 STATUS_LABEL = {"done": "완료", "mostly": "대부분 완료", "partial": "진행 중", "todo": "미착수"}
 
 NEXT_ACTIONS = [
-    ("1단계", "Gantt chart로 oven idle·OIDT 대조",
-     "oven idle 구간을 그림으로 보고 OIDT 값과 대조. BK50 최소 OIDT 1208(논문 E2 1243보다 낮음)의 원인도 함께 확인."),
-    ("2단계", "Event-Point Retiming 구현",
-     "명세: <code>docs/proposal/proposal-idea-01-event-point-retiming.md</code>. 제안서 BK15 예비 검증(66개 중 54개 개선) 코드 위치 확인."),
+    ("2단계", "Event-Point Retiming 구현 (또는 feature/retiming 병합)",
+     "<code>feature/retiming</code> 브랜치에 구현·검증 완료본이 있음. <code>main</code> 병합 시 TODO/PROGRESS 정리."),
     ("2단계", "Retiming 부분문제 검증",
      "소형 예제에서 전수탐색 결과와 비교. 결과 스케줄은 checker 위반 0건 확인."),
     ("3단계", "B0 vs P1, Ablation",
@@ -56,12 +54,10 @@ NEXT_ACTIONS = [
 OPEN_QUESTIONS = [
     ("B2", "BK50 Group 31 2회차 Boxing 자원 공백",
      "원본 칸이 비어 NONE으로 처리 중. 1회차처럼 Manual로 보정할지 결정 필요. 바꾸면 BK50 결과 재실행."),
-    ("NSGA-II", "BK50 최소 OIDT 1208이 논문 E2 1243보다 낮음",
-     "오븐 구획 수(9 vs 10)나 OIDT 정의(합집합 vs M2) 차이가 원인일 수 있음. 해당 스케줄 Gantt로 확인 필요."),
     ("NSGA-II", "iteration 경계: 초기 population = 1세대",
      "g세대 = 50·g회 평가(300세대 = 15,000회)로 정함. 1세대 차이라 영향은 작지만 팀 동의 필요."),
     ("2단계", "Retiming 예비 검증 코드·자료 위치",
-     "제안서의 BK15 66개 중 54개 개선, HV +2.08% 결과의 출처가 저장소에 없음."),
+     "제안서의 BK15 66개 중 54개 개선, HV +2.08% 결과의 출처는 <code>feature/retiming</code>의 <code>docs/retiming.md</code>에 정리됨."),
 ]
 
 DECISIONS = [
