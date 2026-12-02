@@ -209,3 +209,31 @@ OIDT는 구획별 합집합 정의 기준이다.
 
 - `status/index.html`: 진행 순서(단계별 진행 막대), 다음 할일, 팀 확인 필요 항목, NSGA-II 논문 대조, 전체 할일을 한 쪽에 모았다. 외부 자원 없이 브라우저로 바로 열린다.
 - `status/build-status.py`가 생성한다. 할일 목록은 `docs/TODO.md` (B)(C)의 체크박스를, NSGA-II 수치는 `results/stage2-nsga2/summary.json`을 읽는다. "다음 할일"과 "팀 확인 필요"는 스크립트 안의 목록이라 TODO와 함께 고친다.
+
+## 11. Stage 2 R0 · makespan 하한 · Random Search 대조 (2026-12-02)
+
+- 코드·스크립트: `src/bakery/bounds.py`(해석적 makespan 하한), `tests/test_bounds.py`(전체 21개 테스트 통과), `experiments/stage2-r0-baseline.py`, 결과 `results/stage2-r0-baseline/`(`summary.json`, `random_fronts.csv`, `comparison_metrics.csv`).
+- 설정: NSGA-II(`experiments/stage2-nsga2.py`)와 동일 예산(seed 1–10 × 15,000회 평가 = 인스턴스당 150,000회)과 동일 체크포인트(2,500·5,000·10,000·15,000회 = 50·100·200·300세대)로 `spv_to_group_order` random search를 실행해 원래 순서(`1..NG`), 해석적 하한, CP-SAT, NSGA-II와 비교했다. front에 오른 해는 모두 `verify_schedule` PASS다.
+
+**makespan 하한과 기준선**
+
+| 항목 | BK15 | BK50 |
+|---|---|---|
+| 해석적 하한 (`src/bakery/bounds.py`) | **415** (Oven B 1구획, head 58 + union 331 + tail 26) | **678** (교대시간 반영 작업자 용량: 총 1995분 작업) |
+| CP-SAT best_bound / 최선값 | 471 / **471** (OPTIMAL) | 547 / **931** (FEASIBLE, 600초) |
+| 논문 PF* E1 makespan | 471 | ≈ 934 |
+| NSGA-II (300세대 pooled / seed 중앙값) | 471 / 471.0 | 960 / 986.5 |
+| Random Search (15,000회 pooled / seed 중앙값) | 471 / 471.0 | 995 / 1047.0 |
+| 원래 순서 (`1..NG`) | 519 (OIDT 273) | 1202 (OIDT 2409) |
+
+- BK50에서는 교대시간을 반영한 작업자 누적 용량 하한(`678`)이 CP-SAT 600초 완화 하한(`547`)보다 131분 더 타이트하다.
+
+**R0 (Random Search vs 원래 순서) 및 NSGA-II 대조 (동일 15,000회 예산, seed 1–10)**
+
+- **BK15**:
+  - Random infeasible 비율 `3.402%` (`5,103 / 150,000`). Feasible 해의 중앙값은 `(575, 350)`으로 단일 무작위 표본은 원래 순서 `(519, 273)`보다 대부분 나쁘지만(지배 비율 `5.37%`), 누적 pooled front `(471, 115), (482, 86)`은 원래 순서를 지배한다.
+  - 공통 PF*·정규화 기준 300세대(15,000회) 비교에서 **NSGA-II가 RHA(`95.59` vs `92.55`, Wilcoxon `p = 0.0371`)와 DPF_raw(`13.56` vs `29.94`, `p = 0.00195`)에서 Random보다 유의하게 우수**하다. (단, 문제 규모가 작아 Random seed 2가 `(471, 115)`를 찾아 NSGA-II `(471, 119)`를 지배했고, `min_oidt` 74는 NSGA-II만 도달했다.)
+- **BK50**:
+  - Random infeasible 비율 `0.0%` (`0 / 150,000`). Feasible 해의 중앙값은 `(1278, 3313)`으로 단일 표본이 원래 순서 `(1202, 2409)`를 지배할 확률은 `0.62%`에 그치나, 누적 pooled front `(995, 2989) … (1174, 1525)`은 원래 순서를 지배한다.
+  - 300세대(15,000회) 비교에서 **Random pooled front 11개 해 전부가 NSGA-II front에 지배(`11/11`)**되고, NSGA-II는 하나도 지배되지 않는다(`0/7`).
+  - 모든 지표에서 **NSGA-II가 Random보다 유의하게 우수**하다(seed 1–10 Wilcoxon 양측 검정): RHA `90.44` vs `60.26` (`p = 0.00195`), DPF_raw `90.7` vs `362.7`분 (`p = 0.00195`), min_makespan `986.5` vs `1047.0` (`p = 0.00391`), min_oidt `1330.0` vs `1739.5` (`p = 0.00195`).

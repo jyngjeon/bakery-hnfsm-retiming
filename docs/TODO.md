@@ -62,8 +62,8 @@
 **1. NSGA-II 구현·검증 마무리**
 - [x] 논문 Table 1 손계산 예제를 대조한다. makespan 244, oven idle 53 (`tests/data/paper-table1-example.json`, `tests/test_decoder.py`)
 - [ ] Gantt chart를 시각화하고 oven idle 구간과 OIDT 값을 대조한다.
-- [ ] makespan 하한과 baseline을 점검한다. random search보다 좋은지 확인한다.
-- [ ] R0: random search와 원래 순서를 비교한다.
+- [x] makespan 하한과 baseline을 점검한다. random search보다 좋은지 확인한다. (2026-12-02, `src/bakery/bounds.py`, `experiments/stage2-r0-baseline.py`, `results/stage2-r0-baseline/`)
+- [x] R0: random search와 원래 순서를 비교한다. (2026-12-02, `experiments/stage2-r0-baseline.py`, 10 seeds × 15,000회)
 - [x] NSGA-II를 Table 5 설정으로 정식 연결한다. (2026-11-27, `experiments/stage2-nsga2.py`)
 - [x] NSGA-II R1·R2: BK15·BK50 × seed 10개, 300세대까지 실행하고 50·100·200·300세대 front 저장. R1은 seed 1 snapshot (2026-11-27, `results/stage2-nsga2/`)
 - [x] 지표 PDS·MSF·DPF·HV/RHA 구현 (2026-11-27, `src/bakery/metrics.py`, `tests/test_metrics.py`)

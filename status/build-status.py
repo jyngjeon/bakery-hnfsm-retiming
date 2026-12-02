@@ -28,7 +28,7 @@ OUT = REPO_ROOT / "status" / "index.html"
 # "section" = the bold heading in docs/TODO.md (C); progress and status are computed from its checkboxes.
 STAGES = [
     {"no": 1, "name": "NSGA-II 구현·검증 마무리", "section": "1. NSGA-II 구현·검증 마무리",
-     "note": "NSGA-II Table 5 연결·R1/R2·논문 대조 완료. Gantt, makespan 하한, R0, BK50 OIDT 원인 확인 남음"},
+     "note": "NSGA-II Table 5 연결·R1/R2·논문 대조·R0·makespan 하한 완료. Gantt, BK50 OIDT 원인 확인 남음"},
     {"no": 2, "name": "Retiming 구현·검증", "section": "2. Retiming",
      "note": "명세만 있음. 전수탐색 부분문제 검증, 예비 검증 코드 위치 확인"},
     {"no": 3, "name": "B0 vs P1·Ablation", "section": "3. 개선안 비교 (B0 vs P1)",
@@ -43,8 +43,6 @@ STATUS_LABEL = {"done": "완료", "mostly": "대부분 완료", "partial": "진�
 NEXT_ACTIONS = [
     ("1단계", "Gantt chart로 oven idle·OIDT 대조",
      "oven idle 구간을 그림으로 보고 OIDT 값과 대조. BK50 최소 OIDT 1208(논문 E2 1243보다 낮음)의 원인도 함께 확인."),
-    ("1단계", "makespan 하한, R0(random search·원래 순서) 점검",
-     "NSGA-II 결과가 random search보다 좋은지 확인. BK15 CP-SAT 471, BK50 CP-SAT 931과 비교."),
     ("2단계", "Event-Point Retiming 구현",
      "명세: <code>docs/proposal/proposal-idea-01-event-point-retiming.md</code>. 제안서 BK15 예비 검증(66개 중 54개 개선) 코드 위치 확인."),
     ("2단계", "Retiming 부분문제 검증",
