@@ -1,5 +1,10 @@
 """jMetalPy problem wrapper: real vector -> SPV -> HNFSM decoder -> (makespan, OIDT).
 
+With ``retiming`` set (P1), the decoded schedule is post-processed by one-group
+Event-Point Retiming (bakery.retiming) and the retimed objectives are returned
+to the optimiser. The solution still encodes only the group order; the retimed
+schedule is rebuilt by decode -> retime (both deterministic).
+
 Ported from the original stage-1 notebook (cell 23); the incomplete wrapper of
 cell 20 was dropped.
 """
@@ -11,15 +16,27 @@ from pathlib import Path
 from jmetal.core.problem import FloatProblem
 from jmetal.core.solution import FloatSolution
 
-from bakery.decoder import hnfsm_decode, load_hnfsm_instance, spv_to_group_order
+from bakery.decoder import INFEASIBLE, hnfsm_decode, load_hnfsm_instance, spv_to_group_order
+from bakery.retiming import PreparedRetimingInstance
 
 
 class BakerySchedulingProblem(FloatProblem):
-    def __init__(self, json_path: str | Path, **decode_kwargs):
-        """decode_kwargs are passed to hnfsm_decode (oven_rule, cobake, oidt)."""
+    def __init__(self, json_path: str | Path, retiming: dict | None = None, **decode_kwargs):
+        """decode_kwargs are passed to hnfsm_decode (oven_rule, cobake, oidt).
+
+        retiming: None for B0. For P1, a dict of retime() options
+        (boundary_only, preserve_order), e.g. {} for the defaults.
+        Retiming computes the union OIDT only, so other OIDT definitions are refused.
+        """
         super().__init__()
         self.inst = load_hnfsm_instance(json_path)
         self.decode_kwargs = decode_kwargs
+        self.retiming = None if retiming is None else dict(retiming)
+        self.prepared = None
+        if self.retiming is not None:
+            if decode_kwargs.get("oidt", "union") != "union":
+                raise ValueError("Retiming supports only the union OIDT")
+            self.prepared = PreparedRetimingInstance(json_path)
         n = len(self.inst["group_ids"])
         self.lower_bound = [0.0] * n
         self.upper_bound = [1.0] * n
@@ -40,8 +57,24 @@ class BakerySchedulingProblem(FloatProblem):
         """Group order for a real vector."""
         return spv_to_group_order(variables, self.inst["group_ids"])
 
+    def schedule(self, order):
+        """(makespan, OIDT, schedule, retime result or None) for a group order.
+
+        B0: the HNFSM schedule. P1: the retimed schedule. Infeasible orders keep
+        the decoder penalty and are not retimed.
+        """
+        ms, oidt, sched = hnfsm_decode(self.inst, order, return_schedule=True, **self.decode_kwargs)
+        if self.prepared is None or ms >= INFEASIBLE or sched is None:
+            return ms, oidt, sched, None
+        res = self.prepared.retime(sched, **self.retiming)
+        return res.makespan, res.oidt, res.schedule, res
+
     def evaluate(self, solution: FloatSolution) -> FloatSolution:
-        ms, oidt, _ = hnfsm_decode(self.inst, self.decode(solution.variables), **self.decode_kwargs)
+        order = self.decode(solution.variables)
+        if self.prepared is None:
+            ms, oidt, _ = hnfsm_decode(self.inst, order, **self.decode_kwargs)
+        else:
+            ms, oidt, _, _ = self.schedule(order)
         solution.objectives[0] = float(ms)
         solution.objectives[1] = float(oidt)
         self.eval_count += 1
