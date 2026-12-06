@@ -1,4 +1,4 @@
-# TODO (2026-11-28 기준)
+# TODO (2026-12-06 기준)
 
 ## (A) 팀 결정 필요 (2026-11-26 전 항목 결정)
 
@@ -76,9 +76,14 @@
 - [x] 제안서의 BK15 예비 검증(66개 중 54개 개선) 코드와 자료 위치를 확인한다. (원본 ZIP 확보·체크섬 고정·66개 재현; 별도 공유 경로는 `retiming.md`, `repro/retiming-evidence.json`)
 
 - [x] 최신 main과 Retiming의 호환성을 확인한다. (2026-11-28: `1ec9e45` 병합, pytest 78개, BK15·BK50 기본 모델 API 각 4개 정책 조합 PASS. 소스 수정·NSGA-II 통합 없음)
+- [x] `feature/retiming`을 main에 병합하고 NSGA-II front 해로 다시 검증한다. (2026-12-06, pytest 81개, front 406개 × 4개 정책 위반 0건, 300세대 front 전수탐색 불일치 0건. PROGRESS.md 15절)
 
 **3. 개선안 비교 (B0 vs P1)**
 - [ ] NSGA-II와 최종 Retiming API를 통합하고 수정된 실제 스케줄·목적값을 함께 보존한다.
+  - `BakerySchedulingProblem`에 `retiming` 옵션을 추가한다. instance마다 `PreparedRetimingInstance`를 한 번 만들고, `evaluate`에서 decode 직후 `prepared.retime()`의 목적값을 반환한다. infeasible은 기존 penalty를 그대로 쓴다.
+  - 해는 순서만 담으므로 최종 front의 스케줄은 decode → retime으로 다시 만든다(둘 다 결정적). 저장 시 `checker_valid`와 이동 그룹·Δ를 함께 기록한다.
+  - `experiments/stage3-b0-p1.py`: `stage2-nsga2.py`와 같은 seed·snapshot·출력 형식. B0는 기존 결과(`results/stage2-nsga2/`)를 재사용할 수 있는지 확인한다.
+  - 동일 실행시간 기준: B0 1회 실행 시간을 측정해 P1에 같은 wall time을 준다. 평가 1회 시간이 B0(HNFSM, 상세 스케줄 없음) 대비 BK15 약 6.1배(2.22→13.53ms), BK50 약 1.9배(30.46→57.72ms)여서(retiming.md 6절) P1의 평가 횟수가 줄어든다.
 - [ ] B0 vs P1: 같은 평가 횟수(15,000)와 같은 실행 시간 두 기준, seed 10개, Wilcoxon
 - [ ] 통합 후 B0·P1의 통계적 성능을 검증한다. Retiming 자체의 시간 감소를 Pareto front·HV 향상으로 해석하지 않는다.
 - [ ] Ablation(BK15): 자원 순서 변경 허용/고정, 경계 그룹만/전체 그룹

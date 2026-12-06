@@ -272,3 +272,14 @@ OIDT는 구획별 합집합 정의 기준이다.
 - 기본 API 결과: BK15 `(519,273) → (519,272)`, `g=12`, `T_g: 0→1`; BK50 `(1202,2409) → (1202,2357)`, `g=1`, `T_g: 0→52`.
 - 이 확인은 팀 기본 모델에 대한 호환성 검증이다. `oidt="m2"` 목적값의 Retiming이나 민감도 모델 전체에 대한 지원을 추가·검증하지 않았다. Retiming은 계속 합집합 OIDT를 계산하므로 후속 통합에서 목적함수 설정을 함께 확인한다.
 - 이번에는 전체 전수탐색·성능 benchmark·기존 실험 전체 재실행·NSGA-II 통합을 수행하지 않았다. 이전 Retiming 검증 결과와 리뷰 ZIP은 보존했으며, stage-1/2 결과의 변경은 원격 팀원 commit을 가져온 것이다. 이번 검증 로그는 로컬 `scratch/retiming-main-compatibility/`에 따로 두었다.
+
+## 15. feature/retiming main 병합 후 검증 (2026-12-06)
+
+- `feature/retiming`(`0dad2e1`)을 main(`f822e29`)에 병합했다(`5f626e5`). 충돌은 이 문서 하나였고, main의 11·12절을 유지하고 Retiming 절을 13·14절로 바꿨다. main의 `f822e29`까지 decoder·checker는 바뀌지 않았다.
+- `uv run --locked pytest`: **81개 통과**.
+- `experiments/stage4-retiming-validation.py --scope current` 재실행: 신규 BK15·BK50 각 100개, 전수탐색 불일치 0건, 평균 OIDT 감소 58.69·61.06분으로 13절 수치와 같다. 출력은 보존 대상이 아니어서 저장소에 남기지 않았다.
+- **NSGA-II front 해에 대한 별도 검증**(브랜치에 없던 입력): `results/stage2-nsga2/fronts.csv`의 BK15 136개·BK50 270개 순서를 decode한 뒤, 경계/전체 그룹 × 자원 순서 허용/고정 4개 조합으로 Retiming을 돌렸다.
+  - 모든 결과에서 `verify_schedule` 위반 0건, 반환 스케줄에서 직접 다시 계산한 (makespan, OIDT)가 반환값과 같고, 원래 값보다 나빠지지 않았다.
+  - 300세대 front(BK15 31개, BK50 73개)는 모든 그룹·모든 정수 시작시각을 직접 시험하는 전수탐색과 비교했다. 전체 그룹 최선 이동과 경계 그룹 최선 OIDT 모두 불일치 0건이다.
+  - 개선 비율(자원 순서 허용): BK15 104/136, BK50 222/270. 평균 OIDT 감소는 BK15 **8.5분**, BK50 **21.1분**이다. random 순서(58.69·61.06분)보다 훨씬 작다. NSGA-II front는 이미 OIDT를 줄인 해라서 한 그룹 이동으로 줄일 여지가 작다. 자원 순서 고정이면 BK15 2.0분, BK50 2.1분이다.
+  - 이 수치는 기존 front의 사후 보정이다. P1(평가 안에서 Retiming)의 front 개선이나 HV 향상을 뜻하지 않는다.
