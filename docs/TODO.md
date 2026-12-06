@@ -79,14 +79,17 @@
 - [x] `feature/retiming`을 main에 병합하고 NSGA-II front 해로 다시 검증한다. (2026-12-06, pytest 81개, front 406개 × 4개 정책 위반 0건, 300세대 front 전수탐색 불일치 0건. PROGRESS.md 15절)
 
 **3. 개선안 비교 (B0 vs P1)**
-- [ ] NSGA-II와 최종 Retiming API를 통합하고 수정된 실제 스케줄·목적값을 함께 보존한다.
+- [x] NSGA-II와 최종 Retiming API를 통합하고 수정된 실제 스케줄·목적값을 함께 보존한다. (2026-12-06, `problem.py` `retiming` 옵션, `experiments/stage3-b0-p1.py`, PROGRESS.md 16절)
   - `BakerySchedulingProblem`에 `retiming` 옵션을 추가한다. instance마다 `PreparedRetimingInstance`를 한 번 만들고, `evaluate`에서 decode 직후 `prepared.retime()`의 목적값을 반환한다. infeasible은 기존 penalty를 그대로 쓴다.
   - 해는 순서만 담으므로 최종 front의 스케줄은 decode → retime으로 다시 만든다(둘 다 결정적). 저장 시 `checker_valid`와 이동 그룹·Δ를 함께 기록한다.
   - `experiments/stage3-b0-p1.py`: `stage2-nsga2.py`와 같은 seed·snapshot·출력 형식. B0는 기존 결과(`results/stage2-nsga2/`)를 재사용할 수 있는지 확인한다.
   - 동일 실행시간 기준: B0 1회 실행 시간을 측정해 P1에 같은 wall time을 준다. 평가 1회 시간이 B0(HNFSM, 상세 스케줄 없음) 대비 BK15 약 6.1배(2.22→13.53ms), BK50 약 1.9배(30.46→57.72ms)여서(retiming.md 6절) P1의 평가 횟수가 줄어든다.
-- [ ] B0 vs P1: 같은 평가 횟수(15,000)와 같은 실행 시간 두 기준, seed 10개, Wilcoxon
-- [ ] 통합 후 B0·P1의 통계적 성능을 검증한다. Retiming 자체의 시간 감소를 Pareto front·HV 향상으로 해석하지 않는다.
-- [ ] Ablation(BK15): 자원 순서 변경 허용/고정, 경계 그룹만/전체 그룹
+- [x] B0 vs P1: 같은 평가 횟수(15,000)와 같은 실행 시간 두 기준, seed 10개, Wilcoxon (2026-12-06, `results/stage3-b0-p1/`, PROGRESS.md 16절)
+- [x] 통합 후 B0·P1의 통계적 성능을 검증한다. Retiming 자체의 시간 감소를 Pareto front·HV 향상으로 해석하지 않는다. (2026-12-06, 보정 전 p와 승/패. 다중비교 보정 범위는 아래 팀 확인)
+- [ ] **팀 확인**: B0 vs P1 다중비교 보정 범위. 인스턴스별 주 비교 2개(같은 평가 횟수·같은 실행시간)에 Holm을 적용하면 BK50 같은 평가 횟수 HV가 p = 0.074로 5% 유의가 아니다. 지표(HV·최소 OIDT·최소 makespan)까지 묶을지도 정한다.
+- [ ] **팀 확인**: 같은 실행시간 기준 = 같은 seed B0의 `run()` 전체 시간을 P1 예산으로 준다(4 프로세스 동시 실행). 이 정의로 보고해도 되는지 확인한다.
+- [x] Ablation(BK15): 자원 순서 변경 허용/고정, 경계 그룹만/전체 그룹 (2026-12-06, 평가 15,000회 기준. 경계/전체 결과 동일, 순서 고정 시 이득 소멸. PROGRESS.md 16절)
+- [ ] `notebooks/stage3-b0-p1.ipynb`: `results/stage3-b0-p1/`을 읽어 front 비교 그림, HV box plot, 세대별 수렴(trace)을 그린다.
 
 **4. 나머지 알고리즘과 재현 실험 A 완성**
 - [ ] SPEA2를 연결한다.
