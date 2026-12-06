@@ -36,7 +36,7 @@ STAGES = [
     {"no": 4, "name": "나머지 알고리즘·재현 실험 A 완성", "section": "4. 나머지 알고리즘과 재현 실험 A 완성",
      "note": "SPEA2 → OMOPSO → GDE3 → SMPSO 연결, 5종 PF*·GMM·통계 검정"},
     {"no": 5, "name": "결과 분석·보고서", "section": "5. 결과 분석·보고서",
-     "note": "제안서 일정 12/1–12/7. 모델링 가정(B5) 문안은 먼저 써도 됨"},
+     "note": "최종 마감 12/14. 모델링 가정(B5) 문안은 먼저 써도 됨"},
 ]
 STATUS_LABEL = {"done": "완료", "mostly": "대부분 완료", "partial": "진행 중", "todo": "미착수"}
 
