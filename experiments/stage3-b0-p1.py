@@ -21,6 +21,12 @@ docs/TODO.md (C) 3, docs/PROJECT.md (B0/P1), proposal spec lines 202-210.
   fronts of all variants and budgets; RV = (1.1, 1.1) (A6, PROJECT.md).
 - Wilcoxon signed-rank (two-sided, paired by seed) of each P1 variant vs B0.
 
+Checkpoints: every finished run is written to
+results/raw/stage3-b0-p1/<instance>-<variant>-<budget>-seed<k>.json (git-ignored).
+A rerun skips runs whose checkpoint exists, so the script can be stopped and
+restarted. Delete that folder to start from scratch. A checkpoint is only
+reused when its config matches the current CONFIG.
+
 Usage: uv run python experiments/stage3-b0-p1.py [BK15] [BK50]
 Output: results/stage3-b0-p1/{summary.json, fronts.csv, runs.csv, trace.csv}
 """
@@ -36,10 +42,10 @@ from scipy.stats import wilcoxon
 
 from bakery.checker import verify_schedule
 from bakery.decoder import INFEASIBLE
-from bakery.io import save_csv, save_json
+from bakery.io import load_json, save_csv, save_json
 from bakery.metrics import hv2d, normalise, pareto_front
 from bakery.nsga2 import feasible_front, table5_nsga2
-from bakery.paths import processed_json, results_dir
+from bakery.paths import RESULTS, processed_json, results_dir
 from bakery.problem import BakerySchedulingProblem
 
 CONFIG = {
@@ -70,6 +76,35 @@ CONFIG = {
     "test": "Wilcoxon signed-rank, two-sided, paired by seed, each P1 variant vs B0",
     "processes": 4,
 }
+
+
+CHECKPOINTS = RESULTS / "raw" / "stage3-b0-p1"
+
+
+def checkpoint_path(inst, variant, budget, seed):
+    return CHECKPOINTS / f"{inst.lower()}-{variant.lower()}-{budget}-seed{seed}.json"
+
+
+def load_checkpoint(job):
+    """Saved result of a finished run, or None (missing or written under another CONFIG)."""
+    inst, variant, seed, budget, _ = job
+    path = checkpoint_path(inst, variant, budget, seed)
+    if not path.exists():
+        return None
+    saved = load_json(path)
+    return saved["result"] if saved["config"] == CONFIG else None
+
+
+def run_or_load(job):
+    saved = load_checkpoint(job)
+    if saved is not None:
+        r = saved["run"]
+        print(f"{r['instance']} {r['variant']} {r['budget']} seed {r['seed']}: loaded checkpoint", flush=True)
+        return saved
+    result = run_one(job)
+    inst, variant, seed, budget, _ = job
+    save_json(checkpoint_path(inst, variant, budget, seed), {"config": CONFIG, "result": result})
+    return result
 
 
 def run_one(job):
@@ -175,12 +210,12 @@ if __name__ == "__main__":
     jobs = [(i, v, s, "evals", None) for i in sorted(insts, reverse=True)
             for v in CONFIG["variants_by_instance"][i] for s in CONFIG["seeds"]]
     with Pool(CONFIG["processes"]) as pool:
-        res1 = pool.map(run_one, jobs, chunksize=1)
+        res1 = pool.map(run_or_load, jobs, chunksize=1)
         b0_time = {(r["run"]["instance"], r["run"]["seed"]): r["run"]["elapsed_s"]
                    for r in res1 if r["run"]["variant"] == "B0"}
         jobs2 = [(i, v, s, "time", b0_time[i, s]) for i in sorted(insts, reverse=True)
                  for v in CONFIG["time_budget_variants"] for s in CONFIG["seeds"]]
-        res2 = pool.map(run_one, jobs2, chunksize=1)
+        res2 = pool.map(run_or_load, jobs2, chunksize=1)
     results = res1 + res2
 
     fronts = pd.DataFrame([r for x in results for r in x["rows"]])
