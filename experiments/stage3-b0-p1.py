@@ -14,6 +14,9 @@ docs/TODO.md (C) 3, docs/PROJECT.md (B0/P1), proposal spec lines 202-210.
 - Run time = jMetalPy total_computing_time (whole run() including the initial
   population), the clock StoppingByTime uses. The per-generation trace times
   start after the initial population.
+- CPU time is recorded too; runs with wall/CPU > 1.2 (machine sleep or heavy
+  load) are listed in summary.json and should be rerun. Prevent sleep while
+  running, e.g. caffeinate -is uv run python experiments/stage3-b0-p1.py
 - B0 and P1 run in the same process pool so the time budget is measured under
   the same load. Times are only for B0/P1 relative comparison (AGENTS.md).
 - Final fronts are rebuilt by decode -> retime and checked with verify_schedule.
@@ -33,6 +36,7 @@ Output: results/stage3-b0-p1/{summary.json, fronts.csv, runs.csv, trace.csv}
 
 import random
 import sys
+import time
 from multiprocessing import Pool
 
 import numpy as np
@@ -123,7 +127,9 @@ def run_one(job):
                         sbx_probability=CONFIG["sbx_probability"],
                         distribution_index=CONFIG["distribution_index"],
                         snapshot_generations=snaps)
+    cpu0 = time.process_time()
     algo.run()
+    cpu_s = round(time.process_time() - cpu0, 2)
     # whole run() incl. the initial population: the same clock StoppingByTime uses
     elapsed = round(algo.total_computing_time, 2)
 
@@ -150,7 +156,8 @@ def run_one(job):
                          "checker_valid": bool(rep["is_valid"] and (ms2, oi2) == (ms, oi)),
                          "order": " ".join(map(str, order))})
     run = {"instance": inst, "variant": variant, "budget": budget, "seed": seed,
-           "time_budget_s": seconds, "elapsed_s": elapsed, "evaluations": algo.evaluations,
+           "time_budget_s": seconds, "elapsed_s": elapsed, "cpu_s": cpu_s,
+           "wall_cpu_ratio": round(elapsed / cpu_s, 3) if cpu_s else None, "evaluations": algo.evaluations,
            "generations": algo.evaluations // CONFIG["population_size"]}
     final = sorted({(r["makespan"], r["oidt"]) for r in rows if r["iteration"] == "final"})
     print(f"{inst} {variant} {budget} seed {seed}: {elapsed} s, {algo.evaluations} evals, front {final}",
@@ -199,6 +206,11 @@ def analyse(fronts: pd.DataFrame, runs: pd.DataFrame, inst: str) -> tuple[pd.Dat
     info = {"normalisation_lower": [int(x) for x in lo], "normalisation_upper": [int(x) for x in hi],
             "comparisons": comparisons, "pooled_final_fronts": pooled,
             "all_fronts_checker_valid": bool(fronts[fronts.instance == inst].checker_valid.all()),
+            # wall time well above CPU time = sleep or heavy load during the run;
+            # such runs distort the time budget and should be rerun
+            "runs_wall_cpu_ratio_max": float(runs[runs.instance == inst].wall_cpu_ratio.max()),
+            "runs_suspect_timing": runs[(runs.instance == inst) & (runs.wall_cpu_ratio > 1.2)][
+                ["variant", "budget", "seed", "elapsed_s", "cpu_s"]].to_dict("records"),
             "p1_final_rows_moved_share": float((p1.moved_group.notna()).mean()) if len(p1) else None}
     return m, info
 
