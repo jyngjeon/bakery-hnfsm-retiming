@@ -1,4 +1,4 @@
-# 진행 현황 (2026-12-06 기준)
+# 진행 현황 (2026-12-07 기준)
 
 근거는 원본 노트북(`1단계.ipynb`, 리팩토링 후 삭제)의 저장된 출력, `docs/notes/`의 전처리 노트, 리팩토링 후 `experiments/`와 `tests/`로 다시 실행한 결과다.
 
@@ -11,8 +11,8 @@
 | 단계 | 상태 | 내용 |
 |---|---|---|
 | 1. 데이터 정리, decoder, checker | **대부분 완료** | 전처리, HNFSM decoder, 독립 checker 동작. Table 1 예제는 테스트로 추가함. 미완: Gantt chart, makespan 하한 점검 |
-| 2. 알고리즘 연결 | **일부** | NSGA-II를 Table 5 설정으로 연결(2026-11-27, 9절). SPEA2·GDE3·OMOPSO·SMPSO 미연결 |
-| 3. 재현 실험 A | **일부** | NSGA-II R1/R2 완료, 지표 PDS·MSF·DPF·RHA 구현(9절). 나머지 4종, PCA + GMM, 통계 검정 없음 |
+| 2. 알고리즘 연결 | **완료 (2026-12-07)** | NSGA-II(2026-11-27, 9절), SPEA2·GDE3·OMOPSO·SMPSO(2026-12-07, 17절)를 Table 5 설정으로 연결 |
+| 3. 재현 실험 A | **일부** | 5종 R1/R2 완료(9절, 17절), 지표 PDS·MSF·DPF·RHA 구현(9절). 5종 PF* 재계산, PCA + GMM, 통계 검정 없음 |
 | 4. Retiming 구현·부분문제 검증 | **완료** | BK15·BK50 공통 모듈, 66개 회귀·신규 200개, 독립 전수탐색(13–15절). NSGA-II 통합 완료(16절) |
 | 5. B0 vs P1, Ablation | **완료 (2026-12-06)** | 같은 평가 횟수·같은 실행시간, BK15 ablation(16절). 다중비교 보정 범위 팀 확인 |
 | 6. 분석·보고서 | 미착수 | |
@@ -112,6 +112,12 @@ OIDT는 구획별 합집합 정의 기준이다.
 8. **iteration은 세대 수**다(A6). population 50 × 300세대 = 15,000회 평가이고, 50·100·200·300세대 시점의 front를 저장한다.
 9. **성능 비교 주 지표는 RHA**다(A6, 논문 Eq. 6). PF*는 같은 인스턴스에서 모든 알고리즘의 해를 합친 nondominated set이다. HV reference point는 [0, 1] 정규화 후 (1.1, 1.1)이다.
 10. SBX와 polynomial mutation의 **distribution index는 20**(jMetalPy 기본값)이다. Table 5에 값이 없다.
+11. **나머지 4종의 Table 5에 없는 설정**(2026-12-07, 17절). 모두 jMetalPy 1.9.0 구현이다.
+    - GDE3 K = 0.5(jMetalPy 기본값).
+    - OMOPSO perturbation 0.5(기본값), non-uniform mutation max_iterations = 300세대, epsilon 0.0075(jMetalPy 예제값). 목적값이 정수라 epsilon 0.0075 격자는 1보다 촘촘하므로 epsilon archive는 일반 nondominated set과 같다.
+    - OMOPSO·SMPSO leaders archive는 CrowdingDistanceArchive(50), swarm 크기와 같게 두었다.
+    - SMPSO는 jMetalPy 기본값(C1·C2 ~ U(1.5, 2.5), W = 0.1)을 Table 5 값(C1·C2 ~ U(1, 2.5), W = 0.2)으로 바꿨다. OMOPSO는 기본값이 Table 5와 같다.
+    - 세대별 front는 각 알고리즘의 `result()`에서 뽑는다. NSGA-II·SPEA2·GDE3는 population, OMOPSO는 epsilon archive, SMPSO는 leaders archive다(PSO swarm은 쓰지 않는다).
 
 ## 6. 알려진 문제
 
@@ -309,3 +315,29 @@ OIDT는 구획별 합집합 정의 기준이다.
 - 해석: 같은 평가 횟수에서는 두 인스턴스 모두 P1이 우세하다. 같은 실행시간에서는 BK15만 우세하고 BK50은 차이가 없다. BK15는 평가 1회가 약 4배 비싸져 평가를 1/4만 하고도 이기지만, BK50은 평가 횟수가 55%로 줄면서 이득이 사라진다.
 - Holm 보정을 인스턴스별 주 비교 2개(같은 평가 횟수, 같은 실행시간)에 적용하면 HV 기준 BK15는 둘 다 유의(0.012, 0.049), BK50 같은 평가 횟수는 0.074로 5% 유의가 아니다. 보정 범위는 팀 확인이 필요하다(TODO.md (A) 아래 참고).
 - **Ablation (BK15, 평가 15,000회)**: 경계 그룹만 vs 전체 그룹은 10 seed 모두 **결과가 같다**(경계 그룹 선별이 최선 OIDT를 보존한다는 13절 성질과 일치, 시간은 경계 그룹이 약 6% 짧다). 자원 순서를 고정하면 HV 0.799, B0 대비 p = 0.77로 이득이 거의 사라진다. Retiming 효과는 대부분 다른 그룹 사이로 끼어드는 이동(자원 처리 순서 변경)에서 나온다.
+
+## 17. Stage 2: SPEA2·GDE3·OMOPSO·SMPSO 연결과 R1·R2 (2026-12-07)
+
+- 코드: `src/bakery/algorithms.py`(5종 공통 `SnapshotMixin`, `table5_algorithm`), `src/bakery/nsga2.py`(같은 mixin을 쓰도록 정리, NSGA-II 결과는 그대로), `tests/test_algorithms.py`(15개, 전체 pytest 96개 통과), `experiments/stage2-algorithms.py`. 결과 `results/stage2-algorithms/`(`summary.json`, `fronts.csv`, `runs.csv`, `snapshots.csv`, `trace.csv`). run별 checkpoint는 `results/raw/stage2-algorithms/`(git 제외).
+- 설정: `stage2-nsga2.py`와 같은 seed 1–10, 15,000회 평가(300세대), 50·100·200·300세대 snapshot, decoder 설정. Table 5에 없는 값은 5절 11번.
+- 모든 snapshot front 해가 `verify_schedule` 위반 0건, OIDT 재계산 일치.
+- 지표(PDS·MSF·DPF·RHA)는 아직 계산하지 않았다. 5종 합집합 PF*로 다시 계산해야 한다(TODO (C) 4).
+
+| 인스턴스 | 알고리즘 | 시간(s, 평균) | infeasible 비율 | 최소 makespan (평균 / 최소) | 최소 OIDT (평균 / 최소) |
+|---|---|---:|---:|---|---|
+| BK15 | NSGA-II (9절) | 26.8 | 0.00022 | 472.2 / 471 | 92.5 / 74 |
+| BK15 | SPEA2 | 28.2 | 0.00024 | 472.6 / 471 | 92.7 / 56 |
+| BK15 | GDE3 | 26.5 | 0.00026 | 471.8 / 471 | 79.3 / 63 |
+| BK15 | OMOPSO | 26.3 | 0.00041 | 471.4 / 471 | 87.8 / 56 |
+| BK15 | SMPSO | 25.8 | 0.00202 | 472.6 / 471 | 100.9 / 84 |
+| BK50 | NSGA-II (9절) | 304.9 | 0 | 986.3 / 960 | 1324 / 1208 |
+| BK50 | SPEA2 | 314.5 | 0 | 982.7 / 952 | 1403 / 1124 |
+| BK50 | GDE3 | 331.2 | 0 | 1004.2 / 970 | 1512 / 1395 |
+| BK50 | OMOPSO | 324.7 | 0 | 1002.6 / 975 | 1459 / 1172 |
+| BK50 | SMPSO | 325.4 | 0 | 1012.4 / 994 | 1574 / 1320 |
+
+- 시간은 8 프로세스 동시 실행 기준이다. 5종 모두 decoder 평가가 시간의 대부분이라 차이가 작다(논문 p.14도 알고리즘 간 차이가 작다고 쓴다).
+- **infeasible(A2)**: SMPSO BK15가 0.2%로 가장 높고, seed 하나에서 254회(1.7%)가 나왔다. 나머지는 0.04% 이하, BK50은 모두 0이다. A2 결정의 "PSO 계열에서 발생률이 크면 다시 논의" 조건에는 해당하지 않는다고 본다(팀 확인).
+- **논문과 경향 비교(잠정, 지표 계산 전)**: BK50에서 SPEA2가 최소 makespan·최소 OIDT 평균 모두 가장 좋고 NSGA-II가 그 다음이다. 논문도 BK50 PF*가 NSGA-II와 SPEA2 해로만 이루어졌다고 쓴다(p.11). SMPSO는 두 인스턴스 모두 가장 약하다. 논문도 SMPSO를 가장 약한 알고리즘으로 꼽는다(p.11–13). BK15는 최소 makespan 471에 5종 모두 도달해 차이가 OIDT 쪽에서만 난다.
+- BK50 SPEA2 최소 OIDT 1124는 논문 E2 1243보다 낮다. NSGA-II 1208과 같은 원인(오븐 구획 수·OIDT 정의, 12절)으로 보이며, 해당 스케줄 확인은 아직 하지 않았다.
+

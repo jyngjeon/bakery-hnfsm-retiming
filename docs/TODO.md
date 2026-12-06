@@ -1,4 +1,4 @@
-# TODO (2026-12-06 기준)
+# TODO (2026-12-07 기준)
 
 ## (A) 팀 결정 필요 (2026-11-26 전 항목 결정)
 
@@ -46,7 +46,8 @@
 - [x] **B1.** decoder와 CP-SAT의 UNLIMITED 기계 처리를 고친다. (2026-11-24 리팩토링 때 수정, `tests/test_decoder.py`)
 - [ ] **B2.** BK50 Group 31의 2회차 Boxing 자원 공백을 처리한다(Manual로 보정할지 팀 확인).
 - [x] **B3.** 알고리즘 설정을 Table 5에 맞추고(population 50, SBX rate 1, polynomial mutation 1/NG, binary tournament) seed를 고정한다. 실행 설정을 기록한다.
-  - 2026-11-27: NSGA-II는 `experiments/stage2-nsga2.py`로 해소(seed 1–10, `random`·`numpy.random` 고정, CONFIG를 `summary.json`에 저장). 나머지 4종도 같은 형식으로 연결한다.
+  - 2026-11-27: NSGA-II는 `experiments/stage2-nsga2.py`로 해소(seed 1–10, `random`·`numpy.random` 고정, CONFIG를 `summary.json`에 저장).
+  - 2026-12-07: 나머지 4종도 같은 형식으로 연결했다(`experiments/stage2-algorithms.py`).
 - [x] **B4.** 원본 노트북 cell 14의 "논문 BK15 PF* 최소 makespan 약 471분" 표현. 노트북을 삭제해 해소. 보고서에는 출처를 CP-SAT 결과와 Fig. 7a 판독으로 적는다.
 - [ ] **B5.** 모델링 가정(PROGRESS.md 5절)을 보고서용 문서로 확정한다. 대상은 OIDT 정의, batch, tie-break, co-baking, infeasible 처리다.
   - 2026-11-26: 내용은 팀 결정으로 확정했다(PROGRESS.md 5절, `decisions-A.md`). 보고서 문안 작성이 남았다.
@@ -92,11 +93,12 @@
 - [x] `notebooks/stage3-b0-p1.ipynb`: `results/stage3-b0-p1/`을 읽어 front 비교 그림, HV box plot, 세대별 수렴(trace)을 그린다. (2026-12-06)
 
 **4. 나머지 알고리즘과 재현 실험 A 완성**
-- [ ] SPEA2를 연결한다.
-- [ ] OMOPSO를 연결한다(uniform + non-uniform mutation, Table 5 계수).
-- [ ] GDE3를 연결한다(CR=1, F=0.4).
-- [ ] SMPSO를 연결한다(Table 5 계수).
-- [ ] 4종 R1·R2: `experiments/stage2-nsga2.py`와 같은 seed·snapshot·출력 형식
+- [x] SPEA2를 연결한다. (2026-12-07, `src/bakery/algorithms.py`, PROGRESS.md 17절)
+- [x] OMOPSO를 연결한다(uniform + non-uniform mutation, Table 5 계수). (2026-12-07)
+- [x] GDE3를 연결한다(CR=1, F=0.4). (2026-12-07)
+- [x] SMPSO를 연결한다(Table 5 계수). (2026-12-07, jMetalPy 기본 계수를 Table 5 값으로 덮어씀)
+- [x] 4종 R1·R2: `experiments/stage2-nsga2.py`와 같은 seed·snapshot·출력 형식 (2026-12-07, `results/stage2-algorithms/`, front 전부 checker 통과)
+- [ ] **팀 확인**: Table 5에 없는 설정(PSO leaders archive 50, OMOPSO epsilon 0.0075, GDE3 K 0.5)과 SMPSO BK15 infeasible 0.2%(seed 최대 1.7%)를 A2 기준에서 문제없다고 볼지 (PROGRESS.md 5절 11번, 17절)
 - [ ] 5종 합집합으로 PF*를 다시 만들고 PDS·MSF·DPF·RHA를 재계산한다. 현재 PF*는 NSGA-II만으로 만든 잠정값이다.
 - [ ] PCA + GMM cluster
 - [ ] 통계 검정: Kruskal–Wallis, Wilcoxon, Holm
