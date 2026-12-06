@@ -205,6 +205,8 @@ OIDT는 구획별 합집합 정의 기준이다.
   - 계산 시간은 하드웨어와 구현이 달라 비교하지 않는다. 논문의 decoder가 훨씬 느렸던 것으로 보인다.
 - 논문 BK50 E1 판독을 940–960에서 **≈ 934**로 고친다. Fig. 10a의 PF* 첫 점이 (934, 2590)이고, 본문의 E1→E2 +61 / −1348과 E2 OIDT 1243이 함께 맞는다(934 + 61 = 995, 1243 + 1348 = 2591). CP-SAT 931(8절)과도 모순이 없다.
 
+- **seed별 E1→E2 (2026-12-06 추가, 300세대 front)**: 논문은 run 하나의 값(BK15 +9 / −21, BK50 +61 / −1348)이다. 재현 seed 10개에서 "makespan을 조금 늘리면 OIDT를 크게 줄일 수 있다"는 경향은 BK50 10/10, BK15 9/10 seed에서 나타난다(BK15 seed 1은 front가 점 하나). 크기는 seed마다 다르다: BK15 중앙값 +13.5 / −35.5, BK50 중앙값 +116 / −850.5(범위 −225 ~ −1091). BK50은 논문보다 makespan을 더 늘려야 하고 OIDT 감소폭은 작다.
+
 ## 10. 팀 공유용 현황판 (2026-11-27)
 
 - `status/index.html`: 진행 순서(단계별 진행 막대), 다음 할일, 팀 확인 필요 항목, NSGA-II 논문 대조, 전체 할일을 한 쪽에 모았다. 외부 자원 없이 브라우저로 바로 열린다.
@@ -286,6 +288,7 @@ OIDT는 구획별 합집합 정의 기준이다.
 
 ## 16. Stage 3: B0 vs P1, Ablation (2026-12-06)
 
+- 보기: `notebooks/stage3-b0-p1.ipynb`(실행 점검, 비교표와 Holm 예시, 합친 front, seed별 HV, 평가 횟수·실행시간 기준 수렴, ablation).
 - 코드: `src/bakery/problem.py`(`retiming` 옵션, `schedule(order)`), `src/bakery/nsga2.py`(Table 5 NSGA-II, stage2와 같은 snapshot 클래스), `tests/test_problem.py`, `experiments/stage3-b0-p1.py`. 결과 `results/stage3-b0-p1/`(`summary.json`, `runs.csv`, `fronts.csv`, `trace.csv`). run별 checkpoint는 `results/raw/stage3-b0-p1/`(git 제외).
 - 설정: Table 5 NSGA-II, seed 1–10, 4 프로세스. B0 = stage2와 같은 설정이며 BK15·BK50 모두 stage2 300세대 front와 **같은 결과**를 재현했다. P1 = decode 직후 Retiming(기본: 경계 그룹, 자원 순서 변경 허용)한 목적값을 NSGA-II에 전달. infeasible은 retime하지 않는다.
 - 두 예산: (1) 평가 15,000회, (2) 같은 실행시간 = 같은 seed B0의 `run()` 전체 시간(초기 population 포함, jMetalPy `StoppingByTime`과 같은 시계). 세대 단위로 종료를 확인하므로 P1이 최대 한 세대만큼 더 쓸 수 있다. 모든 run의 wall/CPU 비는 1.003 이하로 절전·과부하 영향이 없었다.
