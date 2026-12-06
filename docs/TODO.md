@@ -1,4 +1,4 @@
-# TODO (2026-11-27 기준)
+# TODO (2026-11-28 기준)
 
 ## (A) 팀 결정 필요 (2026-11-26 전 항목 결정)
 
@@ -71,12 +71,16 @@
 - [x] BK50 최소 OIDT 1208이 논문 E2 1243보다 낮은 원인을 확인한다(오븐 구획 9 vs 10, OIDT 정의). 해당 스케줄을 Gantt로 본다. (2026-12-02, `results/stage2-gantt-audit/`, PROGRESS.md 12절)
 
 **2. Retiming**
-- [ ] 명세(`proposal/proposal-idea-01-event-point-retiming.md`)대로 한 그룹 Event-Point Retiming을 구현한다.
-- [ ] 부분문제 검증: 소형 예제를 전수탐색해 비교한다.
-- [ ] 제안서의 BK15 예비 검증(66개 중 54개 개선) 코드와 자료 위치를 확인한다(확인 필요).
+- [x] 명세(`proposal/proposal-idea-01-event-point-retiming.md`)대로 한 그룹 Event-Point Retiming을 구현한다. (2026-11-28: BK15·BK50 공통 최종 모듈, 성능 최적화·API 보완 완료)
+- [x] 부분문제 검증: 소형 예제를 전수탐색해 비교한다. (266개 전체·두 정책, 17,712개 부분문제, 불일치 0건; pytest 68개 통과)
+- [x] 제안서의 BK15 예비 검증(66개 중 54개 개선) 코드와 자료 위치를 확인한다. (원본 ZIP 확보·체크섬 고정·66개 재현; 별도 공유 경로는 `retiming.md`, `repro/retiming-evidence.json`)
+
+- [x] 최신 main과 Retiming의 호환성을 확인한다. (2026-11-28: `1ec9e45` 병합, pytest 78개, BK15·BK50 기본 모델 API 각 4개 정책 조합 PASS. 소스 수정·NSGA-II 통합 없음)
 
 **3. 개선안 비교 (B0 vs P1)**
+- [ ] NSGA-II와 최종 Retiming API를 통합하고 수정된 실제 스케줄·목적값을 함께 보존한다.
 - [ ] B0 vs P1: 같은 평가 횟수(15,000)와 같은 실행 시간 두 기준, seed 10개, Wilcoxon
+- [ ] 통합 후 B0·P1의 통계적 성능을 검증한다. Retiming 자체의 시간 감소를 Pareto front·HV 향상으로 해석하지 않는다.
 - [ ] Ablation(BK15): 자원 순서 변경 허용/고정, 경계 그룹만/전체 그룹
 
 **4. 나머지 알고리즘과 재현 실험 A 완성**

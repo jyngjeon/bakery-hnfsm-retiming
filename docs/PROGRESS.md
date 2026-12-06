@@ -1,4 +1,4 @@
-# 진행 현황 (2026-11-27 기준)
+# 진행 현황 (2026-11-28 기준)
 
 근거는 원본 노트북(`1단계.ipynb`, 리팩토링 후 삭제)의 저장된 출력, `docs/notes/`의 전처리 노트, 리팩토링 후 `experiments/`와 `tests/`로 다시 실행한 결과다.
 
@@ -11,7 +11,7 @@
 | 1. 데이터 정리, decoder, checker | 11/09–11/12 | **대부분 완료** | 전처리, HNFSM decoder, 독립 checker 동작. Table 1 예제는 테스트로 추가함. 미완: Gantt chart, makespan 하한 점검 |
 | 2. 알고리즘 연결 | 11/13–11/16 | **일부** | NSGA-II를 Table 5 설정으로 연결(2026-11-27, 9절). SPEA2·GDE3·OMOPSO·SMPSO 미연결 |
 | 3. 재현 실험 A | 11/17–11/20 | **일부** | NSGA-II R1/R2 완료, 지표 PDS·MSF·DPF·RHA 구현(9절). 나머지 4종, PCA + GMM, 통계 검정 없음 |
-| 4. Retiming 구현·부분문제 검증 | 11/19–11/25 | **이 저장소에 없음** | 명세는 `docs/proposal/`에 있음. 제안서의 BK15 예비 검증 코드 위치 확인 필요 |
+| 4. Retiming 구현·부분문제 검증 | 11/19–11/25 | **독립 구현·검증 완료 (2026-11-28 추가)** | BK15·BK50 공통 모듈, 66개 회귀·신규 200개, 독립 전수탐색·성능 최적화. NSGA-II 통합은 미수행 |
 | 5. B0 vs P1, Ablation | 11/26–11/30 | 미착수 | |
 | 6. 분석·보고서 | 12/1–12/7 | 미착수 | |
 
@@ -247,3 +247,28 @@ OIDT는 구획별 합집합 정의 기준이다.
   1. **OIDT 정의 (`union` vs `M2`)**: `1208`은 구획별 점유구간 합집합(`union`) 기준이다. 동일 스케줄에 논문 식 M2를 그대로 적용하면 `co-bake overlap = 1059`분이 이중 차감되어 **`oidt_m2 = 149`**로 한 자릿수 규모까지 떨어진다. 따라서 논문 E2 `1243`은 무제한 중첩 기준 M2가 아니라 합집합 기준과 같은 스케일이다.
   2. **오븐 구획 수 (9 vs 10, Oven 7 누락)**: `1208` 순서(`seed 8`)에 누락된 10번째 구획(`Oven 7`, `Oven B`)을 복원해 디코딩해도 결과는 `(1022, 1208)`로 동일하다(`Oven 6` 2건, `Oven 8` 3건으로 여유가 있어 5번째 구획으로 넘치지 않기 때문). 반면 `iter=300` front 73개 순서 중 22개(예: `seed 1`의 `(1056, 1243)`)에서는 10구획일 때 greedy `first_fit`이 5번째 구획(`Oven 7`)에 그룹을 먼저 배치해 오히려 긴 유휴구간이 생기며 `(1136, 2503)`으로 악화되었다.
   3. **seed 수 및 makespan 트레이드오프**: 논문 R1 프로토콜(1 run, `seed 1`)에서의 최소 OIDT는 **`1243`**(`(1056, 1243)`)으로 논문 E2와 같다. `1208`은 10개 seed 중 `seed 8` 한 곳에서만 나왔으며, `makespan = 1022`로 논문 E2(`995`)보다 27분 길어 더 높은 makespan을 감수하고 OIDT를 35분 줄인 트레이드오프 해다(10개 seed 최소 OIDT 중앙값 `1330.0`).
+
+## 13. Retiming 독립 구현·검증 완료 (2026-11-28)
+
+- `src/bakery/retiming.py`: BK15·BK50 공통 Group-Based Event-Point Retiming 최종 버전. 한 그룹 전체 이동, 고정 배정, Pareto 비악화, 결정적 동률 처리를 유지한다.
+- 기존 코드의 BK15 하드코딩·UNLIMITED 처리·절대경로·비결정적 동률 문제를 보완했다. 기존 66개에서 순서 변경 허용 54개, 고정 48개 개선과 최적 목적값을 재현했다.
+- 독립 전수탐색은 `src/bakery/retiming_audit.py`에 분리했다. 기존 66개 + 신규 BK15·BK50 각 100개 전체에서 17,712개 그룹·정책 부분문제와 18,606,440개 정수 시각을 검사했고 불일치 0건이었다.
+- 신규 100개씩에서 각각 96개 OIDT 개선, 평균 감소량은 58.69분·61.06분이었다. BK15 생성 실패 2건은 성공 표본과 별도로 기록했다. Checker·불변조건·Pareto 비악화 위반은 0건이었다.
+- 성능 최적화 전후 1,064개 정책·탐색 범위 조합의 목적값·선택 이동·시각·배정이 모두 일치했다. 기존 테스트를 유지하고 총 pytest 68개를 통과했다.
+- 준비 객체 재사용 시 평균 Retiming 비용은 BK15 21.92→9.97ms, BK50 72.26→24.63ms로 감소했다. 이는 구현 비용 비교이며 HNFSM 단독 대비 후처리 비용과 NSGA-II 탐색 성능 향상을 구분한다.
+- API는 `PreparedRetimingInstance(json_path)`, `prepared.instance`, `prepared.retime(schedule_df)`다. 입력 instance/JSON 불일치와 내용 변경을 검사한다. 저장·시각화 정렬은 `schedule_for_export()`에서 수행한다.
+- 최종 결과: `results/stage4-retiming-validation-20261126T105021665036Z/`, `results/stage4-retiming-performance-20261127T153937355670Z/`. 기존 JSON·CSV와 당시 code/data/revision 기록은 재작성하지 않는다.
+- 최적화 전 기준은 생산 패키지 밖의 `repro/retiming-baseline/`에, 외부 파일럿 원본·필수 파일 해시는 `repro/retiming-evidence.json`에 보존했다. 공유용 실행 경로와 scope 구분은 [retiming.md](retiming.md)를 따른다.
+- 위 검증·성능 수치는 기존 로컬 기준 `4ac203ad…`에서 보존한 결과다. NSGA-II 통합·B0/P1 평가 예산/시간 비교·통계 검증·다른 알고리즘·최종 보고서는 완료로 처리하지 않는다. 최신 main 반영과 별도의 호환성 검증 범위는 아래에 기록한다.
+
+## 14. 최신 main(`1ec9e45`) 병합 및 Retiming 호환성 확인 (2026-11-28)
+
+- 확정 공유 대상 34개를 로컬 commit `3c9ac5a`로 보존했다. `origin/main`의 후속 commit 6개(최신 `1ec9e4524d0139881b398b5b6aee7a80802acba6`)를 `feature/retiming`에 반영했다. 로컬 main과 원격 브랜치는 변경하지 않았다.
+- `.gitignore`, 이 문서, `TODO.md`의 충돌은 양쪽 내용을 합쳤다. README는 자동 병합되었고, 팀원의 NSGA-II R1/R2·지표·논문 대조, TODO (A) 확정 결정, 수행 순서, 현황판 기록을 유지했다.
+- decoder에 민감도 옵션이 추가되었지만 기본값은 `oven_rule="first_fit", cobake="any", oidt="union"`으로 그대로다. instance 구조·상세 스케줄 열·기본 반환형은 유지되었다. problem의 `**decode_kwargs` 전달과 기본/명시적 기본값의 단일 평가를 확인했다. Retiming을 problem에 연결하지 않았다.
+- 현재 팀 결정인 합집합 OIDT·자유로운 같은 그룹 co-baking·batch 전개·first-fit·infeasible penalty는 기존 Retiming 가정과 일치한다. Checker·전처리·정제 데이터·의존성 설정은 upstream에서 바뀌지 않았다. Retiming 소스·탐색 정책·검증 강도에 대한 호환성 수정은 필요하지 않았다.
+- 병합 작업 트리에서 `uv run --locked pytest`: **78개 통과**(2.11초). 기존 Retiming 테스트의 기대값은 변경하지 않았다.
+- BK15·BK50 원래 순서 스케줄 각 1개에 대해 경계/전체 그룹 × 자원 순서 변경 허용/고정의 4개 조합, 준비 객체와 기존 `retime_schedule` API, 입력 불변성·저장 정렬을 확인했다. 독립 Checker·불변조건·Pareto 비악화 위반은 모두 0건이었다.
+- 기본 API 결과: BK15 `(519,273) → (519,272)`, `g=12`, `T_g: 0→1`; BK50 `(1202,2409) → (1202,2357)`, `g=1`, `T_g: 0→52`.
+- 이 확인은 팀 기본 모델에 대한 호환성 검증이다. `oidt="m2"` 목적값의 Retiming이나 민감도 모델 전체에 대한 지원을 추가·검증하지 않았다. Retiming은 계속 합집합 OIDT를 계산하므로 후속 통합에서 목적함수 설정을 함께 확인한다.
+- 이번에는 전체 전수탐색·성능 benchmark·기존 실험 전체 재실행·NSGA-II 통합을 수행하지 않았다. 이전 Retiming 검증 결과와 리뷰 ZIP은 보존했으며, stage-1/2 결과의 변경은 원격 팀원 commit을 가져온 것이다. 이번 검증 로그는 로컬 `scratch/retiming-main-compatibility/`에 따로 두었다.
