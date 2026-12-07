@@ -20,6 +20,7 @@
 - `docs/PROJECT.md`: 과제 목차, 범위, 실험 계획, 수행 순서
 - `docs/PROGRESS.md`: 진행 현황, 모델링 가정, 데이터 처리 결정, 알려진 문제
 - `docs/TODO.md`: 팀 결정 대기 항목, 필수 수정, 남은 작업
+- `docs/report-plan.md`: 최종 보고(슬라이드) 구성안, 세부 분석 목록, 일정
 - `docs/paper-conformance.md`: 원논문 대비 구현 적합성 검토
 - `docs/proposal/`: 제안서 PDF, Retiming 개선안 명세
 - `docs/notes/`: 팀원 전처리 노트(docx)

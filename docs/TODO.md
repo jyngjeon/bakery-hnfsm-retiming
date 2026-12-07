@@ -111,15 +111,34 @@
 - [ ] 평가 횟수에 따른 HV 수렴, 알고리즘별 계산 시간
 - [x] ~~BK20 적용~~ (2026-12-07 제외 결정: 원논문에 없는 데이터)
 
-**5. 새 방향 (2026-12-07, `docs/direction-2026-12-07.md`)**
-- [x] 방향 A: P1 탐색 중 평가에서 checker·불변조건 검사·JSON 해시 검사를 끄고, 최종 front만 검사한다. B2 재실행 전에 넣는다(2026-12-07 결정).
-- [x] B2 반영 후 재실행 (2026-12-07 완료, 결과는 PROGRESS.md 20절): preprocess → stage2-nsga2(BK50) → stage2-algorithms(BK50) → stage3-b0-p1(BK15·BK50, 방향 A 반영) → a-decisions(BK50) → stage2-gantt-audit → stage2-reproduction-a
-- [ ] CP-SAT OIDT 목적식(합집합 정의, 그룹별 elementary segment BoolVar). decoder `oidt_union`·checker와 대조
-- [ ] 소형 반례: 모든 permutation decode의 최소 OIDT vs CP-SAT 최소 OIDT (같은 makespan 상한)
+**5. 최종 보고 준비 (2026-12-08 정리, `docs/report-plan.md`)**
+
+핵심은 Retiming이다. 세부 분석(G1–G8)을 먼저 하고, CP-SAT은 시간이 남을 때 한다.
+
+완료
+- [x] 방향 A: P1 탐색 중 평가에서 checker·불변조건 검사·JSON 해시 검사를 끄고, 최종 front만 검사한다. (2026-12-07)
+- [x] B2 반영 후 BK50 재실행 (2026-12-07, PROGRESS.md 20절)
+- [x] G1 Retiming 이동 방향과 regular measure (PROGRESS.md 19절)
+- [x] G2 Retiming 스케줄의 도달 가능성 (2026-12-08, `experiments/stage3-reachability.py`, PROGRESS.md 21절)
+
+세부 분석 (`docs/report-plan.md` 4절)
+- [ ] G3 이동: Δ 분포, 옮겨지는 그룹·구획, 자원 순서 변경 여부
+- [ ] G4 해: 해 하나당 OIDT 감소량·감소율 (요약 수치는 PROGRESS.md 21절, 그림 필요)
+- [ ] G5 front: 이득이 나는 front 위치, 같은 makespan에서 OIDT 비교
+- [ ] G6 탐색: P0(B0 최종 front에 사후 Retiming) vs P1, 세대별 HV 수렴
+- [ ] G7 인스턴스: BK50 seed 3·5 원인, 효과 크기와 신뢰구간
+- [ ] G8 비교: P1 front를 5종 PF*·RHA 기준에 놓기
+
+CP-SAT (시간이 남을 때, 순서대로)
+- [ ] BK50 makespan polish: P1 해 hint, 시간 제한. bound·gap은 보고하지 않는다
+- [ ] OIDT 목적식(합집합 정의, 그룹별 elementary segment BoolVar). decoder `oidt_union`·checker와 대조
+- [ ] 소형 반례: 모든 permutation decode front vs CP-SAT exact front
 - [ ] BK15 exact front(ε-constraint), 5종 PF*·B0·P1과 비교
-- [ ] P0(B0 최종 front에 사후 Retiming) vs P1 HV 비교, P1을 5종 PF*·RHA 기준으로 평가
-- [ ] (선택) BK50 CP-SAT polish(P1 해 hint, 시간 제한). bound·gap은 보고하지 않는다
-- [ ] **팀 확인**: 새 방향 채택 범위(반례 + BK15 exact front까지 권장, k-group LNS는 선택)
+
+- [x] ~~k-group LNS~~ (2026-12-08: 구현하지 않고 보고서 논의로만 다룸)
+- [ ] **팀 확인**: 보고서 주장 방식(BK15 주 근거, BK50은 방향 + 원인 분석)
 
 **6. 결과 분석·보고서**
-- [ ] 결과 분석, 시각화, 보고서 작성
+- [ ] 최종 보고서는 슬라이드다. 구성안은 `docs/report-plan.md` 3절
+- [ ] 슬라이드 1–5(배경, 문제, 재현, 개선 아이디어, Retiming 결과) 초안
+- [ ] 슬라이드 6–8(세부 분석, 선택 CP-SAT, 결론·한계)
