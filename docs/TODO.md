@@ -99,10 +99,11 @@
 - [x] SMPSO를 연결한다(Table 5 계수). (2026-12-07, jMetalPy 기본 계수를 Table 5 값으로 덮어씀)
 - [x] 4종 R1·R2: `experiments/stage2-nsga2.py`와 같은 seed·snapshot·출력 형식 (2026-12-07, `results/stage2-algorithms/`, front 전부 checker 통과)
 - [ ] **팀 확인**: Table 5에 없는 설정(PSO leaders archive 50, OMOPSO epsilon 0.0075, GDE3 K 0.5)과 SMPSO BK15 infeasible 0.2%(seed 최대 1.7%)를 A2 기준에서 문제없다고 볼지 (PROGRESS.md 5절 11번, 17절)
-- [ ] 5종 합집합으로 PF*를 다시 만들고 PDS·MSF·DPF·RHA를 재계산한다. 현재 PF*는 NSGA-II만으로 만든 잠정값이다.
-- [ ] PCA + GMM cluster
-- [ ] 통계 검정: Kruskal–Wallis, Wilcoxon, Holm
-- [ ] 논문과 경향을 비교한다(E1≠E2, front 모양, BK50 알고리즘 순위).
+- [x] 5종 합집합으로 PF*를 다시 만들고 PDS·MSF·DPF·RHA를 재계산한다. (2026-12-07, R1 = seed 1(논문 방식), R2 = 10 seeds. `experiments/stage2-reproduction-a.py`, PROGRESS.md 18절)
+- [x] PCA + GMM cluster (2026-12-07, 논문 방식(인스턴스 합침)과 인스턴스별 민감도)
+- [x] 통계 검정: Kruskal–Wallis, Wilcoxon, Holm (2026-12-07, R2, 쌍별 Wilcoxon rank-sum + Holm 10쌍)
+- [x] 논문과 경향을 비교한다(E1≠E2, front 모양, BK50 알고리즘 순위). (2026-12-07, `notebooks/stage2-reproduction-a.ipynb`, PROGRESS.md 18절)
+- [ ] **팀 확인**: 재현 실험 A 보고 방식. (1) GMM은 인스턴스를 합치면 R1에서 퇴화(A 1점)하므로 인스턴스별 결과를 함께 실을지, (2) 주 결론을 R2 통계 검정에 둘지, (3) 쌍별 검정을 unpaired rank-sum으로 한 것
 
 **추가 실험**
 - [ ] 가정 민감도: batch, oven 선택 규칙, OIDT 정의

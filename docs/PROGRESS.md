@@ -12,7 +12,7 @@
 |---|---|---|
 | 1. 데이터 정리, decoder, checker | **대부분 완료** | 전처리, HNFSM decoder, 독립 checker 동작. Table 1 예제는 테스트로 추가함. 미완: Gantt chart, makespan 하한 점검 |
 | 2. 알고리즘 연결 | **완료 (2026-12-07)** | NSGA-II(2026-11-27, 9절), SPEA2·GDE3·OMOPSO·SMPSO(2026-12-07, 17절)를 Table 5 설정으로 연결 |
-| 3. 재현 실험 A | **일부** | 5종 R1/R2 완료(9절, 17절), 지표 PDS·MSF·DPF·RHA 구현(9절). 5종 PF* 재계산, PCA + GMM, 통계 검정 없음 |
+| 3. 재현 실험 A | **완료 (2026-12-07)** | 5종 R1/R2(9절, 17절), 5종 PF*로 지표 재계산, 통계 검정, PCA + GMM, 논문 대조(18절). GMM 방식은 팀 확인 |
 | 4. Retiming 구현·부분문제 검증 | **완료** | BK15·BK50 공통 모듈, 66개 회귀·신규 200개, 독립 전수탐색(13–15절). NSGA-II 통합 완료(16절) |
 | 5. B0 vs P1, Ablation | **완료 (2026-12-06)** | 같은 평가 횟수·같은 실행시간, BK15 ablation(16절). 다중비교 보정 범위 팀 확인 |
 | 6. 분석·보고서 | 미착수 | |
@@ -66,6 +66,7 @@ OIDT는 구획별 합집합 정의 기준이다.
 | CP-SAT 최소 makespan | 471 (OPTIMAL) | 미실행 |
 | NSGA-II 데모 front (seed 2001) | (475, 300) … (503, 142), 5개 | – |
 | NSGA-II Table 5, seed 10개 합친 front (9절) | (471, 119), (474, 86), (491, 74) | (960, 1956) … (1022, 1208), 7개 |
+| 5종 × seed 10개 PF* (R2, 18절) | (471, 100), (474, 86), (479, 73), (520, 56) | (952, 1807) … (1089, 1124), 11개 (NSGA-II 6, SPEA2 5) |
 | random search 최소 makespan (검토 시 별도 재실행) | 474 (3000회) | 1057 (300회) |
 | random 순서 중 infeasible 비율 | 3.4% (102/3000) | 0% (0/300) |
 | decoder 1회 평가 시간 | 약 1.5 ms | 약 21 ms |
@@ -321,7 +322,7 @@ OIDT는 구획별 합집합 정의 기준이다.
 - 코드: `src/bakery/algorithms.py`(5종 공통 `SnapshotMixin`, `table5_algorithm`), `src/bakery/nsga2.py`(같은 mixin을 쓰도록 정리, NSGA-II 결과는 그대로), `tests/test_algorithms.py`(15개, 전체 pytest 96개 통과), `experiments/stage2-algorithms.py`. 결과 `results/stage2-algorithms/`(`summary.json`, `fronts.csv`, `runs.csv`, `snapshots.csv`, `trace.csv`). run별 checkpoint는 `results/raw/stage2-algorithms/`(git 제외).
 - 설정: `stage2-nsga2.py`와 같은 seed 1–10, 15,000회 평가(300세대), 50·100·200·300세대 snapshot, decoder 설정. Table 5에 없는 값은 5절 11번.
 - 모든 snapshot front 해가 `verify_schedule` 위반 0건, OIDT 재계산 일치.
-- 지표(PDS·MSF·DPF·RHA)는 아직 계산하지 않았다. 5종 합집합 PF*로 다시 계산해야 한다(TODO (C) 4).
+- 지표(PDS·MSF·DPF·RHA)는 5종 합집합 PF*로 18절에서 계산했다.
 
 | 인스턴스 | 알고리즘 | 시간(s, 평균) | infeasible 비율 | 최소 makespan (평균 / 최소) | 최소 OIDT (평균 / 최소) |
 |---|---|---:|---:|---|---|
@@ -340,4 +341,67 @@ OIDT는 구획별 합집합 정의 기준이다.
 - **infeasible(A2)**: SMPSO BK15가 0.2%로 가장 높고, seed 하나에서 254회(1.7%)가 나왔다. 나머지는 0.04% 이하, BK50은 모두 0이다. A2 결정의 "PSO 계열에서 발생률이 크면 다시 논의" 조건에는 해당하지 않는다고 본다(팀 확인).
 - **논문과 경향 비교(잠정, 지표 계산 전)**: BK50에서 SPEA2가 최소 makespan·최소 OIDT 평균 모두 가장 좋고 NSGA-II가 그 다음이다. 논문도 BK50 PF*가 NSGA-II와 SPEA2 해로만 이루어졌다고 쓴다(p.11). SMPSO는 두 인스턴스 모두 가장 약하다. 논문도 SMPSO를 가장 약한 알고리즘으로 꼽는다(p.11–13). BK15는 최소 makespan 471에 5종 모두 도달해 차이가 OIDT 쪽에서만 난다.
 - BK50 SPEA2 최소 OIDT 1124는 논문 E2 1243보다 낮다. NSGA-II 1208과 같은 원인(오븐 구획 수·OIDT 정의, 12절)으로 보이며, 해당 스케줄 확인은 아직 하지 않았다.
+
+## 18. 재현 실험 A: 5종 PF*, 지표, 통계 검정, PCA + GMM (2026-12-07)
+
+- 보기: `notebooks/stage2-reproduction-a.ipynb`(실행 점검, PF*와 기여 알고리즘, iteration별 front, Table 4 대조, DPF·RHA 추이, 통계, GMM, 계산 시간).
+- 코드: `experiments/stage2-reproduction-a.py`(최적화 없이 `stage2-nsga2`·`stage2-algorithms`의 저장된 front만 읽음), `src/bakery/paper_ref.py`(Table 4 5종 PDS·MSF 정확값, 본문 정성 결과 추가). 결과 `results/stage2-reproduction-a/`(`summary.json`, `metrics.csv`, `stats.csv`, `clusters.csv`, `pf-star.csv`, `table4.csv`). scikit-learn 추가(`uv add`).
+- **두 범위**:
+  - R1(논문 방식): 알고리즘·iteration마다 1회 실행 = seed 1. PF*는 seed 1의 5종 × 4 iteration front 합집합이다.
+  - R2: seed 1–10. PF*는 5 × 10 × 4개 front 전체의 합집합이다.
+  - 9절의 NSGA-II 지표(NSGA-II만으로 만든 잠정 PF* 기준)는 이 절의 값으로 대체한다.
+- 정규화(RHA, DPF_norm)는 범위·인스턴스별 모든 front의 min/max, RV (1.1, 1.1)이다(A6).
+- **통계(R2)**: 인스턴스·iteration·지표별로 Kruskal–Wallis(5종) 후 쌍별 Wilcoxon rank-sum(양측)을 하고, 10쌍에 Holm을 적용한다. 알고리즘이 다르면 같은 seed라도 실행이 독립이므로 짝지은 signed-rank가 아니라 rank-sum을 쓴다.
+
+**PF***
+
+| 인스턴스 | 범위 | \|PF*\| | E1 | E2 | PF* 점을 찾은 알고리즘 |
+|---|---|---:|---|---|---|
+| BK15 | R1 | 6 | (471, 146) | (531, 70) | GDE3 2, OMOPSO 2, NSGA-II 1, SPEA2 1 |
+| BK15 | R2 | 4 | (471, 100) | (520, 56) | OMOPSO 2, NSGA-II 1, SPEA2 1, GDE3 1 |
+| BK15 | 논문(판독) | 3 | (471, 93) | (480, 72) | |
+| BK50 | R1 | 4 | (999, 1468) | (1056, 1243) | NSGA-II 4 |
+| BK50 | R2 | 11 | (952, 1807) | (1089, 1124) | NSGA-II 6, SPEA2 5 |
+| BK50 | 논문(판독) | 7 | (934, 2590) | (995, 1243) | 논문: NSGA-II·SPEA2만(p.11) |
+
+**RHA, 300 iteration (R2 평균)과 Kruskal–Wallis**
+
+| 인스턴스 | NSGA-II | SPEA2 | GDE3 | OMOPSO | SMPSO | KW p |
+|---|---:|---:|---:|---:|---:|---:|
+| BK15 | 87.3 | 85.7 | 89.6 | 88.4 | 83.5 | 0.21 |
+| BK50 | 86.4 | 84.6 | 74.7 | 77.8 | 71.9 | 0.0001 |
+
+- BK50, 300 iteration에서 Holm 후 유의한 쌍:
+  - RHA: NSGA-II > GDE3·OMOPSO·SMPSO, SPEA2 > GDE3·SMPSO.
+  - DPF도 같은 형태다.
+  - 최소 makespan: NSGA-II·SPEA2 > SMPSO.
+  - 최소 OIDT: NSGA-II > GDE3·SMPSO.
+  - NSGA-II와 SPEA2 사이에는 어느 지표에서도 유의한 차이가 없다.
+- BK15에서는 Holm 후 유의한 쌍이 없다. KW도 최소 OIDT(p = 0.045)만 5% 아래다.
+
+**논문과 경향 비교**
+- **일치 (BK50)**:
+  - PF*가 NSGA-II·SPEA2 해로만 이루어진다(p.11과 같음).
+  - NSGA-II·SPEA2가 DPF·RHA에서 나머지 3종보다 좋다(p.12–13). 논문 Fig. 10처럼 GDE3·OMOPSO·SMPSO는 iteration이 늘어도 개선이 작다.
+  - SMPSO가 가장 약하다.
+- **일치 (BK15)**: iteration이 늘면 알고리즘 간 차이가 작아진다(p.13). 5종 모두 최소 makespan 471에 도달하고 차이는 유의하지 않다.
+- **Table 4 (R1)**:
+  - 값은 1회 실행이라 잡음이 크다. 그래도 구조는 같다. BK50에서 PF*에 기여하지 못한 알고리즘은 PDS = 1/|PF*|로 같은 양수가 된다(우리 0.25 = 1/4, 논문 0.14 = 1/7).
+  - NSGA-II만 음수(PF* 기여)이고, 논문은 NSGA-II·SPEA2가 −0.09다.
+- **차이**:
+  - BK15 RHA 순위가 논문(NSGA-II 최고)과 다르다(GDE3 ≥ OMOPSO ≥ NSGA-II). 다만 유의하지 않다.
+  - R1 BK15는 seed 1의 NSGA-II front가 점 1–2개뿐이라 RHA가 낮다(70.7–78.2).
+  - BK50 E1은 952로 논문 934보다 18분 길다.
+- **OIDT**:
+  - R2 BK50 E2 OIDT 1124는 논문 1243보다 낮다(12절과 같은 원인으로 추정).
+  - R1 BK50 E2 OIDT는 1243으로 논문 E2와 같은 값이 나왔으나 makespan은 1056(논문 995)이다.
+
+**PCA + GMM (논문 p.13–14)**
+- 특징은 PDS, MSF, DPF(분), RHA다. 표준화 → PCA 2성분 → GMM 3성분(full covariance, n_init 20, random_state 0)이며, cluster는 평균 RHA 순으로 A/B/C라 부른다. 논문은 3 인스턴스 × 5 × 4 = 60점(A 25 / B 21 / C 14)이다.
+- **인스턴스를 합친 논문 방식**:
+  - R1(40점): A 1 / B 32 / C 7로 A가 점 하나(BK50 NSGA-II 300)뿐이라 퇴화한다.
+  - R2(400점): A 112 / B 69 / C 219이고 BK50 200점이 모두 C다.
+  - DPF(분)와 RHA 수준이 인스턴스마다 달라 cluster가 인스턴스를 나누는 쪽으로 간다. 논문도 BK50의 65%가 C였다.
+- **인스턴스별 GMM(민감도)**: BK50 cluster A는 NSGA-II·SPEA2만(R1: NSGA-II 2, R2: NSGA-II 5·SPEA2 3)이다. GDE3·SMPSO는 대부분 C다(R2 각 35, 37/40). 논문의 BK50 A(NSGA-II 3, SPEA2 2, GDE3 1)와 "OMOPSO·SMPSO 전부 C"와 경향이 같다.
+- GMM 결과는 특징(DPF 분 vs 정규화)·covariance 형태에 민감하다(점 40개). 보고서에는 논문 방식(합친 것)과 인스턴스별 결과를 함께 싣고, 결론은 KW·Holm 검정에 둘 것을 제안한다(팀 확인).
 
