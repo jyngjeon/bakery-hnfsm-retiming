@@ -23,7 +23,7 @@ def _solution_for_order(problem, order):
 
 
 @pytest.mark.parametrize("name, b0, p1", [("BK15", (519, 273), (519, 272)),
-                                          ("BK50", (1202, 2409), (1202, 2357))])
+                                          ("BK50", (1277, 3646), (1277, 3594))])  # after TODO B2
 def test_b0_p1_natural_order(name, b0, p1):
     path = processed_json(name)
     base = BakerySchedulingProblem(path)

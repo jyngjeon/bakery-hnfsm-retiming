@@ -72,52 +72,52 @@
       "objective_oidt": "oidt_union",
       "pooled_front": [
         [
-          985,
-          2163
+          979,
+          2379
         ],
         [
-          994,
-          1905
+          980,
+          2247
         ],
         [
-          999,
-          1468
+          987,
+          1626
         ],
         [
-          1022,
-          1424
+          988,
+          1484
         ],
         [
-          1025,
-          1349
+          990,
+          1382
         ],
         [
-          1044,
-          1338
+          992,
+          1288
         ],
         [
-          1045,
-          1320
+          996,
+          1186
         ],
         [
-          1056,
-          1243
+          1043,
+          1155
         ]
       ],
-      "min_makespan": 985,
-      "min_oidt": 1243,
+      "min_makespan": 979,
+      "min_oidt": 1155,
       "per_seed_min_makespan": [
-        999,
-        991,
-        985
+        1018,
+        979,
+        987
       ],
       "per_seed_min_oidt": [
-        1243,
-        1321,
-        1244
+        1594,
+        1310,
+        1155
       ],
       "infeasible_rate": 0.0,
-      "mean_elapsed_s": 309.4,
+      "mean_elapsed_s": 315.2,
       "all_front_checker_valid": true
     },
     {
@@ -131,60 +131,68 @@
       "objective_oidt": "oidt_m2",
       "pooled_front": [
         [
-          987,
-          1396
+          973,
+          1312
         ],
         [
-          994,
-          1073
+          974,
+          795
         ],
         [
-          995,
-          562
+          988,
+          688
         ],
         [
-          1028,
-          549
+          997,
+          649
         ],
         [
-          1035,
+          999,
+          538
+        ],
+        [
+          1018,
           505
         ],
         [
-          1037,
+          1028,
+          465
+        ],
+        [
+          1038,
+          336
+        ],
+        [
+          1053,
           331
         ],
         [
-          1054,
-          269
+          1062,
+          327
         ],
         [
-          1056,
-          197
+          1083,
+          323
         ],
         [
-          1072,
-          195
-        ],
-        [
-          1076,
-          108
+          1085,
+          251
         ]
       ],
-      "min_makespan": 987,
-      "min_oidt": 108,
+      "min_makespan": 973,
+      "min_oidt": 251,
       "per_seed_min_makespan": [
-        994,
-        987,
-        1029
+        988,
+        996,
+        973
       ],
       "per_seed_min_oidt": [
-        532,
-        108,
-        197
+        330,
+        251,
+        323
       ],
       "infeasible_rate": 0.0,
-      "mean_elapsed_s": 313.2,
+      "mean_elapsed_s": 324.2,
       "all_front_checker_valid": true
     },
     {
@@ -198,60 +206,56 @@
       "objective_oidt": "oidt_union",
       "pooled_front": [
         [
-          965,
-          2175
+          929,
+          1683
         ],
         [
-          966,
-          2149
+          930,
+          1640
         ],
         [
-          976,
-          2146
+          940,
+          1625
         ],
         [
-          977,
-          2082
+          945,
+          1605
         ],
         [
-          982,
-          1538
+          946,
+          1492
         ],
         [
-          992,
-          1507
+          950,
+          1387
         ],
         [
-          1003,
-          1467
+          987,
+          1319
         ],
         [
-          1011,
-          1299
+          995,
+          1266
         ],
         [
-          1012,
-          1042
-        ],
-        [
-          1016,
-          962
+          999,
+          1214
         ]
       ],
-      "min_makespan": 965,
-      "min_oidt": 962,
+      "min_makespan": 929,
+      "min_oidt": 1214,
       "per_seed_min_makespan": [
-        982,
-        983,
-        965
+        1008,
+        929,
+        956
       ],
       "per_seed_min_oidt": [
-        962,
-        1392,
-        1204
+        1351,
+        1214,
+        1323
       ],
       "infeasible_rate": 0.0,
-      "mean_elapsed_s": 358.9,
+      "mean_elapsed_s": 336.6,
       "all_front_checker_valid": true
     },
     {
@@ -265,72 +269,56 @@
       "objective_oidt": "oidt_union",
       "pooled_front": [
         [
-          949,
-          2177
+          955,
+          1586
         ],
         [
-          962,
-          2112
+          976,
+          1583
         ],
         [
-          964,
-          2004
+          981,
+          1521
         ],
         [
-          965,
-          1707
+          1007,
+          1519
         ],
         [
-          973,
-          1682
+          1008,
+          1301
         ],
         [
-          991,
-          1475
+          1016,
+          1243
         ],
         [
-          994,
-          1455
+          1041,
+          1235
         ],
         [
-          995,
-          1384
-        ],
-        [
-          1018,
-          1335
-        ],
-        [
-          1028,
-          1318
-        ],
-        [
-          1047,
-          1299
+          1049,
+          1214
         ],
         [
           1050,
-          1289
-        ],
-        [
-          1175,
-          1145
+          1151
         ]
       ],
-      "min_makespan": 949,
-      "min_oidt": 1145,
+      "min_makespan": 955,
+      "min_oidt": 1151,
       "per_seed_min_makespan": [
-        1017,
-        949,
-        986
+        977,
+        971,
+        955
       ],
       "per_seed_min_oidt": [
-        1145,
-        1289,
-        1441
+        1482,
+        1151,
+        1445
       ],
       "infeasible_rate": 0.0,
-      "mean_elapsed_s": 424.4,
+      "mean_elapsed_s": 352.3,
       "all_front_checker_valid": true
     },
     {
@@ -344,40 +332,52 @@
       "objective_oidt": "oidt_union",
       "pooled_front": [
         [
-          1010,
-          1718
+          991,
+          2672
         ],
         [
-          1027,
-          1664
+          994,
+          2547
         ],
         [
-          1042,
-          1596
+          999,
+          2466
         ],
         [
-          1059,
-          1544
+          1005,
+          2274
         ],
         [
-          1067,
-          1540
+          1039,
+          2008
+        ],
+        [
+          1049,
+          1954
+        ],
+        [
+          1055,
+          1859
+        ],
+        [
+          1085,
+          1846
         ]
       ],
-      "min_makespan": 1010,
-      "min_oidt": 1540,
+      "min_makespan": 991,
+      "min_oidt": 1846,
       "per_seed_min_makespan": [
-        1023,
-        1013,
-        1010
+        1063,
+        1012,
+        991
       ],
       "per_seed_min_oidt": [
-        1949,
-        1956,
-        1540
+        2399,
+        1846,
+        2146
       ],
       "infeasible_rate": 0.0,
-      "mean_elapsed_s": 476.3,
+      "mean_elapsed_s": 351.0,
       "all_front_checker_valid": true
     },
     {
@@ -391,72 +391,64 @@
       "objective_oidt": "oidt_union",
       "pooled_front": [
         [
+          616,
+          783
+        ],
+        [
+          621,
+          774
+        ],
+        [
+          637,
+          768
+        ],
+        [
           638,
-          720
+          758
+        ],
+        [
+          642,
+          569
         ],
         [
           645,
-          579
+          461
         ],
         [
-          649,
-          555
+          653,
+          430
         ],
         [
-          661,
-          499
+          662,
+          407
         ],
         [
-          669,
-          485
+          681,
+          406
         ],
         [
-          680,
-          483
+          691,
+          394
         ],
         [
-          693,
-          468
-        ],
-        [
-          711,
-          466
-        ],
-        [
-          713,
-          462
-        ],
-        [
-          725,
-          424
-        ],
-        [
-          726,
-          415
-        ],
-        [
-          738,
-          389
-        ],
-        [
-          776,
-          386
+          731,
+          373
         ]
       ],
-      "min_makespan": 638,
-      "min_oidt": 386,
+      "min_makespan": 616,
+      "min_oidt": 373,
       "per_seed_min_makespan": [
-        638,
-        658,
-        647
+        649,
+        642,
+        616
       ],
       "per_seed_min_oidt": [
-        412,
-        574,
-        386
+        458,
+        394,
+        373
       ],
       "infeasible_rate": 0.0,
-      "mean_elapsed_s": 180.1,
+      "mean_elapsed_s": 124.4,
       "all_front_checker_valid": true
     },
     {
@@ -470,68 +462,60 @@
       "objective_oidt": "oidt_union",
       "pooled_front": [
         [
-          975,
-          2249
+          960,
+          2074
         ],
         [
-          982,
-          2230
+          968,
+          1833
         ],
         [
-          987,
-          2125
+          980,
+          1758
         ],
         [
-          1010,
-          2009
+          989,
+          1713
         ],
         [
-          1012,
-          1556
+          991,
+          1670
         ],
         [
-          1029,
-          1406
+          999,
+          1489
         ],
         [
-          1042,
-          1380
+          1026,
+          1424
         ],
         [
-          1048,
-          1371
+          1032,
+          1414
         ],
         [
-          1049,
-          1256
+          1046,
+          1368
         ],
         [
-          1050,
-          1247
-        ],
-        [
-          1054,
-          1185
-        ],
-        [
-          1081,
-          1125
+          1087,
+          1352
         ]
       ],
-      "min_makespan": 975,
-      "min_oidt": 1125,
+      "min_makespan": 960,
+      "min_oidt": 1352,
       "per_seed_min_makespan": [
-        1028,
-        975,
-        982
+        980,
+        960,
+        1003
       ],
       "per_seed_min_oidt": [
-        1125,
-        1556,
-        1225
+        1424,
+        1466,
+        1352
       ],
       "infeasible_rate": 0.0,
-      "mean_elapsed_s": 461.1,
+      "mean_elapsed_s": 226.9,
       "all_front_checker_valid": true
     }
   ],
@@ -539,154 +523,154 @@
     {
       "variant": "base",
       "seed": 1,
-      "elapsed_s": 314.0,
+      "elapsed_s": 308.5,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "base",
       "seed": 2,
-      "elapsed_s": 311.8,
+      "elapsed_s": 334.6,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "base",
       "seed": 3,
-      "elapsed_s": 302.5,
+      "elapsed_s": 302.4,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "A1-oidt-m2",
       "seed": 1,
-      "elapsed_s": 303.3,
+      "elapsed_s": 308.4,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "A1-oidt-m2",
       "seed": 2,
-      "elapsed_s": 336.6,
+      "elapsed_s": 343.7,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "A1-oidt-m2",
       "seed": 3,
-      "elapsed_s": 299.7,
+      "elapsed_s": 320.4,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "A3-used-first",
       "seed": 1,
-      "elapsed_s": 330.1,
+      "elapsed_s": 335.6,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "A3-used-first",
       "seed": 2,
-      "elapsed_s": 339.9,
+      "elapsed_s": 334.6,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "A3-used-first",
       "seed": 3,
-      "elapsed_s": 406.8,
+      "elapsed_s": 339.7,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "A3-min-idle",
       "seed": 1,
-      "elapsed_s": 392.3,
+      "elapsed_s": 347.0,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "A3-min-idle",
       "seed": 2,
-      "elapsed_s": 431.2,
+      "elapsed_s": 357.1,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "A3-min-idle",
       "seed": 3,
-      "elapsed_s": 449.8,
+      "elapsed_s": 352.8,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "A4-same-start-end",
       "seed": 1,
-      "elapsed_s": 443.5,
+      "elapsed_s": 340.3,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "A4-same-start-end",
       "seed": 2,
-      "elapsed_s": 514.2,
+      "elapsed_s": 362.0,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "A4-same-start-end",
       "seed": 3,
-      "elapsed_s": 471.3,
+      "elapsed_s": 350.6,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "A5-no-batch",
       "seed": 1,
-      "elapsed_s": 124.0,
+      "elapsed_s": 131.7,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "A5-no-batch",
       "seed": 2,
-      "elapsed_s": 192.8,
+      "elapsed_s": 121.9,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "A5-no-batch",
       "seed": 3,
-      "elapsed_s": 223.4,
+      "elapsed_s": 119.6,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "A5-g18-once",
       "seed": 1,
-      "elapsed_s": 458.5,
+      "elapsed_s": 232.5,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "A5-g18-once",
       "seed": 2,
-      "elapsed_s": 470.3,
+      "elapsed_s": 232.4,
       "evaluations": 15000,
       "infeasible": 0
     },
     {
       "variant": "A5-g18-once",
       "seed": 3,
-      "elapsed_s": 454.4,
+      "elapsed_s": 215.9,
       "evaluations": 15000,
       "infeasible": 0
     }
   ],
   "meta": {
-    "created": "2026-11-26T18:18:02",
+    "created": "2026-12-07T21:38:30",
     "python": "3.12.9",
-    "git_rev": "85e18e2"
+    "git_rev": "e223b5d"
   }
 }

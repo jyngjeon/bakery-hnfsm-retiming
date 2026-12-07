@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 from bakery.checker import verify_schedule
-from bakery.decoder import hnfsm_decode, load_hnfsm_instance
+from bakery.decoder import INFEASIBLE, hnfsm_decode, load_hnfsm_instance
 from bakery.paths import processed_json
 from bakery.retiming import RetimingContext, retime_schedule, verify_retiming_invariants
 from bakery.retiming import PreparedRetimingInstance, schedule_for_export, _CheckerRows
@@ -245,7 +245,8 @@ def test_small_random_instances_against_independent_enumeration(tmp_path, seed):
     assert_oracle(*case(tmp_path, rows, shifts={1: (0, time + 2)}))
 
 
-@pytest.mark.parametrize("name, expected", [("BK15", (519, 272)), ("BK50", (1202, 2357))])
+# BK50 after TODO B2 (2026-12-07); before: (1202, 2357)
+@pytest.mark.parametrize("name, expected", [("BK15", (519, 272)), ("BK50", (1277, 3594))])
 def test_current_natural_schedules(name, expected):
     path = processed_json(name)
     instance = load_hnfsm_instance(path)
@@ -365,3 +366,41 @@ def test_invariants_reject_tiny_metadata_changes_and_accept_row_reordering(tmp_p
     changed.loc[0, "extra"] += 1e-10
     assert not verify_retiming_invariants(frame, changed, None, 0)["is_valid"]
     assert verify_retiming_invariants(frame, frame.iloc[::-1], None, 0)["is_valid"]
+
+
+@pytest.mark.parametrize("name", ["BK15", "BK50"])
+def test_unaudited_retime_matches_audited(name):
+    """Direction A: audit=False finds the same move and objectives, without checks."""
+    path = processed_json(name)
+    prepared = PreparedRetimingInstance(path)
+    inst = prepared.instance
+    rng = np.random.default_rng(7)
+    moved = 0
+    for _ in range(25):
+        order = list(rng.permutation(inst["group_ids"]))
+        ms, _, sched = hnfsm_decode(inst, order, return_schedule=True)
+        if ms >= INFEASIBLE:
+            continue
+        before = sched.copy(deep=True)
+        for boundary_only, preserve_order in ((True, False), (False, False), (True, True)):
+            kw = {"boundary_only": boundary_only, "preserve_order": preserve_order}
+            full = prepared.retime(sched, **kw)
+            fast = prepared.retime(sched, audit=False, **kw)
+            assert (fast.makespan, fast.oidt, fast.moved_group, fast.delta) == \
+                   (full.makespan, full.oidt, full.moved_group, full.delta)
+            assert fast.schedule.equals(full.schedule)
+            assert fast.checker is None and fast.invariants is None
+            moved += full.moved
+        assert sched.equals(before)  # the caller's frame is not modified
+    assert moved > 0
+
+
+def test_problem_evaluation_audit_flag_agrees():
+    from bakery.problem import BakerySchedulingProblem
+    path = processed_json("BK15")
+    fast = BakerySchedulingProblem(path, retiming={})
+    full = BakerySchedulingProblem(path, retiming={}, audit_evaluations=True)
+    rng = np.random.default_rng(3)
+    for _ in range(20):
+        order = list(rng.permutation(fast.inst["group_ids"]))
+        assert fast.schedule(order, audit=False)[:2] == full.schedule(order)[:2]

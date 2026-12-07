@@ -49,6 +49,7 @@ CONFIG = {
     "algorithm": "NSGA-II (jMetalPy 1.9.0)",
     "instances": ["BK15", "BK50"],
     "data_files": {"BK15": "data/processed/bk15-clean.json", "BK50": "data/processed/bk50-clean.json"},
+    "data_revision": "TODO B2 applied: BK50 Group 31 p=3 Boxing = Manual (2026-12-07)",
     "seeds": list(range(1, 11)),
     "population_size": 50, "offspring_population_size": 50,
     "crossover": "SBX", "sbx_probability": 1.0, "sbx_distribution_index": 20,

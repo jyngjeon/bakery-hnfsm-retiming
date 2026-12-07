@@ -218,6 +218,13 @@ def preprocess_bk50() -> dict[str, pd.DataFrame]:
         ops["resource_category"].fillna("NONE").astype(str).str.strip()
         .replace({"": "NONE", "nan": "NONE", "None": "NONE"})
     )
+    # (4b) TODO B2 (decided 2026-12-07): the Boxing stage of the split second run
+    #      of Group 31 (p=3) has a blank resource cell, while the first run's
+    #      Boxing is Manual. Treat it as Manual (employee).
+    g31_boxing = ((ops["orig_pr_group"] == 31) & (ops["p"] == 3)
+                  & (ops["stage_name"] == "Boxing") & (ops["resource_category"] == "NONE"))
+    assert g31_boxing.sum() == 1, "B2: expected one blank Boxing row in Group 31 p=3"
+    ops.loc[g31_boxing, "resource_category"] = "Manual"
     # (5) WT at s >= 2 normalised to 0 (G5 p=2 drag-fill 34, G22 p=1 cumulative 206)
     stage_pos = ops.groupby(["orig_pr_group", "p"], sort=False).cumcount() + 1
     ops.loc[stage_pos >= 2, "WT"] = 0

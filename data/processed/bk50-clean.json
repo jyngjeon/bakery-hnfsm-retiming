@@ -7132,14 +7132,25 @@
       "s": 5,
       "PT": 5,
       "WT": 0,
-      "resource_type": "NONE",
+      "resource_type": "EMPLOYEE",
       "eligible_k": [],
-      "eligible_l": [],
+      "eligible_l": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
       "orig_pr_group": 31,
       "batch_no": 1,
       "product_name": "Sourdough Bread-2",
       "stage_name": "Boxing",
-      "resource_category": "NONE"
+      "resource_category": "Manual"
     },
     {
       "g": 32,

@@ -1,4 +1,4 @@
-"""Stage 2 Gantt audit & BK50 min-OIDT (1208 vs paper 1243) root-cause check.
+"""Stage 2 Gantt audit & BK50 min-OIDT vs paper E2 (1243) root-cause check.
 
 Decodes key schedules, verifies them with bakery.checker.verify_schedule,
 cross-checks per-compartment idle intervals against OIDT (union and M2),
@@ -26,7 +26,8 @@ from bakery.io import save_csv, save_json
 from bakery.paths import REPO_ROOT, RESULTS, processed_json, results_dir
 
 CONFIG = {
-    "experiment": "Gantt chart oven-idle audit & BK50 OIDT 1208 root-cause analysis",
+    "experiment": "Gantt chart oven-idle audit & BK50 min-OIDT root-cause analysis",
+    "data_revision": "TODO B2 applied: BK50 Group 31 p=3 Boxing = Manual (2026-12-07)",
     "nsga2_source": "results/stage2-nsga2/fronts.csv",
     "decoder": {"oidt": "union", "oven_rule": "first_fit", "cobake": "any", "batch": "expanded"},
 }
@@ -140,9 +141,9 @@ if __name__ == "__main__":
         ("bk50-natural", "BK50 Natural Order (1..62)", bk50_path, inst50, inst50["group_ids"]),
         ("bk50-nsga2-min-ms", f"BK50 NSGA-II Min Makespan (seed {int(r50_min_ms['seed'])})", bk50_path, inst50,
          [int(x) for x in r50_min_ms["order"].split()]),
-        ("bk50-nsga2-seed1-e2", "BK50 NSGA-II Seed 1 Min OIDT (R1 protocol = 1243)", bk50_path, inst50,
+        ("bk50-nsga2-seed1-e2", f"BK50 NSGA-II Seed 1 Min OIDT = {int(r50_s1_e2['oidt'])} (R1 protocol)", bk50_path, inst50,
          [int(x) for x in r50_s1_e2["order"].split()]),
-        ("bk50-nsga2-min-oidt", f"BK50 NSGA-II Min OIDT = 1208 (seed {int(r50_min_oi['seed'])})", bk50_path, inst50,
+        ("bk50-nsga2-min-oidt", f"BK50 NSGA-II Min OIDT = {int(r50_min_oi['oidt'])} (seed {int(r50_min_oi['seed'])})", bk50_path, inst50,
          [int(x) for x in r50_min_oi["order"].split()]),
     ]
 
@@ -164,7 +165,7 @@ if __name__ == "__main__":
         ms10m, oi10m, _ = hnfsm_decode(inst50_10_mid, order)
         ms10e, oi10e, _ = hnfsm_decode(inst50_10_end, order)
         comp_rows.append({
-            "seed": int(row["seed"]),
+            "seed": int(row["seed"]), "order": row["order"],
             "ms_9": int(ms9), "oidt_9": int(oi9), "oidt_m2_9": int(row["oidt_m2"]),
             "ms_10_mid": int(ms10m), "oidt_10_mid": int(oi10m),
             "ms_10_end": int(ms10e), "oidt_10_end": int(oi10e),
@@ -174,42 +175,51 @@ if __name__ == "__main__":
     comp_df = pd.DataFrame(comp_rows)
     save_csv(out / "bk50-9vs10-compartments.csv", comp_df)
 
-    # Summary of 1208 vs 1243 cause
-    c1208 = cases["bk50-nsga2-min-oidt"]
-    c1243 = cases["bk50-nsga2-seed1-e2"]
-    row_1208_10 = comp_df[(comp_df.seed == int(r50_min_oi["seed"])) & (comp_df.oidt_9 == 1208)].iloc[0].to_dict()
-    row_1243_10 = comp_df[(comp_df.seed == 1) & (comp_df.oidt_9 == 1243)].iloc[0].to_dict()
+    # Min-OIDT order vs seed-1 (R1 protocol) order. Rows are matched by order,
+    # not by a hard-coded OIDT, so the analysis survives data revisions (TODO B2).
+    c_min = cases["bk50-nsga2-min-oidt"]
+    c_s1 = cases["bk50-nsga2-seed1-e2"]
+    row_min_10 = comp_df[comp_df.order == r50_min_oi["order"]].iloc[0].to_dict()
+    row_s1_10 = comp_df[comp_df.order == r50_s1_e2["order"]].iloc[0].to_dict()
+    seed_min = f50.groupby("seed").oidt.min()
+    below = [int(x) for x in f50[f50.oidt < 1243].seed.unique()]
+
+    findings = [
+        f"OIDT definition: the min-OIDT order has union OIDT {c_min['oidt_union']}; literal M2 on the same "
+        f"schedule is {c_min['oidt_m2']} ({c_min['total_cobake_overlap']} min co-bake overlap). Paper E2 (1243) "
+        f"is on the union scale, not raw M2 with unrestricted overlap.",
+        f"9 vs 10 compartments on the min-OIDT order: ({row_min_10['ms_9']}, {row_min_10['oidt_9']}) -> "
+        f"({row_min_10['ms_10_mid']}, {row_min_10['oidt_10_mid']}) with Oven 7 inserted before Oven 8, "
+        f"({row_min_10['ms_10_end']}, {row_min_10['oidt_10_end']}) with Oven 7 appended last.",
+        f"9 vs 10 compartments on the seed-1 order: ({row_s1_10['ms_9']}, {row_s1_10['oidt_9']}) -> "
+        f"({row_s1_10['ms_10_mid']}, {row_s1_10['oidt_10_mid']}) / ({row_s1_10['ms_10_end']}, {row_s1_10['oidt_10_end']}). "
+        f"Unchanged on {int((~comp_df.changed_mid).sum())} of {len(comp_df)} front orders (insert before Oven 8).",
+        f"Seed pool: under the paper's 1-run protocol (seed 1), min OIDT is {c_s1['oidt_union']} (makespan "
+        f"{c_s1['makespan']}). Over 10 seeds the min is {c_min['oidt_union']} (seed {int(r50_min_oi['seed'])}, "
+        f"makespan {c_min['makespan']}); seeds below 1243: {below}.",
+    ]
 
     bk50_root_cause = {
         "paper_e2": {"makespan": 995, "oidt": 1243, "compartments": 10},
-        "repro_seed1_r1_min_oidt": {"makespan": c1243["makespan"], "oidt_union": c1243["oidt_union"], "oidt_m2": c1243["oidt_m2"]},
-        "repro_overall_min_oidt": {"seed": int(r50_min_oi["seed"]), "makespan": c1208["makespan"],
-                                   "oidt_union": c1208["oidt_union"], "oidt_m2": c1208["oidt_m2"],
-                                   "cobake_overlap": c1208["total_cobake_overlap"]},
+        "repro_seed1_r1_min_oidt": {"makespan": c_s1["makespan"], "oidt_union": c_s1["oidt_union"], "oidt_m2": c_s1["oidt_m2"]},
+        "repro_overall_min_oidt": {"seed": int(r50_min_oi["seed"]), "makespan": c_min["makespan"],
+                                   "oidt_union": c_min["oidt_union"], "oidt_m2": c_min["oidt_m2"],
+                                   "cobake_overlap": c_min["total_cobake_overlap"]},
         "seed_distribution_min_oidt_iter300": {
-            "seeds_reaching_below_1243": [int(s) for s in f50[f50.oidt < 1243].seed.unique()],
-            "min": int(f50.groupby("seed").oidt.min().min()),
-            "median": float(f50.groupby("seed").oidt.min().median()),
-            "max": int(f50.groupby("seed").oidt.min().max()),
+            "seeds_reaching_below_1243": below,
+            "min": int(seed_min.min()),
+            "median": float(seed_min.median()),
+            "max": int(seed_min.max()),
         },
         "compartments_9_vs_10_on_iter300_fronts": {
             "total_front_orders": int(len(comp_df)),
             "unchanged_when_oven7_inserted_before_oven8": int((~comp_df.changed_mid).sum()),
             "unchanged_when_oven7_appended_last": int((~comp_df.changed_end).sum()),
-            "order_1208_9vs10": row_1208_10,
-            "order_1243_9vs10": row_1243_10,
+            "order_min_oidt_9vs10": row_min_10,
+            "order_seed1_9vs10": row_s1_10,
         },
-        "findings": [
-            "OIDT definition: 1208 is union OIDT; literal M2 on the same schedule is 149 (1059 min co-bake overlap), "
-            "showing paper E2 (1243) aligns with the union scale rather than raw M2 with unrestricted overlap.",
-            "9 vs 10 compartments: Under first_fit on the 1208 order, restoring missing Oven 7 in Oven B produces the "
-            "exact same (1022, 1208) schedule because Oven 6 (2 ops) and Oven 8 (3 ops) are lightly loaded and never spill into a 5th compartment.",
-            "On orders where groups DO spill into a 5th Oven B compartment (e.g., seed 1 1243 -> 2503), greedy first_fit "
-            "places a group earlier onto the extra compartment, creating long idle spans and cascading downstream.",
-            "Seed pool & makespan tradeoff: Under the paper's 1-run protocol (seed 1), min OIDT is 1243 (makespan 1056). "
-            "1208 comes from 1 of 10 seeds (seed 8) and trades +27 min makespan (1022 vs paper E2 995) for -35 min OIDT.",
-        ],
+        "findings": findings,
     }
 
-    save_json(out / "summary.json", {"config": CONFIG, "cases": cases, "bk50_oidt_1208_analysis": bk50_root_cause})
+    save_json(out / "summary.json", {"config": CONFIG, "cases": cases, "bk50_min_oidt_analysis": bk50_root_cause})
     print(f"saved -> {out}")

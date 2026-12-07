@@ -88,13 +88,14 @@ class PreparedRetimingInstance:
         if instance != self._instance:
             raise ValueError("instance and JSON data differ")
 
-    def context(self, schedule_df: pd.DataFrame) -> RetimingContext:
-        return RetimingContext(self._instance, schedule_df, self._path, _prepared=self)
+    def context(self, schedule_df: pd.DataFrame, *, audit: bool = True) -> RetimingContext:
+        return RetimingContext(self._instance, schedule_df, self._path, _prepared=self, audit=audit)
 
     def retime(self, schedule_df: pd.DataFrame, *, boundary_only: bool = True,
-               preserve_order: bool = False) -> RetimingResult:
-        return self.context(schedule_df).retime(boundary_only=boundary_only,
-                                               preserve_order=preserve_order)
+               preserve_order: bool = False, audit: bool = True) -> RetimingResult:
+        """audit=False: search-time evaluation without checks (see RetimingContext)."""
+        return self.context(schedule_df, audit=audit).retime(boundary_only=boundary_only,
+                                                            preserve_order=preserve_order)
 
 
 def schedule_for_export(schedule: pd.DataFrame) -> pd.DataFrame:
@@ -245,11 +246,19 @@ class RetimingContext:
     The JSON is required so the existing independent checker remains the final
     authority. Invalid/incomplete input raises ValueError; an internal mismatch
     in an accepted result raises RuntimeError instead of hiding a failed audit.
+
+    audit=False (search-time evaluation, direction A in docs/direction-2026-12-07.md)
+    skips the JSON hash checks, the input copy, the baseline and final checker
+    runs, the direct objective recomputation and the invariant comparison. The
+    move search and its result are identical; ``checker`` and ``invariants`` of
+    the result are None. Use it only where the schedule comes straight from the
+    decoder and the final front is rebuilt and checked with audit=True.
     """
 
     def __init__(self, instance: dict, schedule_df: pd.DataFrame, json_path: str | Path,
-                 *, _prepared: PreparedRetimingInstance | None = None):
+                 *, _prepared: PreparedRetimingInstance | None = None, audit: bool = True):
         started = perf_counter()
+        self.audit = audit
         required = {"g", "p", "s", "ST", "CT", "assigned_k", "assigned_l"}
         if not isinstance(schedule_df, pd.DataFrame) or schedule_df.empty:
             raise ValueError("schedule_df must be a nonempty DataFrame")
@@ -267,12 +276,15 @@ class RetimingContext:
         else:
             preparation_seconds = 0.0
         source_started = perf_counter()
-        _prepared.ensure_current()
+        if audit:
+            _prepared.ensure_current()
         self._source_seconds = perf_counter() - source_started
         self._prepared = _prepared
         instance = _prepared._instance
         copy_started = perf_counter()
-        self._schedule = schedule_df.copy(deep=True)
+        # retime() never mutates self._schedule (it edits a copy), so the
+        # unaudited path may read the caller's frame directly.
+        self._schedule = schedule_df.copy(deep=True) if audit else schedule_df
         copy_seconds = perf_counter() - copy_started
         self._json_path = _prepared._path
         self._machines = instance["machines"]
@@ -337,13 +349,16 @@ class RetimingContext:
         self.oidt = oidt_union({k: [(o.st, o.ct) for o in ops] for k, ops in self._ovens.items()})
         resources_seconds = perf_counter() - resources_started
         check_started = perf_counter()
-        self.baseline_checker = verify_schedule(self._json_path, _CheckerRows(self._schedule),
-                                                self.makespan, self.oidt)
+        self.baseline_checker = None
+        if audit:
+            self.baseline_checker = verify_schedule(self._json_path, _CheckerRows(self._schedule),
+                                                    self.makespan, self.oidt)
         self.baseline_checker_seconds = perf_counter() - check_started
         source_started = perf_counter()
-        self._prepared.ensure_current()
+        if audit:
+            self._prepared.ensure_current()
         self._source_seconds += perf_counter() - source_started
-        if not self.baseline_checker["is_valid"]:
+        if audit and not self.baseline_checker["is_valid"]:
             raise ValueError(f"invalid baseline schedule: {self.baseline_checker['violations_by_rule']}")
         # Candidate evaluation changes only the exterior spans of affected ovens.
         # Busy-union length stays constant on the feasible set.
@@ -453,7 +468,8 @@ class RetimingContext:
     def retime(self, *, boundary_only: bool = True, preserve_order: bool = False) -> RetimingResult:
         started = perf_counter()
         source_started = perf_counter()
-        self._prepared.ensure_current()
+        if self.audit:
+            self._prepared.ensure_current()
         source_seconds = perf_counter() - source_started
         search = self.search(boundary_only=boundary_only, preserve_order=preserve_order)
         generation_started = perf_counter()
@@ -467,6 +483,9 @@ class RetimingContext:
             delta = new - old
             schedule.loc[schedule["g"] == g, ["ST", "CT"]] += delta
             generation_seconds = perf_counter() - generation_started
+        else:
+            generation_seconds = perf_counter() - generation_started
+        if search.move is not None and self.audit:
             # Recompute from the actual modified schedule, never re-decode order.
             objective_started = perf_counter()
             direct_ms = int(schedule["CT"].max())
@@ -483,15 +502,15 @@ class RetimingContext:
             checker_seconds = perf_counter() - check_started
             if not checker["is_valid"]:
                 raise RuntimeError(f"retimed schedule failed checker: {checker}")
-        else:
-            generation_seconds = perf_counter() - generation_started
-        invariant_started = perf_counter()
-        invariants = verify_retiming_invariants(self._schedule, schedule, g, delta)
-        invariant_seconds = perf_counter() - invariant_started
-        source_started = perf_counter()
-        self._prepared.ensure_current()
-        source_seconds += perf_counter() - source_started
-        if not invariants["is_valid"]:
+        invariants, invariant_seconds = None, 0.0
+        if self.audit:
+            invariant_started = perf_counter()
+            invariants = verify_retiming_invariants(self._schedule, schedule, g, delta)
+            invariant_seconds = perf_counter() - invariant_started
+            source_started = perf_counter()
+            self._prepared.ensure_current()
+            source_seconds += perf_counter() - source_started
+        if self.audit and not invariants["is_valid"]:
             raise RuntimeError(f"retiming invariant failure: {invariants}")
         return RetimingResult(schedule, ms, oi, g is not None, g, old, new, delta,
                              checker, invariants, search,

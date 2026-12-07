@@ -30,6 +30,7 @@ CONFIG = {
     "experiment": "R0 random search vs natural order & baseline/lower-bound verification",
     "instances": ["BK15", "BK50"],
     "data_files": {"BK15": "data/processed/bk15-clean.json", "BK50": "data/processed/bk50-clean.json"},
+    "data_revision": "TODO B2 applied: BK50 Group 31 p=3 Boxing = Manual (2026-12-07)",
     "seeds": list(range(1, 11)),
     "rng": "numpy.random.default_rng(seed), uniform(0, 1) -> SPV mergesort",
     "max_evaluations": 15000,

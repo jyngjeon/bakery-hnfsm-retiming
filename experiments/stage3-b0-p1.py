@@ -56,6 +56,7 @@ CONFIG = {
     "algorithm": "NSGA-II (jMetalPy 1.9.0), Table 5 settings as experiments/stage2-nsga2.py",
     "instances": ["BK15", "BK50"],
     "data_files": {"BK15": "data/processed/bk15-clean.json", "BK50": "data/processed/bk50-clean.json"},
+    "data_revision": "TODO B2 applied: BK50 Group 31 p=3 Boxing = Manual (2026-12-07)",
     "seeds": list(range(1, 11)),
     "population_size": 50, "sbx_probability": 1.0, "distribution_index": 20,
     "mutation_probability": "1/NG",
@@ -63,6 +64,9 @@ CONFIG = {
     "snapshot_generations": [50, 100, 200, 300],
     "decoder": {"oidt": "union", "oven_rule": "first_fit", "cobake": "any", "batch": "expanded"},
     "infeasible": "(1e9, 1e9) penalty, not retimed",
+    # direction A (docs/direction-2026-12-07.md): search-time Retiming without
+    # checker / invariant / JSON hash checks; final fronts are rebuilt with the full audit
+    "evaluation_audit": False,
     # variant -> retime() options; None = B0
     "variants": {
         "B0": None,
@@ -116,7 +120,8 @@ def run_one(job):
     random.seed(seed)
     np.random.seed(seed)
     path = processed_json(inst)
-    problem = BakerySchedulingProblem(path, retiming=CONFIG["variants"][variant])
+    problem = BakerySchedulingProblem(path, retiming=CONFIG["variants"][variant],
+                                      audit_evaluations=CONFIG["evaluation_audit"])
     if budget == "evals":
         term = StoppingByEvaluations(max_evaluations=CONFIG["max_evaluations"])
         snaps = CONFIG["snapshot_generations"]

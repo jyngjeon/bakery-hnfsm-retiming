@@ -48,6 +48,7 @@ CONFIG = {
     "algorithms": ["SPEA2", "GDE3", "OMOPSO", "SMPSO"],
     "instances": ["BK15", "BK50"],
     "data_files": {"BK15": "data/processed/bk15-clean.json", "BK50": "data/processed/bk50-clean.json"},
+    "data_revision": "TODO B2 applied: BK50 Group 31 p=3 Boxing = Manual (2026-12-07)",
     "seeds": list(range(1, 11)),
     "population_size": 50,
     "mutation_probability": "1/NG",

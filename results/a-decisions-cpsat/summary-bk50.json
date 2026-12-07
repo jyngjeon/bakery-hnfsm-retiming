@@ -27,11 +27,11 @@
       "groups": 62,
       "operations": 679,
       "status": "FEASIBLE",
-      "elapsed_s": 600.1,
-      "makespan": 931,
+      "elapsed_s": 600.0,
+      "makespan": 970,
       "best_bound": 547,
-      "oidt_union": 3540,
-      "oidt_m2": 2630,
+      "oidt_union": 3500,
+      "oidt_m2": 2648,
       "checker_valid": true,
       "cobake_violations": 0
     },
@@ -42,10 +42,10 @@
       "operations": 677,
       "status": "FEASIBLE",
       "elapsed_s": 600.0,
-      "makespan": 969,
+      "makespan": 944,
       "best_bound": 540,
-      "oidt_union": 3807,
-      "oidt_m2": 2795,
+      "oidt_union": 3270,
+      "oidt_m2": 2269,
       "checker_valid": true,
       "cobake_violations": 0
     },
@@ -56,17 +56,17 @@
       "operations": 448,
       "status": "FEASIBLE",
       "elapsed_s": 600.0,
-      "makespan": 569,
+      "makespan": 572,
       "best_bound": 423,
-      "oidt_union": 1531,
-      "oidt_m2": 990,
+      "oidt_union": 1480,
+      "oidt_m2": 720,
       "checker_valid": true,
       "cobake_violations": 0
     }
   ],
   "meta": {
-    "created": "2026-11-26T17:57:59",
+    "created": "2026-12-07T21:23:40",
     "python": "3.12.9",
-    "git_rev": "85e18e2"
+    "git_rev": "e223b5d"
   }
 }

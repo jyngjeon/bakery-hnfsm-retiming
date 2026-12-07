@@ -20,7 +20,8 @@ def test_bk15_and_bk50_bounds_valid():
     assert bk15["bottleneck"]["kind"] == "oven_pool"
 
     bk50 = compute_makespan_lower_bounds(processed_json("BK50"))
-    # BK50 shift-aware employee capacity gives 678, tighter than CP-SAT 600s best_bound 547
-    assert bk50["overall_lb"] == 678
+    # BK50 shift-aware employee capacity gives 680 (678 before TODO B2 added one
+    # Manual operation), tighter than CP-SAT 600s best_bound 547
+    assert bk50["overall_lb"] == 680
     assert bk50["overall_lb"] <= 931
     assert bk50["bottleneck"]["kind"] == "employee_shift"

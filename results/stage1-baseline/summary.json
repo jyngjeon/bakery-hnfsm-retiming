@@ -149,23 +149,23 @@
           61,
           62
         ],
-        "makespan": 1202,
-        "oidt": 2409,
+        "makespan": 1277,
+        "oidt": 3646,
         "checker_valid": true,
         "oven_breakdown": {
           "14": {
             "machine_name": "Oven 1",
             "first_st": 105,
-            "last_ct": 1163,
-            "busy": 546,
-            "idle": 512
+            "last_ct": 1209,
+            "busy": 524,
+            "idle": 580
           },
           "15": {
             "machine_name": "Oven 2",
             "first_st": 116,
-            "last_ct": 550,
-            "busy": 193,
-            "idle": 241
+            "last_ct": 1184,
+            "busy": 215,
+            "idle": 853
           },
           "16": {
             "machine_name": "Oven 3",
@@ -177,23 +177,23 @@
           "17": {
             "machine_name": "Oven 4",
             "first_st": 125,
-            "last_ct": 1087,
-            "busy": 587,
-            "idle": 375
+            "last_ct": 1156,
+            "busy": 561,
+            "idle": 470
           },
           "18": {
             "machine_name": "Oven 5",
             "first_st": 186,
-            "last_ct": 1110,
+            "last_ct": 1070,
             "busy": 365,
-            "idle": 559
+            "idle": 519
           },
           "19": {
             "machine_name": "Oven 6",
             "first_st": 199,
-            "last_ct": 387,
-            "busy": 106,
-            "idle": 82
+            "last_ct": 923,
+            "busy": 140,
+            "idle": 584
           },
           "20": {
             "machine_name": "Oven 8",
@@ -283,14 +283,14 @@
           16,
           7
         ],
-        "makespan": 1259,
-        "oidt": 2866
+        "makespan": 1249,
+        "oidt": 3007
       }
     }
   },
   "meta": {
-    "created": "2026-11-25T01:20:38",
+    "created": "2026-12-07T21:45:58",
     "python": "3.12.9",
-    "git_rev": "4ac203a"
+    "git_rev": "e223b5d"
   }
 }

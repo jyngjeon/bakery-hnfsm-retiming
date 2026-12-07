@@ -105,6 +105,6 @@
 ## 3. 새로 발견한 문제
 
 1. **UNLIMITED 기계**: decoder `mach_mask`는 SINGLE 기계만 가진다(KeyError 위험). CP-SAT은 MACHINE이면 UNLIMITED에도 NoOverlap을 건다. 현재 데이터에서는 영향이 없다. **→ 2026-11-24 리팩토링 때 수정함.**
-2. **BK50 Group 31 2회차 Boxing 자원 공백**: NONE으로 처리되었다. 1회차는 Manual이다.
+2. **BK50 Group 31 2회차 Boxing 자원 공백**: NONE으로 처리되었다. 1회차는 Manual이다. **→ 2026-12-07 Manual로 보정함(TODO B2).**
 3. **그룹 내부 배정 순서**: (p, s) 순서로 배정하므로 다른 배정이면 가능한 시각을 놓칠 수 있다. 실행가능성에는 영향이 없고 `T_g` 지연 가능성만 있다. 영향은 작다.
 4. **cell 14 markdown**: 471을 논문 본문 수치처럼 인용했다. 실제 출처는 CP-SAT 결과와 Fig. 7a 판독이다.

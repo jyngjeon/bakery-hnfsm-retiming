@@ -13,7 +13,8 @@ from bakery.paths import processed_json
 DATA = Path(__file__).parent / "data"
 
 
-@pytest.mark.parametrize("name, expected", [("BK15", (519, 273)), ("BK50", (1202, 2409))])
+# BK50 values after TODO B2 (Group 31 p=3 Boxing -> Manual, 2026-12-07); stage-1 notebook: (1202, 2409)
+@pytest.mark.parametrize("name, expected", [("BK15", (519, 273)), ("BK50", (1277, 3646))])
 def test_natural_order_matches_stage1_notebook(name, expected):
     path = processed_json(name)
     inst = load_hnfsm_instance(path)
@@ -29,7 +30,8 @@ def test_random_spv_matches_stage1_notebook():
         inst = load_hnfsm_instance(processed_json(name))
         order = spv_to_group_order(rng.uniform(0.0, 1.0, size=len(inst["group_ids"])), inst["group_ids"])
         got.append(hnfsm_decode(inst, order)[:2])
-    assert got == [(534, 221), (1259, 2866)]
+    # BK50 after TODO B2; stage-1 notebook: (1259, 2866)
+    assert got == [(534, 221), (1249, 3007)]
 
 
 def test_spv_paper_table3():

@@ -44,12 +44,13 @@
 ## (B) Stage 2 전 필수 수정
 
 - [x] **B1.** decoder와 CP-SAT의 UNLIMITED 기계 처리를 고친다. (2026-11-24 리팩토링 때 수정, `tests/test_decoder.py`)
-- [ ] **B2.** BK50 Group 31의 2회차 Boxing 자원 공백을 처리한다(Manual로 보정할지 팀 확인).
+- [x] **B2.** BK50 Group 31의 2회차 Boxing 자원 공백을 처리한다.
+  - **결정(2026-12-07): Manual로 보정한다.** 2026-12-07 반영(`preprocess.py` (4b), PROGRESS.md 20절). 영향 확인: 저장된 BK50 front 순서 1,088개 중 952개, P1 순서 313개 중 283개의 목적값이 바뀌므로 BK50 실험 전체(stage2-nsga2, stage2-algorithms, stage3-b0-p1, a-decisions, gantt-audit)를 다시 돌려야 한다.
 - [x] **B3.** 알고리즘 설정을 Table 5에 맞추고(population 50, SBX rate 1, polynomial mutation 1/NG, binary tournament) seed를 고정한다. 실행 설정을 기록한다.
   - 2026-11-27: NSGA-II는 `experiments/stage2-nsga2.py`로 해소(seed 1–10, `random`·`numpy.random` 고정, CONFIG를 `summary.json`에 저장).
   - 2026-12-07: 나머지 4종도 같은 형식으로 연결했다(`experiments/stage2-algorithms.py`).
 - [x] **B4.** 원본 노트북 cell 14의 "논문 BK15 PF* 최소 makespan 약 471분" 표현. 노트북을 삭제해 해소. 보고서에는 출처를 CP-SAT 결과와 Fig. 7a 판독으로 적는다.
-- [ ] **B5.** 모델링 가정(PROGRESS.md 5절)을 보고서용 문서로 확정한다. 대상은 OIDT 정의, batch, tie-break, co-baking, infeasible 처리다.
+- [ ] **B5.** (2026-12-07: 보고서 작성 때 처리) 모델링 가정(PROGRESS.md 5절)을 보고서용 문서로 확정한다. 대상은 OIDT 정의, batch, tie-break, co-baking, infeasible 처리다.
   - 2026-11-26: 내용은 팀 결정으로 확정했다(PROGRESS.md 5절, `decisions-A.md`). 보고서 문안 작성이 남았다.
 
 ## (C) 남은 작업 (2026-11-27 계획 변경)
@@ -108,7 +109,17 @@
 **추가 실험**
 - [ ] 가정 민감도: batch, oven 선택 규칙, OIDT 정의
 - [ ] 평가 횟수에 따른 HV 수렴, 알고리즘별 계산 시간
-- [ ] BK20 적용. 추가 열(`Fixed_position`, `machines_ employees2_ME`, `extended_time`, `Employee_required`)에 맞는 전처리와 제약 확장이 필요하다.
+- [x] ~~BK20 적용~~ (2026-12-07 제외 결정: 원논문에 없는 데이터)
 
-**5. 결과 분석·보고서**
+**5. 새 방향 (2026-12-07, `docs/direction-2026-12-07.md`)**
+- [x] 방향 A: P1 탐색 중 평가에서 checker·불변조건 검사·JSON 해시 검사를 끄고, 최종 front만 검사한다. B2 재실행 전에 넣는다(2026-12-07 결정).
+- [x] B2 반영 후 재실행 (2026-12-07 완료, 결과는 PROGRESS.md 20절): preprocess → stage2-nsga2(BK50) → stage2-algorithms(BK50) → stage3-b0-p1(BK15·BK50, 방향 A 반영) → a-decisions(BK50) → stage2-gantt-audit → stage2-reproduction-a
+- [ ] CP-SAT OIDT 목적식(합집합 정의, 그룹별 elementary segment BoolVar). decoder `oidt_union`·checker와 대조
+- [ ] 소형 반례: 모든 permutation decode의 최소 OIDT vs CP-SAT 최소 OIDT (같은 makespan 상한)
+- [ ] BK15 exact front(ε-constraint), 5종 PF*·B0·P1과 비교
+- [ ] P0(B0 최종 front에 사후 Retiming) vs P1 HV 비교, P1을 5종 PF*·RHA 기준으로 평가
+- [ ] (선택) BK50 CP-SAT polish(P1 해 hint, 시간 제한). bound·gap은 보고하지 않는다
+- [ ] **팀 확인**: 새 방향 채택 범위(반례 + BK15 exact front까지 권장, k-group LNS는 선택)
+
+**6. 결과 분석·보고서**
 - [ ] 결과 분석, 시각화, 보고서 작성

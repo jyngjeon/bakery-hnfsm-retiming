@@ -61,12 +61,12 @@ OIDT는 구획별 합집합 정의 기준이다.
 | 항목 | BK15 | BK50 |
 |---|---|---|
 | 정제 후 그룹 / 작업 | 16 / 164 | 62 / 679 |
-| 원래 순서 (makespan, OIDT) | (519, 273) | (1202, 2409) |
-| 원래 순서 OIDT, 논문 M2 그대로 계산 | 187 | 1362 |
-| CP-SAT 최소 makespan | 471 (OPTIMAL) | 미실행 |
+| 원래 순서 (makespan, OIDT) | (519, 273) | (1277, 3646) (B2 이전 (1202, 2409)) |
+| 원래 순서 OIDT, 논문 M2 그대로 계산 | 187 | 2607 (B2 이전 1362) |
+| CP-SAT 최소 makespan | 471 (OPTIMAL) | 970 (FEASIBLE, 600초, bound 547) |
 | NSGA-II 데모 front (seed 2001) | (475, 300) … (503, 142), 5개 | – |
-| NSGA-II Table 5, seed 10개 합친 front (9절) | (471, 119), (474, 86), (491, 74) | (960, 1956) … (1022, 1208), 7개 |
-| 5종 × seed 10개 PF* (R2, 18절) | (471, 100), (474, 86), (479, 73), (520, 56) | (952, 1807) … (1089, 1124), 11개 (NSGA-II 6, SPEA2 5) |
+| NSGA-II Table 5, seed 10개 합친 front (9절, BK50은 20절) | (471, 119), (474, 86), (491, 74) | (962, 1411) … (1043, 1155), 5개 |
+| 5종 × seed 10개 PF* (R2, 18절, BK50은 20절) | (471, 100), (474, 86), (479, 73), (520, 56) | (962, 1411) … (1097, 1095), 8개 (NSGA-II 5, SPEA2 3) |
 | random search 최소 makespan (검토 시 별도 재실행) | 474 (3000회) | 1057 (300회) |
 | random 순서 중 infeasible 비율 | 3.4% (102/3000) | 0% (0/300) |
 | decoder 1회 평가 시간 | 약 1.5 ms | 약 21 ms |
@@ -94,6 +94,7 @@ OIDT는 구획별 합집합 정의 기준이다.
 - 제품명 혼용 2건과 공정명 오타 약 10종을 통일했다(일부 변형, 예: "Kneading 1", "Transfer to freezer/freezing"은 남아 있음). 빈 자원 103건은 NONE으로 채웠다.
 - **batch 전개**: batches=2인 그룹 12개와 batches=3인 그룹 5개에서 22개 그룹(g=41–62)이 추가되었다.
 - **Group 18**: p=1 "Dough C"만 batches=1이다. 그룹 최댓값 기준으로 Dough C까지 함께 2회 전개했다.
+- **Group 31 p=3 Boxing (TODO B2, 2026-12-07 결정·반영)**: 원본 자원 칸이 비어 NONE이었다. 1회차 Boxing이 Manual이므로 Manual(직원 1–10)로 보정했다(`preprocess.py` (4b)). 바뀐 행은 이 1행뿐이다. BK50 결과는 모두 재실행했다(20절).
 
 ## 5. 모델링 가정 (논문에 명시되지 않음)
 
@@ -125,7 +126,7 @@ OIDT는 구획별 합집합 정의 기준이다.
 - **[수정됨, 2026-11-24] UNLIMITED 기계 처리**
   - 원본 decoder는 UNLIMITED 기계(BK15 Proving chamber)를 쓰는 작업이 생기면 `KeyError`가 났고, CP-SAT은 UNLIMITED에도 NoOverlap을 걸었다.
   - 리팩토링하면서 decoder는 용량 검사 없이 첫 적격 기계를 배정하고, CP-SAT은 UNLIMITED에 제약을 걸지 않도록 고쳤다(`tests/test_decoder.py`). 현재 데이터에는 이런 작업이 없어 기존 결과는 그대로다.
-- **[데이터] BK50 Group 31의 2회차 Boxing**은 원본 자원 칸이 비어 있어 NONE이 되었다. 1회차 Boxing은 Manual이다. Manual 누락으로 보인다.
+- **[수정됨, 2026-12-07] BK50 Group 31의 2회차 Boxing**은 원본 자원 칸이 비어 있어 NONE이 되었다. 1회차 Boxing은 Manual이다. Manual 누락으로 보고 Manual로 보정했다(TODO B2, 4절).
 - **[설정] NSGA-II 데모(`experiments/stage1-nsga2-demo.py`)** 는 Table 5 설정과 다르다(population 20, SBX 0.9). 원본 노트북은 seed가 없었고(`random_seed = 2001` 셀은 실행되지 않음), 리팩토링 후에는 seed 2001을 고정했다.
 - **[문서] 원본 노트북 cell 14 markdown**은 "논문 BK15 PF* 최소 makespan 약 471분"을 논문 본문 수치처럼 썼다. 노트북은 삭제했으므로 보고서에 옮길 때 출처를 "팀 CP-SAT 결과, Fig. 7a 판독값과 일치"로 적는다.
 - **[문서] 전처리 docx 3건**은 모두 2절부터 시작한다(1절 없음). 「결과판단」은 문서에 없는 "위 코드"를 언급한다.
@@ -405,3 +406,73 @@ OIDT는 구획별 합집합 정의 기준이다.
 - **인스턴스별 GMM(민감도)**: BK50 cluster A는 NSGA-II·SPEA2만(R1: NSGA-II 2, R2: NSGA-II 5·SPEA2 3)이다. GDE3·SMPSO는 대부분 C다(R2 각 35, 37/40). 논문의 BK50 A(NSGA-II 3, SPEA2 2, GDE3 1)와 "OMOPSO·SMPSO 전부 C"와 경향이 같다.
 - GMM 결과는 특징(DPF 분 vs 정규화)·covariance 형태에 민감하다(점 40개). 보고서에는 논문 방식(합친 것)과 인스턴스별 결과를 함께 싣고, 결론은 KW·Holm 검정에 둘 것을 제안한다(팀 확인).
 
+
+## 19. Retiming 이동 방향과 regular measure (2026-12-07)
+
+새 방향 검토(`docs/direction-2026-12-07.md` 3.1절) 중 확인한 사실이다.
+
+- decoder는 그룹을 앞선 그룹만 놓인 상태에서 가장 이른 `T_g`에 둔다. 다른 그룹을 모두 고정하면 장애물이 늘기만 하므로, 배정이 같을 때 현재 `T_g`가 가장 이른 실행가능 시각이다. 따라서 Retiming이 찾는 개선 이동은 늦추기(Δ > 0)뿐이다.
+- 저장된 P1 계열 front의 이동 825건이 모두 Δ > 0이다(BK15 P1 173건 중앙값 220분, P1-fixed 120건 중앙값 3분, BK50 P1 387건 중앙값 57분).
+- 한 그룹을 늦추면 어떤 완료시각도 줄지 않는다. 그래서 regular objective인 makespan은 한 그룹 Retiming으로 개선될 수 없고, 이득은 non-regular objective인 OIDT에서만 난다. 16절의 "makespan 차이 없음"은 이 구조에서 나온다.
+- 늦춘 결과가 다른 permutation으로는 얻을 수 없는 해인지는 아직 확인하지 않았다. 소형 반례 실험으로 확인할 예정이다(TODO.md (C) 5).
+
+## 20. 방향 A(평가 비용 절감)와 B2 반영 재실행 (2026-12-07)
+
+**방향 A** (`docs/direction-2026-12-07.md`)
+- `RetimingContext`·`PreparedRetimingInstance.retime()`에 `audit` 옵션을 추가했다. `audit=False`이면 다음을 생략한다.
+  - JSON 해시 검사
+  - 입력 DataFrame 복사
+  - 이동 전·후 checker
+  - 목적값 직접 재계산
+  - 불변조건 비교
+- 이동 탐색과 결과는 같다. `tests/test_retiming.py`에서 BK15·BK50 random 순서 × 정책 3개로 audit 여부에 따른 결과 일치를 확인한다.
+- `BakerySchedulingProblem.evaluate`는 기본으로 `audit=False`를 쓴다(`audit_evaluations` 옵션). 최종 front를 다시 만드는 `schedule()`은 항상 전체 검사를 한다. stage3 CONFIG에 `"evaluation_audit": False`로 기록했다.
+- 평가 1회 비용 (random 순서 60개, 단일 프로세스, 3회 중 최소):
+
+  | | B0 | P1 (전체 검사) | P1 (방향 A) |
+  |---|---:|---:|---:|
+  | BK15 | 0.98 ms | 4.50 ms (×4.58) | 2.67 ms (×2.72) |
+  | BK50 | 13.84 ms | 24.55 ms (×1.77) | 18.27 ms (×1.32) |
+
+**B2 반영**
+- 4절의 Group 31 p=3 Boxing을 Manual로 바꿨다. BK50 원래 순서 결과가 (1202, 2409)에서 (1277, 3646)으로 바뀌었다. 같은 순서에 P1을 적용하면 (1277, 3594)다. makespan 하한은 678에서 680이 되었다. 테스트 기대값 5건을 갱신했다.
+- 재실행 대상 실험 CONFIG에 `data_revision`을 넣어 이전 체크포인트가 재사용되지 않게 했다. 이전 체크포인트는 git-ignored 백업으로 옮겼다.
+- 재실행 순서: stage2-nsga2 → stage2-algorithms → stage3-b0-p1(단독 실행) → a-decisions-cpsat BK50 → a-decisions-nsga2 BK50 → stage2-r0-baseline → stage1-baseline → stage2-gantt-audit → stage2-reproduction-a. 로그는 `results/raw/rerun-b2/`에 있다.
+
+**재실행 결과** (2026-12-07, 9단계 모두 완료, 모든 front `checker_valid`)
+- 9–18절의 BK50 수치는 B2 이전 값이다. 그 절들은 기록으로 두고, 현재 값은 아래 표와 3절을 따른다. BK15는 B2와 무관하며 결과가 그대로다(B0 front 동일, `b0_matches_stage2`).
+- stage2-gantt-audit가 이전 값(`oidt_9 == 1208`)으로 행을 찾다가 실패해, 행을 순서(`order`)로 찾고 제목·findings를 계산값으로 만들도록 고쳤다. summary 키는 `bk50_oidt_1208_analysis` → `bk50_min_oidt_analysis`다.
+
+  | BK50 항목 | B2 이전 | B2 이후 |
+  |---|---|---|
+  | 원래 순서 (makespan, OIDT / M2) | (1202, 2409 / 1362) | (1277, 3646 / 2607) |
+  | NSGA-II Table 5, 10 seed pooled front | (960, 1956) … (1022, 1208), 7개 | (962, 1411) … (1043, 1155), 5개 |
+  | NSGA-II 최소 makespan / 최소 OIDT (seed 평균) | 986.3 / 1324.1 | 990.6 / 1331.0 |
+  | seed 1(R1 프로토콜) 최소 OIDT | (1056, 1243) | (1177, 1594) |
+  | 10 seed 최소 OIDT | (1022, 1208), seed 8 | (1043, 1155), seed 3. 1243 미만 seed 4개(3, 5, 6, 8) |
+  | 재현 A R1 PF* | 4개, (999, 1468) … (1056, 1243), NSGA-II 4 | 9개, (1003, 1963) … (1117, 1244), SPEA2 8·GDE3 1 |
+  | 재현 A R2 PF* | 11개, (952, 1807) … (1089, 1124), NSGA-II 6·SPEA2 5 | 8개, (962, 1411) … (1097, 1095), NSGA-II 5·SPEA2 3 |
+  | 재현 A RHA 300세대 순위 (R2) | NSGA-II, SPEA2, OMOPSO, GDE3, SMPSO | NSGA-II, SPEA2, GDE3, OMOPSO, SMPSO |
+  | 재현 A Holm 유의 쌍 (300세대) | 16 | 15 (min_makespan 쌍이 빠지고 MSF는 SPEA2 > GDE3만 남음) |
+  | CP-SAT 전개 600초 (makespan / bound) | 931 / 547 | **970** / 547 |
+  | CP-SAT g18_once / no_batch | 969 / 569 | 944 / 572 |
+  | makespan 하한 (analytical) | 678 | 680 |
+
+- **B0 vs P1** (stage3, 방향 A 반영, HV는 Wilcoxon p와 P1 승수/10):
+
+  | | 조건 | 평가 수 | 시간(초) | HV | p (승) | 최소 OIDT 평균 | p |
+  |---|---|---:|---:|---:|---|---:|---|
+  | BK15 | B0 | 15,000 | 19.7 | 0.766 | | 92.5 | |
+  | BK15 | P1, 같은 평가 | 15,000 | 48.2 (이전 79.5) | 0.938 | 0.006 (9) | 73.6 | 0.010 |
+  | BK15 | P1, 같은 시간 | 6,140 (이전 3,735) | 19.7 | 0.919 (이전 0.888) | **0.006** (이전 0.049) | 75.0 | 0.014 |
+  | BK50 | B0 | 15,000 | 227.1 | 0.818 (이전 0.789) | | 1331.0 | |
+  | BK50 | P1, 같은 평가 | 15,000 | 291.6 (이전 402.5) | 0.859 (이전 0.896) | **0.375** (8) (이전 0.037) | 1232.1 | 0.193 (이전 0.027) |
+  | BK50 | P1, 같은 시간 | 11,660 (이전 8,280) | 227.5 | 0.831 (이전 0.805) | 0.695 (7) (이전 0.846) | 1267.9 | 0.275 |
+
+  - BK15: 방향 A로 같은 시간 평가 수가 1.6배가 되었고, 같은 시간 비교도 같은 평가 비교와 같은 수준으로 유의해졌다. ablation(P1-fixed 무효과)은 그대로다.
+  - **BK50: B2 이후에는 같은 평가 횟수에서도 P1 우위가 유의하지 않다**(HV 8/10 승이지만 p = 0.375). 이전 p = 0.037은 B2 이전 데이터에서만 성립했다. 같은 시간 비교는 방향 A로 평가 수가 늘었지만 여전히 유의하지 않다.
+  - 10 seed pooled front에서는 P1이 B0를 넓게 지배한다: P1 같은 평가 (947, 1565) … (1075, 924), 13개, B0 (962, 1411) … (1043, 1155), 5개. 최소 makespan 947은 one-group Retiming이 makespan을 줄일 수 없으므로(19절) 탐색 경로 차이에서 나온 값이다.
+- **해석상 주의**:
+  - CP-SAT 600초 해(970)가 NSGA-II(962)와 P1(947)보다 나빠졌다. "CP-SAT이 논문 E1 934 이하에 도달하므로 모델이 과하게 제약되지 않았다"는 근거(`docs/direction-2026-12-07.md` 2절)는 B2 이후 성립하지 않는다. 현재 알려진 최선 makespan은 947로 논문 E1 ≈ 934보다 13분 길다.
+  - seed 1 최소 OIDT가 논문 E2 1243과 같았던 일치(12절)는 B2 이후 사라졌다(1594).
+  - 재현 A의 정성 결론(NSGA-II·SPEA2만 BK50 PF*에 기여, SMPSO 최하위, BK50 RHA·DPF에서 NSGA-II·SPEA2 우위)은 유지된다.
