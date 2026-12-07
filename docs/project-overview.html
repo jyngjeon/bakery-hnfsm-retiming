@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bakery HNFSM Retiming 현황</title>
+<meta name="claude:search" content="베이커리 hybrid no-wait flow shop 스케줄링 논문(Babor et al. 2023) 재현과 Group-Based Event-Point Retiming 개선안의 진행 현황을 한 쪽에 정리한 설명 페이지. 오븐 Gantt chart에서 그룹 하나를 늦춰 OIDT가 줄어드는 과정을 직접 전환해 볼 수 있고, 논문 대비 Pareto front, 구현 결정 표, B0 vs P1 결과, 남은 작업을 차례로 보여준다. 연구 진행 보고서, 프로젝트 explainer.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE work: 팀 진행 보고 + explainer, 신문 그래픽 데스크처럼 정돈되고 촘촘하게
+   IDEA 베이커리 생산 현황판: 오븐 구획별 Gantt가 화면 전체를 이끈다
+   PICTURE 실제 BK15 해의 오븐 Gantt, Group 12를 256분 늦춰 OIDT 197 → 85가 되는 장면
+   COLOUR 흰 바탕, 먹색, 오븐 불꽃 주황(굽기), 코발트 파랑(움직인 그룹·P1), 붉은 빗금(오븐 idle)
+   TYPE Pretendard 800 제목 + Pretendard 본문
+   LAYOUT 제목·결론 위, Gantt 전폭, 수치 줄. 아래는 섹션마다 글 + 그림 두 단, 600px 아래 한 단 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131417);--ink:light-dark(#17181c,#ecedef);--mute:light-dark(#5c6068,#a3a7af);--rule:light-dark(#dcdde0,#2e3036);--panel:light-dark(#f4f4f2,#1c1d22);--fire:light-dark(#e8590c,#ff7a2e);--fire2:light-dark(#f8b27a,#a8521f);--blue:light-dark(#1f56d1,#6f9bff);--idle:light-dark(#d6283c,#ff6b7a);--grey:light-dark(#8d929b,#7d828b);--ok:light-dark(#2b8a3e,#69db7c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.15;letter-spacing:-.015em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h3{font-size:18px;margin:22px 0 6px;font-weight:700}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:18px;max-width:62ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:var(--panel)}
+.hero{padding-top:clamp(24px,3vw,40px)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));border-top:2px solid var(--ink);margin-top:18px}
+.figs div{padding:12px 14px 4px 0;border-right:1px solid var(--rule)}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font-size:clamp(22px,2.4vw,30px);line-height:1.1;font-weight:800;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.gwrap{margin-top:18px;border:1px solid var(--rule);border-radius:10px;padding:14px 14px 8px}
+.gtop{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;justify-content:space-between}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.readout{font-size:15px}
+.readout b{font-size:22px;font-variant-numeric:tabular-nums}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.g{min-height:330px}
+.fig.s{min-height:320px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+svg text{font-family:Pretendard,system-ui,sans-serif;font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg .ax text{fill:var(--mute)}
+.mv{transition:transform 1s cubic-bezier(.6,0,.2,1)}
+.ga,.gb{transition:opacity .6s}
+@media (prefers-reduced-motion:reduce){.mv,.ga,.gb{transition:none}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.two.w{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.alt{background:var(--panel)}
+.pipe{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:14px 0 6px}
+.st{flex:1 1 120px;border:1.5px solid var(--ink);border-radius:8px;padding:10px 12px;background:var(--bg);position:relative;margin-right:22px}
+.st:last-child{margin-right:0}
+.st:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:12px;height:12px;border-top:2px solid var(--ink);border-right:2px solid var(--ink);transform:translateY(-50%) rotate(45deg)}
+.st b{display:block;font-size:15px}
+.st span{font-size:13px;color:var(--mute);display:block;line-height:1.4}
+.st.hot{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--bg))}
+.st.hot b{color:var(--blue)}
+.loop{font-size:14px;color:var(--mute);border-top:1.5px dashed var(--grey);padding-top:6px;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600;border-bottom:1.5px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.t-ok{color:var(--ok)}.t-near{color:var(--fire)}.t-diff{color:var(--idle)}.t-todo{color:var(--blue)}.t-mute{color:var(--mute)}
+ul.c{padding-left:1.1em;margin:6px 0 12px}
+ul.c li{margin:4px 0;max-width:68ch}
+.chain{display:grid;gap:6px;margin:12px 0}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:8px;font-size:14px}
+.track{position:relative;height:26px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--rule) calc(10% - 1px) 10%)}
+.blk{position:absolute;top:3px;bottom:3px;border-radius:3px;font-size:12px;color:#fff;padding:0 5px;line-height:20px;white-space:nowrap;overflow:hidden}
+.k-none{background:var(--grey)}.k-emp{background:#2f9e8f}.k-mac{background:#7048e8}.k-oven{background:var(--fire)}
+.wt{position:absolute;top:-2px;height:30px;border-left:2px dashed var(--ink)}
+.box{border:1px solid var(--rule);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.box h3{margin-top:0}
+.dumb{display:grid;gap:4px;margin:8px 0}
+.dr{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.dt{position:relative;height:22px;border-bottom:1px solid var(--rule)}
+.dt .ln{position:absolute;top:10px;height:2px}
+.dt .dot{position:absolute;top:5px;width:12px;height:12px;border-radius:50%;margin-left:-6px}
+.dax{position:relative;height:20px;font-size:13px;color:var(--mute);margin-left:calc(4.2em + 8px)}
+.dax span{position:absolute;transform:translateX(-50%)}
+.bars{display:grid;gap:5px;margin:8px 0}
+.br{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px}
+.br .b{height:14px;border-radius:2px}
+.br .v{text-align:right;font-variant-numeric:tabular-nums}
+.sched{list-style:none;padding:0;margin:8px 0}
+.sched li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.sched time{font-size:22px;font-weight:800;line-height:1.1;white-space:nowrap}
+.check li{list-style:none;position:relative;padding-left:1.6em}
+.check li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border:1.5px solid var(--ink);border-radius:3px}
+.check li.done::before{background:var(--ink)}
+.eq{font:15px ui-monospace,Menlo,monospace;background:var(--panel);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:pre;margin:8px 0 12px}
+.alt .eq,.alt code{background:var(--bg)}
+.scroll{overflow-x:auto}
+footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+@media(max-width:900px){.two,.two.w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px}.st{flex-basis:100%;margin-right:0;margin-bottom:18px}.st:not(:last-child)::after{right:50%;top:auto;bottom:-15px;transform:rotate(135deg)}.row{grid-template-columns:5.5em minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="scroll">
+<a href="#top">요약</a><a href="#problem">문제 세팅</a><a href="#method">논문 접근법</a><a href="#impl">구현 결정</a><a href="#repro">재현 결과</a><a href="#retiming">Retiming 원리</a><a href="#result">Retiming 결과</a><a href="#next">남은 일</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+<h1>논문 재현은 정성적으로 맞았고, Retiming은 BK15에서 확실히 OIDT를 줄인다</h1>
+<p class="lede">Babor et al. (2023, <i>Scientific Reports</i> 13:235)의 베이커리 HNFSM을 5개 알고리즘으로 재현했다. 그 위에 그룹 하나를 늦추는 Event-Point Retiming을 붙인 P1은 BK15에서 B0보다 유의하게 좋고, BK50에서는 방향만 같다. 아래 그림은 실제 BK15 해에서 Retiming이 하는 일이다.</p>
+
+<div class="gwrap">
+ <div class="gtop">
+  <div class="seg" role="group" aria-label="스케줄 선택">
+   <button id="bB0" aria-pressed="true">HNFSM 출력 (B0)</button>
+   <button id="bP1" aria-pressed="false">Retiming 후 (P1)</button>
+  </div>
+  <div class="readout">makespan <b id="rMs">475</b> · OIDT <b id="rOi">197</b> <span class="mute small" id="rNote">오븐 idle 합</span></div>
+ </div>
+ <div class="fig g"><svg id="gantt" role="img" aria-label="BK15 오븐 구획 Gantt chart, Group 12 이동 전후"></svg></div>
+ <div class="legend"><span><i style="background:var(--fire)"></i>굽기 (다른 그룹, 고정)</span><span><i style="background:var(--blue)"></i>Group 12 (한 덩어리로 이동)</span><span><i style="background:repeating-linear-gradient(45deg,var(--idle) 0 2px,transparent 2px 5px)"></i>오븐 idle = OIDT</span></div>
+ <p class="small mute" style="margin:6px 0 4px">BK15, NSGA-II P1 seed 8 최종 front의 해 (순서 2 6 14 10 9 5 15 16 4 12 13 1 3 7 8 11). decoder가 Group 12를 0분에 두어 Oven A1이 107–231분 동안 비어 있다. Retiming은 Group 12 전체(해동 80분 포함)를 +256분 옮겨 A1의 빈 구간을 124분에서 12분으로 줄인다. makespan은 그대로다. checker 위반 0건.</p>
+</div>
+
+<div class="figs">
+ <div><b>471</b><span>BK15 최소 makespan, 논문 E1과 같음</span></div>
+ <div><b>0.766 → 0.938</b><span>BK15 HV, B0 → P1 (p = 0.006)</span></div>
+ <div><b>0.818 → 0.859</b><span>BK50 HV (p = 0.375, 유의 X)</span></div>
+ <div><b>825 / 825</b><span>Retiming 이동이 늦추기(Δ &gt; 0)인 비율</span></div>
+ <div><b>12/14</b><span>최종 마감, 슬라이드 보고</span></div>
+</div>
+</div></header>
+
+<section class="band alt" id="problem"><div class="wrap">
+<h2>문제: 제품 그룹을 통째로 배치하는 hybrid no-wait flow shop</h2>
+<div class="two">
+<div>
+<p>빵 하나는 반죽 → 휴지 → 성형 → 발효 → 굽기 → 냉각처럼 정해진 공정(stage)을 거친다. 반죽이 상하므로 공정 사이에 기다릴 수 없다(<b>no-wait</b>, M8–M9). 같은 반죽에서 나오는 제품들은 <b>제품 그룹 g</b>으로 묶이고, 그룹 안 제품 p는 기준 제품보다 bowl time <code>WT</code>만큼 늦게 시작한다(M6).</p>
+<p>그래서 그룹의 기준 시작시각 <code>T_g</code> 하나만 정하면 그룹 안 모든 작업의 시각이 정해진다. 의사결정은 그룹 순서와, 각 작업에 쓸 기계 <code>O_{g,p,s,k}</code>·작업자 <code>O_{g,p,s,l}</code> 배정이다.</p>
+<div class="eq">ST[g,p,s] = T_g + WT[g,p] + Σ_{r&lt;s} PT[g,p,r]
+CT[g,p,s] = ST[g,p,s] + PT[g,p,s]</div>
+<h3>목적함수 두 개 (bi-objective)</h3>
+<ul class="c">
+<li><b>makespan</b> = max CT (M1). 인건비·생산성.</li>
+<li><b>OIDT</b> (oven idle time, M2): 오븐 구획마다 처음 켠 시각부터 마지막으로 끈 시각 사이에 비어 있던 시간의 합. 오븐을 켜둔 채 비워 두는 에너지 낭비다. 여러 구획의 합이라 makespan보다 클 수 있다(p.4).</li>
+</ul>
+<h3>주요 제약</h3>
+<ul class="c">
+<li>작업당 기계 최대 1대(M10). 단일 설비는 한 번에 작업 하나(M11).</li>
+<li>오븐 구획은 <b>같은 그룹</b>의 제품만 함께 구울 수 있다(co-baking, M12). 휴지·발효·냉각 공간은 용량 무제한(M13).</li>
+<li>수작업은 작업자 최대 1명, 작업자 동시작업 금지(M15–M16), 근무시간 안에서만(M17–M18).</li>
+<li>작업은 기계만, 작업자만, 또는 자원 없이 진행될 수 있다(M19).</li>
+</ul>
+</div>
+<div>
+<div class="box">
+<h3>그룹 하나의 모양 (개념도)</h3>
+<p class="small mute">제품 A가 기준, 제품 B는 WT만큼 뒤에서 시작. 각 줄 안의 공정은 빈틈없이 이어진다.</p>
+<div class="chain" id="chain"></div>
+<div class="legend"><span><i class="k-none"></i>자원 없음 (휴지·발효)</span><span><i class="k-emp"></i>작업자</span><span><i class="k-mac"></i>기계</span><span><i class="k-oven"></i>오븐 구획</span></div>
+<p class="small" style="margin-top:10px">→ <code>T_g</code>를 Δ만큼 옮기면 두 줄이 <b>같이</b> 움직인다. 이 성질이 뒤의 Retiming의 출발점이다.</p>
+</div>
+<h3>데이터 (Mendeley 공개본, 정제 후)</h3>
+<div class="scroll"><table>
+<thead><tr><th></th><th class="n">그룹 / 작업</th><th class="n">작업자</th><th class="n">비오븐 기계</th><th class="n">오븐 구획</th></tr></thead>
+<tbody>
+<tr><td>BK15</td><td class="n">16 / 164</td><td class="n">3</td><td class="n">6</td><td class="n">4</td></tr>
+<tr><td>BK50</td><td class="n">62 / 679</td><td class="n">10</td><td class="n">14</td><td class="n">9 <span class="mute">(논문 10)</span></td></tr>
+</tbody></table></div>
+<p class="small mute">그룹 수는 batch를 독립 그룹으로 펼친 뒤의 값. BK40은 공개되지 않아 제외.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="method"><div class="wrap">
+<h2>논문 접근법: 순서는 메타휴리스틱이, 시각은 decoder가 정한다</h2>
+<p>원논문은 스케줄을 직접 탐색하지 않는다. 알고리즘은 연속 벡터만 다루고, 그 벡터를 그룹 순서로 바꾼 뒤 HNFSM decoder가 실제 스케줄을 만들어 목적값을 돌려준다.</p>
+<div class="pipe">
+ <div class="st"><b>연속 벡터</b><span>길이 = 그룹 수 (16 / 62)</span></div>
+ <div class="st"><b>SPV rule</b><span>값이 작은 순서로 정렬. [1.22, −1.08, 1.90] → 2, 1, 3 (Table 3)</span></div>
+ <div class="st"><b>그룹 순서 π</b><span>앞 그룹이 자원을 먼저 차지</span></div>
+ <div class="st"><b>HNFSM decoder</b><span>그룹마다 가장 이른 실행가능 <code>T_g</code>, 자원 first-fit</span></div>
+ <div class="st"><b>(makespan, OIDT)</b><span>알고리즘에 fitness로 반환</span></div>
+</div>
+<div class="loop">↺ NSGA-II · SPEA2 · GDE3 · OMOPSO · SMPSO가 이 평가를 반복하며 Pareto front를 만든다</div>
+<div class="two" style="margin-top:22px">
+<div>
+<h3>알고리즘 설정 (Table 5, p.20)</h3>
+<ul class="c">
+<li>population 50, iteration 50 / 100 / 200 / 300, 알고리즘마다 1회 실행</li>
+<li>NSGA-II·SPEA2: binary tournament, SBX (rate 1), polynomial mutation (rate 1/그룹 수)</li>
+<li>GDE3: CR = 1, F = 0.4</li>
+<li>OMOPSO·SMPSO: Table 5의 C1, C2, W 계수</li>
+</ul>
+</div>
+<div>
+<h3>성능 지표 (Eq. 2–6)</h3>
+<ul class="c">
+<li><b>PF*</b>: 모든 알고리즘의 해를 합친 nondominated set. E1 = 최소 makespan 점, E2 = 최소 OIDT 점</li>
+<li><b>PDS</b> (지배 강도), <b>MSF</b> (퍼짐), <b>DPF</b> (PF*까지 거리), <b>RHA</b> (PF* 대비 HV 비율, 주 지표)</li>
+<li>지표 4개로 PCA → GMM 3 cluster로 알고리즘을 묶는다(p.13–14)</li>
+</ul>
+<p class="small">논문 결론: NSGA-II가 종합적으로 가장 좋고, BK50 PF*는 NSGA-II·SPEA2 해로만 이루어지며 SMPSO가 가장 약하다.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="impl"><div class="wrap">
+<h2>구현: 논문이 비워 둔 규칙은 실험으로 골라 팀이 확정했다</h2>
+<div class="two w">
+<div>
+<p>논문만으로는 decoder를 하나로 정할 수 없었다. OIDT 식의 co-baking 처리, batch, 자원 선택, iteration의 뜻이 빠져 있다. 각 선택지를 CP-SAT과 NSGA-II로 돌려 논문 PF*에 가장 가까운 쪽을 고르고, 2026-11-26 팀 결정으로 확정했다(<code>docs/decisions-A.md</code>).</p>
+<div class="box">
+<h3>OIDT 정의가 왜 문제였나</h3>
+<p class="small">같은 그룹 제품 둘이 한 구획에서 겹쳐 구워질 때 논문 M2는 굽기 시간을 두 번 뺀다.</p>
+<svg id="oidtsvg" viewBox="0 0 360 120" style="width:100%;height:auto;display:block" role="img" aria-label="M2와 합집합 OIDT 비교 예">
+ <line x1="20" x2="340" y1="96" y2="96" stroke="var(--rule)"/>
+ <rect x="40" y="30" width="140" height="22" rx="3" fill="var(--fire)"/>
+ <rect x="90" y="56" width="140" height="22" rx="3" fill="var(--fire2)"/>
+ <rect x="290" y="30" width="40" height="22" rx="3" fill="var(--fire)"/>
+ <rect x="230" y="36" width="60" height="36" fill="none" stroke="var(--idle)" stroke-dasharray="4 3"/>
+ <text x="44" y="46" style="fill:#fff;stroke:none">p1 0–70</text>
+ <text x="94" y="72" style="fill:#fff;stroke:none">p2 25–95</text>
+ <text x="296" y="46" style="fill:#fff;stroke:none;font-size:11px">p3</text>
+ <text x="236" y="90">idle 30</text>
+ <text x="20" y="16">한 구획, 0–145분 사용, 실제 idle 30분</text>
+</svg>
+<div class="eq">M2  : 145 − (70+70+20) = −15  ← 음수
+합집합: 145 − |[0,95]∪[125,145]| = 30</div>
+<p class="small">실제로 M2를 최적화하면 BK15 OIDT가 −28까지 내려가고, random search만으로도 논문 최솟값(72)보다 낮아진다. 그래서 <b>구획별 점유구간 합집합</b>을 주 목적으로 쓰고 M2 값은 병기한다. (그림은 설명용 수치)</p>
+</div>
+<h3>검증 장치</h3>
+<ul class="c">
+<li>논문 Table 1 손계산 예제 재현: makespan 244, oven idle 53</li>
+<li>독립 checker로 M6–M19 전부 검사, 보고하는 모든 front 해 위반 0건</li>
+<li>CP-SAT BK15 makespan 471 OPTIMAL = 논문 E1. 해석적 하한 BK15 415, BK50 680</li>
+<li>Gantt의 idle 구간 합 = OIDT 값 일치 확인, pytest 96개 통과</li>
+</ul>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>항목</th><th>논문</th><th>우리 구현</th><th>근거 / 영향</th></tr></thead>
+<tbody>
+<tr><td><b>OIDT</b> (A1)</td><td>M2: Σ(end − start − ΣPT)</td><td>구획별 점유구간 합집합, M2 병기</td><td>M2는 co-baking 이중 차감으로 음수 가능</td></tr>
+<tr><td><b>batch</b> (A5)</td><td>언급 없음</td><td>batch를 독립 그룹으로 전개 (BK50 40 → 62그룹)</td><td>안 펼치면 BK50 makespan 638, 논문 E1 ≈ 934와 규모가 다름</td></tr>
+<tr><td><b>자원 선택</b> (A3)</td><td>"based on availability"</td><td>first-fit, 가장 낮은 인덱스</td><td>used_first는 민감도로만. B0·P1 같은 규칙</td></tr>
+<tr><td><b>co-baking</b> (A4)</td><td>같은 그룹만 (Fig. 3은 동시 시작)</td><td>같은 그룹이면 겹침 형태 자유</td><td>본문에 동시 시작 조건 없음</td></tr>
+<tr><td><b>infeasible</b> (A2)</td><td>언급 없음</td><td>(1e9, 1e9) penalty, 발생률 보고</td><td>NSGA-II BK15 0.02%, SMPSO 0.2%, BK50 0%</td></tr>
+<tr><td><b>iteration</b> (A6)</td><td>정의 없음</td><td>세대 수. 50 × 300세대 = 15,000회 평가</td><td>p.14 "50 iterations에 13분"은 평가 횟수 해석과 모순</td></tr>
+<tr><td><b>HV 기준점</b> (A6)</td><td>값 없음</td><td>[0, 1] 정규화 후 RV (1.1, 1.1)</td><td>PF* = 모든 알고리즘 해 합집합</td></tr>
+<tr><td><b>미기재 파라미터</b></td><td>Table 5에 없음</td><td>distribution index 20, GDE3 K 0.5, OMOPSO ε 0.0075, archive 50</td><td>jMetalPy 1.9.0 기본값. SMPSO 계수는 Table 5로 덮어씀</td></tr>
+<tr><td><b>실행 횟수</b></td><td>알고리즘당 1회</td><td>R1 = seed 1 (논문 방식), R2 = seed 10개</td><td>1회로는 순위가 뒤집힘 (아래 재현 결과)</td></tr>
+<tr><td><b>BK50 오븐</b></td><td>구획 10개</td><td>9개 (원본에 Oven 7 없음)</td><td>복원 불가, 문서화</td></tr>
+<tr><td><b>BK50 데이터 보정</b></td><td>–</td><td>Group 31을 p=3으로 분리, 2회차 Boxing 빈 자원 → Manual (B2), s ≥ 2의 WT → 0, Group 18 Dough C 2회 전개</td><td>B2 반영 후 BK50 실험 전부 재실행 (12/7)</td></tr>
+</tbody></table>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="repro"><div class="wrap">
+<h2>재현 결과: 경향은 같고, 수치는 BK15에서 가깝고 BK50에서 조금 멀다</h2>
+<p>5개 알고리즘 × seed 10개 × 15,000회 평가의 front를 모두 합친 PF*(R2)를 논문 PF*(그림 판독값)와 겹쳤다. 아래·왼쪽일수록 좋다.</p>
+<div class="two">
+<div><h3>BK15</h3><div class="fig s"><svg id="sc15" role="img" aria-label="BK15 논문 PF*와 재현 PF*"></svg></div></div>
+<div><h3>BK50</h3><div class="fig s"><svg id="sc50" role="img" aria-label="BK50 논문 PF*와 재현 PF*"></svg></div></div>
+</div>
+<div class="legend"><span><i style="background:var(--ink)"></i>논문 PF* (Fig. 7a, 10a 판독)</span><span><i style="background:var(--fire)"></i>재현 PF* (5종, R2)</span></div>
+
+<div class="two" style="margin-top:20px">
+<div class="scroll">
+<table>
+<thead><tr><th>항목</th><th class="n">논문</th><th class="n">재현</th><th>판정</th></tr></thead>
+<tbody>
+<tr><td>BK15 최소 makespan</td><td class="n">471</td><td class="n">471</td><td><span class="tag t-ok">일치</span></td></tr>
+<tr><td>BK15 E2 OIDT</td><td class="n">72</td><td class="n">56 <span class="mute">(ms 520)</span></td><td><span class="tag t-near">근사</span></td></tr>
+<tr><td>BK50 E1 makespan</td><td class="n">≈ 934</td><td class="n">962</td><td><span class="tag t-diff">28분 길다</span></td></tr>
+<tr><td>BK50 E2 OIDT</td><td class="n">1243</td><td class="n">1095</td><td><span class="tag t-near">더 낮다</span></td></tr>
+<tr><td>BK50 PF* 기여</td><td class="n">NSGA-II, SPEA2</td><td class="n">NSGA-II 5, SPEA2 3</td><td><span class="tag t-ok">일치</span></td></tr>
+<tr><td>가장 약한 알고리즘</td><td class="n">SMPSO</td><td class="n">SMPSO</td><td><span class="tag t-ok">일치</span></td></tr>
+<tr><td>BK15 알고리즘 간 차이</td><td class="n">작음</td><td class="n">KW p = 0.21</td><td><span class="tag t-ok">일치</span></td></tr>
+<tr><td>50 iteration 시간</td><td class="n">13분 / 342분</td><td class="n">≈ 4초 / 54초</td><td><span class="tag t-mute">비교 안 함</span></td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>왜 BK50이 다른가</h3>
+<ul class="c">
+<li><b>makespan 쪽</b>: 지금까지 찾은 최선은 P1의 947(CP-SAT 600초는 970)로 논문 934보다 13분 길다. 오븐 구획이 하나 적은 데이터 차이가 후보 원인이다.</li>
+<li><b>OIDT 쪽</b>: 우리 값이 오히려 낮다. M2로 같은 스케줄을 계산하면 한 자릿수 규모로 떨어지므로, 논문 1243은 합집합 정의와 같은 스케일이다. 구획 수와 정의 차이로 보고 있다(확인 범위는 제한적).</li>
+<li>논문 PF*는 1회 실행이고 그림 판독값이라 ±2분 정도 오차가 있다.</li>
+</ul>
+<h3>1회 실행이면 순위가 뒤집힌다 (BK50 RHA, 300세대)</h3>
+<div class="bars" id="rha"></div>
+<p class="small mute">진한 막대 = R1 (seed 1, 논문 방식), 옅은 막대 = R2 (seed 10개 평균). seed 1만 보면 GDE3가 1위, 10개를 보면 NSGA-II가 1위다. 논문 NSGA-II RHA는 97.5지만 PF*가 다르므로 절댓값은 비교하지 않는다.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="retiming"><div class="wrap">
+<h2>Retiming: decoder가 놓친 "일부러 늦추기"를 한 그룹에 대해 정확히 푼다</h2>
+<div class="two">
+<div>
+<h3>어디에 들어가나</h3>
+<p>NSGA-II는 그대로 두고, 평가 함수 안에서 decoder 직후에 끼운다. 해(염색체)는 여전히 그룹 순서만 담는다.</p>
+<div class="pipe">
+ <div class="st"><b>SPV → π</b><span>그대로</span></div>
+ <div class="st"><b>HNFSM decoder</b><span>스케줄 S</span></div>
+ <div class="st hot"><b>Retiming</b><span>그룹 하나 이동 → S′</span></div>
+ <div class="st"><b>(makespan, OIDT)</b><span>S′에서 직접 계산해 NSGA-II에 반환</span></div>
+</div>
+<p class="small">B0 = 원래 평가, P1 = Retiming 평가. 최종 front 스케줄은 decode → retime을 다시 해서 만든다(둘 다 결정적). 탐색 중에는 checker를 끄고(방향 A) 최종 front만 검사한다. 코드: <code>src/bakery/retiming.py</code>, <code>problem.py</code>의 <code>retiming</code> 옵션.</p>
+
+<h3>원리, 네 단계</h3>
+<ol class="c" style="padding-left:1.2em">
+<li><b>그룹 통째 이동.</b> 그룹 g의 모든 작업을 같은 Δ만큼 옮긴다. WT와 no-wait가 그대로 지켜진다. 다른 그룹의 시각과 모든 자원 배정은 고정한다.</li>
+<li><b>실행가능 구간 F_g.</b> 같은 자원을 쓰는 다른 작업과 겹치지 않고, 근무시간 안이며, 기존 makespan을 넘지 않는 정수 <code>T_g</code>들의 합집합. 다른 그룹 작업 사이로 끼어드는 것(자원 처리 순서 변경)도 허용한다.</li>
+<li><b>Event point.</b> 한 그룹만 움직이면 각 구획의 OIDT는 <code>max(L_k, T+e) − min(F_k, T+s) − B_k</code>로 구간별 선형이다. 최솟값은 F_g 구간의 양 끝점이나 꺾임점(<code>F_k − s</code>, <code>L_k − e</code>)에 있으므로 그 점만 보면 정확한 최적이다.</li>
+<li><b>경계 그룹만 후보.</b> 구획의 처음이나 끝을 정하는 그룹만 본다. 안쪽 그룹을 옮겨도 OIDT는 줄지 않는다. 가장 좋은 이동 하나를 makespan·OIDT 둘 다 나빠지지 않을 때만 받는다.</li>
+</ol>
+</div>
+<div>
+<div class="box">
+<h3>위 예시에서 Group 12의 OIDT(T)</h3>
+<div class="fig" style="min-height:330px"><svg id="curve" role="img" aria-label="Group 12 시작시각에 따른 OIDT"></svg></div>
+<div class="legend"><span><i style="background:color-mix(in srgb,var(--blue) 22%,transparent)"></i>실행가능 구간 F_g</span><span><i style="background:var(--blue)"></i>event point 11개</span><span><i style="background:var(--grey)"></i>제약 무시한 OIDT 식</span></div>
+<p class="small" style="margin-top:8px">F_g는 [0, 8], 45, [70, 71], [256, 257], [293, 314], [326, 348]의 여섯 조각이다. 식만 보면 T ≈ 150–220에서 OIDT가 더 낮지만, 그때는 Group 10·3과 같은 구획에서 겹친다. 11개 후보만 평가해서 T = 256, OIDT 85를 찾는다. 자원 처리 순서를 고정하면 F_g가 [0, 8]만 남아 OIDT 189에 그친다.</p>
+</div>
+</div>
+</div>
+
+<div class="two" style="margin-top:24px">
+<div class="box">
+<h3>왜 makespan은 안 줄고 OIDT만 줄까</h3>
+<p class="small">decoder는 각 그룹을 그때까지 놓인 그룹만 보고 가장 이른 <code>T_g</code>에 둔다. 다른 그룹을 모두 고정하면 장애물이 늘기만 하므로 현재 위치가 이미 가장 이르다. 그래서 개선 이동은 <b>늦추기뿐</b>이다(저장된 이동 825건 모두 Δ &gt; 0).</p>
+<p class="small">늦추면 어떤 완료시각도 줄지 않는다. makespan은 <b>regular</b> 목적이라 개선될 수 없고(P1 front 해 95개 중 makespan 변화 0), OIDT는 오븐을 늦게 켜면 줄 수 있는 <b>non-regular</b> 목적이라 이득이 여기서만 난다.</p>
+</div>
+<div class="box">
+<h3>decoder로는 이 스케줄을 만들 수 없다</h3>
+<p class="small">늦춘 그룹의 원래 자리는 나머지를 모두 둔 상태에서도 비어 있다. 그러니 어떤 순서를 넣어도 decoder는 그 그룹을 원래 자리나 더 이르게 둔다.</p>
+<p class="small">확인: 이동이 있던 front 스케줄 237개를 새 시작시각 순서로 다시 decode했더니 같은 결과 0개, 같거나 좋은 결과 0개. earliest-start decoder가 non-regular 목적에서 놓치는 영역을 측정하고 보정한 것이 우리 기여다. 단, front 수준의 증명은 아직 아니다(소형 반례 필요).</p>
+</div>
+</div>
+<p class="small mute" style="margin-top:14px">부분문제 정확성: 266개 스케줄의 17,712개 그룹·정책 부분문제를 1,860만 개 정수 시각 전수탐색과 대조해 불일치 0건. NSGA-II 300세대 front(BK15 31개, BK50 73개)도 전수탐색과 일치.</p>
+</div></section>
+
+<section class="band" id="result"><div class="wrap">
+<h2>B0 vs P1: BK15는 두 예산 모두 이기고, BK50은 이기는 seed가 많지만 유의하지 않다</h2>
+<p>Table 5 NSGA-II, seed 10개, 짝지은 Wilcoxon. 예산은 같은 평가 횟수(15,000회)와 같은 실행시간(같은 seed B0의 전체 시간) 두 가지다. Retiming 평가 1회 비용은 B0 대비 BK15 ×2.7, BK50 ×1.3이다.</p>
+<div class="two">
+<div>
+<h3>seed별 HV, 같은 평가 횟수</h3>
+<div class="legend"><span><i style="background:var(--grey)"></i>B0</span><span><i style="background:var(--blue)"></i>P1</span></div>
+<p class="small" style="margin:8px 0 0"><b>BK15</b> 9/10 승, p = 0.006</p>
+<div class="dumb" id="d15"></div>
+<p class="small" style="margin:12px 0 0"><b>BK50</b> 8/10 승, p = 0.375. seed 3·5에서 크게 짐</p>
+<div class="dumb" id="d50"></div>
+<div class="dax" id="dax"></div>
+</div>
+<div class="scroll">
+<table>
+<thead><tr><th></th><th>조건</th><th class="n">평가 수</th><th class="n">HV</th><th class="n">p (승)</th><th class="n">최소 OIDT</th></tr></thead>
+<tbody>
+<tr><td>BK15</td><td>B0</td><td class="n">15,000</td><td class="n">0.766</td><td class="n"></td><td class="n">92.5</td></tr>
+<tr><td></td><td>P1 같은 평가</td><td class="n">15,000</td><td class="n"><b>0.938</b></td><td class="n">0.006 (9)</td><td class="n">73.6</td></tr>
+<tr><td></td><td>P1 같은 시간</td><td class="n">6,140</td><td class="n"><b>0.919</b></td><td class="n">0.006 (9)</td><td class="n">75.0</td></tr>
+<tr><td>BK50</td><td>B0</td><td class="n">15,000</td><td class="n">0.818</td><td class="n"></td><td class="n">1331</td></tr>
+<tr><td></td><td>P1 같은 평가</td><td class="n">15,000</td><td class="n">0.859</td><td class="n">0.375 (8)</td><td class="n">1232</td></tr>
+<tr><td></td><td>P1 같은 시간</td><td class="n">11,660</td><td class="n">0.831</td><td class="n">0.695 (7)</td><td class="n">1268</td></tr>
+</tbody></table>
+<p class="small mute">보정 전 p. 최소 makespan은 어느 비교에서도 차이 없음(regular 목적이므로 예상대로).</p>
+<h3>해 하나당 OIDT 감소 (P1 최종 front)</h3>
+<div class="bars">
+ <div class="br"><span>BK15</span><div class="b" style="width:43.6%;background:var(--blue)"></div><span class="v">43.6%</span></div>
+ <div class="br"><span>BK50</span><div class="b" style="width:2.6%;background:var(--blue)"></div><span class="v">2.6%</span></div>
+</div>
+<p class="small">중앙값 BK15 69분, BK50 36분. 그룹이 62개인 BK50에서 한 그룹 이동의 몫은 작다. BK50에서 유의성이 약한 것과 같은 방향의 설명이다. BK50 효과 크기 d_z = 0.28, 검정력 80%에는 seed 약 100개가 필요하다.</p>
+<h3>Ablation (BK15)</h3>
+<ul class="c small">
+<li>경계 그룹만 vs 전체 그룹: 10 seed 모두 <b>결과 동일</b>, 경계 그룹이 6% 빠르다.</li>
+<li>자원 순서 고정: HV 0.799, B0 대비 p = 0.77. 이득은 대부분 <b>다른 그룹 사이로 끼어드는 이동</b>에서 나온다.</li>
+</ul>
+</div>
+</div>
+<h3 style="margin-top:26px">10 seed 합친 front</h3>
+<div class="two">
+<div><div class="fig s"><svg id="f15" role="img" aria-label="BK15 B0와 P1 합친 front"></svg></div></div>
+<div><div class="fig s"><svg id="f50" role="img" aria-label="BK50 B0와 P1 합친 front"></svg></div></div>
+</div>
+<div class="legend"><span><i style="background:var(--grey)"></i>B0</span><span><i style="background:var(--blue)"></i>P1 같은 평가 횟수</span><span><i style="background:var(--ink)"></i>논문 PF*</span></div>
+<p class="small mute">BK50 P1 최소 makespan 947은 Retiming이 makespan을 줄일 수 없으므로 탐색 경로가 달라진 결과다. P1의 BK50 최소 OIDT 924는 B0 1155, 논문 E2 1243보다 낮다.</p>
+</div></section>
+
+<section class="band alt" id="next"><div class="wrap">
+<h2>남은 일: Retiming 효과를 잘게 해석하고 12/14 슬라이드로 낸다</h2>
+<div class="two">
+<div>
+<h3>세부 분석 G1–G8 (슬라이드 6)</h3>
+<ul class="check" style="padding:0">
+<li class="done"><b>G1 원리</b> 왜 늦추기뿐이고 makespan을 못 바꾸는가</li>
+<li class="done"><b>G2 표현 범위</b> Retiming 스케줄을 decoder가 만들 수 있는가</li>
+<li><b>G3 이동</b> Δ 분포, 어떤 그룹·구획이 옮겨지나, 자원 순서 변경 여부 (위 예시처럼 BK15는 Group 12가 자주 옮겨진다)</li>
+<li><b>G4 해</b> 해 하나당 OIDT 감소량·감소율 그림 (수치는 있음)</li>
+<li><b>G5 front</b> 이득이 front의 어디서 나나, 같은 makespan에서 OIDT 비교</li>
+<li><b>G6 탐색</b> P0(B0 최종 front에 사후 Retiming) vs P1: 탐색 안에 넣은 효과와 후처리 효과 분리, 세대별 HV</li>
+<li><b>G7 인스턴스</b> BK50 seed 3·5에서 진 이유, 효과 크기와 신뢰구간</li>
+<li><b>G8 비교</b> P1 front를 5종 PF*·RHA 기준에 놓기</li>
+</ul>
+<h3>CP-SAT (시간이 남으면, 순서대로)</h3>
+<ol class="c small" style="padding-left:1.2em">
+<li>BK50 makespan polish: P1 해를 hint로</li>
+<li>합집합 OIDT 목적식 구현, checker와 대조</li>
+<li>소형 반례: 모든 permutation의 decode front vs CP-SAT exact front</li>
+<li>BK15 exact front (ε-constraint)</li>
+</ol>
+<p class="small mute">k-group LNS 같은 확장은 구현하지 않고 한계·향후 과제로만 다룬다.</p>
+</div>
+<div>
+<h3>일정</h3>
+<ul class="sched">
+<li><time>12/8</time><span>현황·계획 정리, G3·G4·G5</span></li>
+<li><time>12/9</time><span>G6·G7·G8, 분석 노트북 정리</span></li>
+<li><time>12/10</time><span>슬라이드 1–5 초안 (배경, 문제, 재현, 개선 아이디어, Retiming 결과), 그림 확정</span></li>
+<li><time>12/11</time><span>슬라이드 6·8 (세부 분석, 결론·한계). 여유 있으면 CP-SAT</span></li>
+<li><time>12/12</time><span>(선택) CP-SAT 반영, 전체 검토</span></li>
+<li><time>12/13–14</time><span>수정, 발표 준비</span></li>
+</ul>
+<h3>팀 확인이 필요한 것</h3>
+<ul class="c small">
+<li>주장 방식: BK15를 주 근거로, BK50은 "방향 같음 + 원인 분석"으로</li>
+<li>B0 vs P1 다중비교 보정 범위 (현재는 보정 전 p를 보고)</li>
+<li>같은 실행시간의 정의 (같은 seed B0 전체 시간을 P1 예산으로)</li>
+<li>Table 5에 없는 4종 설정과 SMPSO BK15 infeasible 0.2%를 그대로 보고할지</li>
+<li>재현 A 보고 방식: GMM 인스턴스별 병기, 주 결론을 R2 통계 검정에 둘지</li>
+<li>보고서용 모델링 가정 문안 확정 (B5)</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+근거: <code>docs/PROGRESS.md</code> (3, 5, 9, 12, 16–21절), <code>docs/TODO.md</code>, <code>docs/report-plan.md</code>, <code>docs/paper-conformance.md</code>, <code>docs/proposal/proposal-idea-01-event-point-retiming.md</code>, <code>results/stage3-b0-p1/</code>, <code>results/stage2-reproduction-a/</code>. BK50 수치는 B2 보정 후(12/7 재실행) 값. 논문 PF*는 그림 판독값. 2026-12-08 기준.
+</div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- hero gantt ---------- */
+const OV=[
+ ['Oven A1',[[10,231,273],[3,273,327]]],
+ ['Oven A2',[[1,99,155],[1,178,234],[9,234,276],[7,276,301]]],
+ ['Oven A3',[[5,210,252],[15,252,290],[8,290,305]]],
+ ['Oven B',[[2,68,118],[2,162,222],[2,228,286],[14,286,334],[4,334,404],[13,404,449]]]
+];
+const IDLE_B=[[0,107,231],[1,155,178],[3,118,162],[3,222,228]];
+const IDLE_A=[[0,327,339],[1,155,178],[3,118,162],[3,222,228]];
+const SHIFT=256, MS=475;
+let moved=false;
+const gs=document.getElementById('gantt');
+const drawGantt=()=>{
+ const W=gs.clientWidth,H=gs.clientHeight,narrow=W<520;
+ const L=narrow?64:92,R=14,T=10,B=28;
+ const rows=OV.length+1,rh=(H-T-B)/rows;
+ const x=t=>L+(W-L-R)*t/490;
+ let s=`<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="color-mix(in srgb,var(--idle) 10%,transparent)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--idle)" stroke-width="2"/></pattern></defs>`;
+ s+='<g class="ax">';
+ for(let t=0;t<=480;t+=narrow?120:60){s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H-B}" stroke="var(--rule)"/><text x="${x(t)}" y="${H-8}" text-anchor="middle">${t}</text>`}
+ s+='</g>';
+ const lab=['A1','A2','A3','B'];
+ OV.forEach(([n,bl],i)=>{
+  const y=T+i*rh,h=rh*0.62,yy=y+(rh-h)/2;
+  s+=`<text x="${L-8}" y="${y+rh/2+4}" text-anchor="end">${narrow?lab[i]:n}</text>`;
+  bl.forEach(([g,a,b])=>{s+=`<rect x="${x(a)}" y="${yy}" width="${x(b)-x(a)-1}" height="${h}" rx="3" fill="var(--fire)"/>`;if(x(b)-x(a)>26)s+=`<text x="${(x(a)+x(b))/2}" y="${yy+h/2+4}" text-anchor="middle" style="fill:#fff;stroke:none;font-size:12px">G${g}</text>`});
+ });
+ const drawIdle=(arr,cls,op)=>arr.map(([i,a,b])=>{const y=T+i*rh,h=rh*0.62,yy=y+(rh-h)/2;return `<g class="${cls}" style="opacity:${op}"><rect x="${x(a)}" y="${yy}" width="${Math.max(2,x(b)-x(a))}" height="${h}" fill="url(#hatch)"/>${x(b)-x(a)>30?`<text x="${(x(a)+x(b))/2}" y="${yy-4}" text-anchor="middle" style="fill:var(--idle)">${b-a}</text>`:''}</g>`}).join('');
+ s+=drawIdle(IDLE_B,'gb',moved?0:1)+drawIdle(IDLE_A,'ga',moved?1:0);
+ /* moved group: oven A1 bake + full chain row */
+ const yA=T+(rh-rh*0.62)/2,hA=rh*0.62;
+ const yC=T+OV.length*rh,hC=rh*0.62,yyC=yC+(rh-hC)/2;
+ s+=`<text x="${L-8}" y="${yC+rh/2+4}" text-anchor="end">${narrow?'G12':'G12 전 공정'}</text>`;
+ s+=`<line x1="${L}" x2="${W-R}" y1="${yC+2}" y2="${yC+2}" stroke="var(--rule)" stroke-dasharray="3 3"/>`;
+ const px=(W-L-R)*SHIFT/490;
+ s+=`<g class="mv" style="transform:translateX(${moved?px:0}px)">`;
+ s+=`<rect x="${x(83)}" y="${yA}" width="${x(107)-x(83)}" height="${hA}" rx="3" fill="var(--blue)"/>`;
+ if(!narrow)s+=`<text x="${x(95)}" y="${yA+hA/2+4}" text-anchor="middle" style="fill:#fff;stroke:none;font-size:12px">G12</text>`;
+ s+=`<rect x="${x(0)}" y="${yyC}" width="${x(80)-x(0)-1}" height="${hC}" rx="3" fill="color-mix(in srgb,var(--blue) 35%,var(--bg))"/>`;
+ s+=`<text x="${x(40)}" y="${yyC+hC/2+4}" text-anchor="middle" style="stroke:none;font-size:12px">해동 80분</text>`;
+ s+=`<rect x="${x(80)}" y="${yyC}" width="${x(110)-x(80)}" height="${hC}" rx="3" fill="var(--blue)"/>`;
+ s+=`<line x1="${x(95)}" x2="${x(95)}" y1="${yA+hA}" y2="${yyC}" stroke="var(--blue)" stroke-dasharray="2 3"/>`;
+ s+='</g>';
+ s+=`<line x1="${x(MS)}" x2="${x(MS)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-width="1.5"/><text x="${x(MS)-4}" y="${T+12}" text-anchor="end">makespan ${MS}</text>`;
+ gs.innerHTML=s;
+};
+const roG=new ResizeObserver(drawGantt);roG.observe(gs);
+const setMoved=m=>{
+ moved=m;
+ document.getElementById('bB0').setAttribute('aria-pressed',String(!m));
+ document.getElementById('bP1').setAttribute('aria-pressed',String(m));
+ const W=gs.clientWidth,L=W<520?64:92,px=(W-L-14)*SHIFT/490;
+ gs.querySelectorAll('.mv').forEach(e=>e.style.transform=`translateX(${m?px:0}px)`);
+ gs.querySelectorAll('.gb').forEach(e=>e.style.opacity=m?0:1);
+ gs.querySelectorAll('.ga').forEach(e=>e.style.opacity=m?1:0);
+ document.getElementById('rOi').textContent=m?'85':'197';
+ document.getElementById('rNote').textContent=m?'Group 12: T_g 0 → 256, A1 idle 124 → 12':'오븐 idle 합 (A1 124 + A2 23 + B 50)';
+};
+document.getElementById('bB0').addEventListener('click',()=>setMoved(false));
+document.getElementById('bP1').addEventListener('click',()=>setMoved(true));
+setMoved(false);
+
+/* ---------- group chain concept ---------- */
+const CH=[
+ ['제품 A',[['반죽',0,20,'k-mac'],['휴지',20,45,'k-none'],['성형',45,58,'k-emp'],['발효',58,90,'k-none'],['굽기',90,120,'k-oven'],['냉각',120,140,'k-none']],0],
+ ['제품 B',[['성형',30,42,'k-emp'],['발효',42,80,'k-none'],['굽기',80,108,'k-oven'],['냉각',108,128,'k-none']],30]
+];
+document.getElementById('chain').innerHTML=CH.map(([n,ops,wt])=>`<div class="row"><span>${n}${wt?` <span class="mute small">WT ${wt}</span>`:''}</span><div class="track">${wt?`<span class="wt" style="left:${wt/150*100}%"></span>`:''}${ops.map(([o,a,b,k])=>`<span class="blk ${k}" style="left:${a/150*100}%;width:${(b-a)/150*100}%">${o}</span>`).join('')}</div></div>`).join('')+`<div class="row"><span class="mute small">T_g = 0</span><span class="mute small">시간 →</span></div>`;
+
+/* ---------- scatter helper ---------- */
+const scatter=(svg,cfg)=>{
+ const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight,narrow=W<520;
+  const L=narrow?44:54,R=16,T=14,B=40;
+  const [x0,x1]=cfg.x,[y0,y1]=cfg.y;
+  const X=v=>L+(W-L-R)*(v-x0)/(x1-x0),Y=v=>H-B-(H-T-B)*(v-y0)/(y1-y0);
+  let s='<g class="ax">';
+  cfg.xt.filter((_,i)=>!narrow||i%2===0).forEach(t=>{s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H-B}" stroke="var(--rule)"/><text x="${X(t)}" y="${H-B+18}" text-anchor="middle">${t}</text>`});
+  cfg.yt.forEach(t=>{s+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/><text x="${L-6}" y="${Y(t)+4}" text-anchor="end">${t}</text>`});
+  s+=`<text x="${W-R}" y="${H-6}" text-anchor="end">makespan (분)</text><text x="${L}" y="${T-2}" >OIDT</text></g>`;
+  (cfg.vlines||[]).forEach(([v,txt])=>{s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${T+14}" y2="${H-B}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${X(v)+4}" y="${T+26}" class="small">${esc(txt)}</text>`});
+  cfg.series.forEach(sr=>{
+   const p=[...sr.pts].sort((a,b)=>a[0]-b[0]);
+   let d='';p.forEach((q,i)=>{d+=i?`H${X(q[0])}V${Y(q[1])}`:`M${X(q[0])} ${Y(q[1])}`});
+   s+=`<path d="${d}" fill="none" stroke="${sr.c}" stroke-width="1.5" stroke-opacity=".55"/>`;
+   p.forEach(q=>{s+=sr.ring?`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="5" fill="var(--bg)" stroke="${sr.c}" stroke-width="2"/>`:`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="${sr.r||4.5}" fill="${sr.c}"/>`});
+   if(sr.lab){const q=sr.labAt==='first'?p[0]:p[p.length-1];s+=`<text x="${X(q[0])+(sr.dx||8)}" y="${Y(q[1])+(sr.dy||-8)}" text-anchor="${sr.anchor||'start'}" style="fill:${sr.c}">${esc(sr.lab)}</text>`}
+  });
+  (cfg.notes||[]).forEach(([a,b,txt,anc,dx,dy])=>{s+=`<text x="${X(a)+(dx||0)}" y="${Y(b)+(dy||0)}" text-anchor="${anc||'start'}" class="small">${esc(txt)}</text>`});
+  svg.innerHTML=s;
+ };
+ const ro=new ResizeObserver(draw);ro.observe(svg);
+};
+const P15=[[471,93],[478,84],[480,72]];
+const P50=[[934,2590],[940,2050],[951,1810],[952,1765],[955,1520],[973,1295],[995,1243]];
+scatter(document.getElementById('sc15'),{x:[465,530],y:[40,130],xt:[470,480,490,500,510,520,530],yt:[50,75,100,125],
+ series:[{pts:P15,c:'var(--ink)',ring:true,lab:'논문',dx:6,dy:20},{pts:[[471,100],[474,86],[479,73],[520,56]],c:'var(--fire)',lab:'재현 R2',dx:-6,dy:-10,anchor:'end'}],
+ notes:[[471,40,'E1 471 일치',null,6,-6]]});
+scatter(document.getElementById('sc50'),{x:[920,1110],y:[1000,2700],xt:[920,960,1000,1040,1080],yt:[1000,1500,2000,2500],
+ series:[{pts:P50,c:'var(--ink)',ring:true,lab:'논문',labAt:'first',dx:10,dy:4},{pts:[[962,1411],[968,1315],[992,1288],[996,1186],[1043,1155],[1058,1135],[1059,1128],[1097,1095]],c:'var(--fire)',lab:'재현 R2',labAt:'first',dx:8,dy:-10}],
+ vlines:[[970,'CP-SAT 600초 970']]});
+
+/* ---------- retimed fronts ---------- */
+scatter(document.getElementById('f15'),{x:[465,530],y:[40,130],xt:[470,480,490,500,510,520,530],yt:[50,75,100,125],
+ series:[{pts:P15,c:'var(--ink)',ring:true},{pts:[[471,119],[474,86],[491,74]],c:'var(--grey)',lab:'BK15 B0',labAt:'first',dx:8,dy:-2},{pts:[[471,83],[475,72],[489,58],[520,56]],c:'var(--blue)',lab:'P1',dx:-6,dy:-10,anchor:'end',r:5}]});
+scatter(document.getElementById('f50'),{x:[920,1110],y:[800,2700],xt:[920,960,1000,1040,1080],yt:[1000,1500,2000,2500],
+ series:[{pts:P50,c:'var(--ink)',ring:true},{pts:[[962,1411],[968,1315],[992,1288],[996,1186],[1043,1155]],c:'var(--grey)',lab:'BK50 B0',dx:8,dy:-6},{pts:[[947,1565],[952,1548],[964,1518],[968,1517],[986,1511],[994,1436],[997,1392],[998,1182],[1003,1178],[1006,1177],[1014,1074],[1040,984],[1075,924]],c:'var(--blue)',lab:'P1',dx:-6,dy:16,anchor:'end',r:5}]});
+
+/* ---------- OIDT(T) curve ---------- */
+const cv=document.getElementById('curve');
+const WIN=[[0,8],[45,45],[70,71],[256,257],[293,314],[326,348]];
+const CAND=[0,8,45,70,71,256,257,293,314,326,348];
+const f=t=>Math.max(327,t+107)-Math.min(231,t+83)-47;
+const drawCurve=()=>{
+ const W=cv.clientWidth,H=cv.clientHeight,narrow=W<520;
+ const L=40,R=14,T=16,B=40,X=v=>L+(W-L-R)*v/365,Y=v=>H-B-(H-T-B)*(v-30)/(210-30);
+ let s='<g class="ax">';
+ [0,100,200,300].forEach(t=>{s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H-B}" stroke="var(--rule)"/><text x="${X(t)}" y="${H-B+18}" text-anchor="middle">${t}</text>`});
+ [50,100,150,200].forEach(v=>{s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`});
+ s+=`<text x="${W-R}" y="${H-6}" text-anchor="end">Group 12 시작시각 T_g (분)</text></g>`;
+ WIN.forEach(([a,b])=>{s+=`<rect x="${X(a)-2}" y="${T}" width="${Math.max(4,X(b)-X(a)+4)}" height="${H-T-B}" fill="color-mix(in srgb,var(--blue) 18%,transparent)"/>`});
+ let d='';for(let t=0;t<=365;t++)d+=(t?'L':'M')+X(t)+' '+Y(f(t));
+ s+=`<path d="${d}" fill="none" stroke="var(--grey)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+ WIN.forEach(([a,b])=>{s+=`<path d="M${X(a)} ${Y(f(a))}L${X(b)} ${Y(f(b))}" stroke="var(--blue)" stroke-width="3.5" stroke-linecap="round"/>`});
+ CAND.forEach(t=>{s+=`<circle cx="${X(t)}" cy="${Y(f(t))}" r="${t===256?7:4}" fill="${t===256?'var(--blue)':'var(--bg)'}" stroke="var(--blue)" stroke-width="2"/>`});
+ s+=`<text x="${X(0)+10}" y="${Y(197)+4}">원래 T=0, OIDT 197</text>`;
+ s+=`<text x="${X(256)}" y="${Y(85)+24}" text-anchor="middle" style="fill:var(--blue);font-weight:700">T=256, OIDT 85</text>`;
+ s+=`<text x="${X(184)}" y="${Y(49)-10}" text-anchor="middle" class="small">${narrow?'오븐 겹침':'오븐 겹침 → 불가'}</text>`;
+ cv.innerHTML=s;
+};
+const roC=new ResizeObserver(drawCurve);roC.observe(cv);
+
+/* ---------- dumbbells ---------- */
+const HV={BK15:[[0.584,0.698],[0.771,0.978],[0.632,0.925],[0.782,1.011],[0.704,1.07],[0.928,0.831],[0.72,0.814],[0.767,0.99],[0.857,0.963],[0.915,1.095]],
+ BK50:[[0.633,0.756],[0.821,0.951],[0.952,0.765],[0.818,0.973],[0.996,0.759],[0.818,0.837],[0.77,0.992],[0.865,0.914],[0.65,0.742],[0.861,0.9]]};
+const lo=0.55,hi=1.12,pc=v=>(v-lo)/(hi-lo)*100;
+const dumb=arr=>arr.map(([b,p],i)=>{const a=Math.min(b,p),z=Math.max(b,p),win=p>b;return `<div class="dr"><span style="white-space:nowrap">seed ${i+1}</span><div class="dt"><span class="ln" style="left:${pc(a)}%;width:${pc(z)-pc(a)}%;background:${win?'var(--blue)':'var(--idle)'};opacity:.5"></span><span class="dot" style="left:${pc(b)}%;background:var(--grey)"></span><span class="dot" style="left:${pc(p)}%;background:var(--blue)"></span></div></div>`}).join('');
+document.getElementById('d15').innerHTML=dumb(HV.BK15);
+document.getElementById('d50').innerHTML=dumb(HV.BK50);
+document.getElementById('dax').innerHTML=[0.6,0.7,0.8,0.9,1.0,1.1].map(v=>`<span style="left:${pc(v)}%">${v.toFixed(1)}</span>`).join('');
+
+/* ---------- RHA bars ---------- */
+const RHA=[['NSGA-II',77.1,84.2],['SPEA2',92.9,82.3],['GDE3',94.4,72.4],['OMOPSO',62.9,70.1],['SMPSO',55.3,68.9]];
+document.getElementById('rha').innerHTML=RHA.map(([n,r1,r2])=>`<div class="br"><span>${n}</span><div><div class="b" style="width:${r1}%;background:var(--fire)"></div><div class="b" style="width:${r2}%;background:var(--fire2);margin-top:2px"></div></div><span class="v">${r1}<br><span class="mute">${r2}</span></span></div>`).join('');
+}
+</script>
+</body>
+</html>
