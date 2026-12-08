@@ -79,12 +79,12 @@ regular → non-regular → 이동 → 해 → front → 탐색 → 인스턴스
 |---|---|---|---|---|
 | G1 | 원리 | Retiming 이동은 왜 늦추기뿐이고 makespan을 못 바꾸는가 | 19절 | 완료 |
 | G2 | 표현 범위 | Retiming 스케줄을 decoder가 만들 수 있는가 | `results/stage3-reachability/` | 완료 |
-| G3 | 이동 | Δ 분포, 어떤 그룹·구획이 옮겨지는가, 자원 순서 변경 여부 | stage3 fronts + 재계산 | 할 일 |
-| G4 | 해 | 해 하나당 OIDT 감소량·감소율, BK15 vs BK50 | stage3 fronts | 일부 완료(2.3) |
-| G5 | front | 이득이 front의 어디(낮은 makespan 쪽 vs 낮은 OIDT 쪽)에서 나는가. 같은 makespan에서 OIDT 비교(제안서 주 지표) | stage3 fronts | 할 일 |
-| G6 | 탐색 | P0(B0 최종 front에 사후 Retiming) vs P1: 탐색 안에 넣은 효과(Baldwinian)와 후처리 효과 구분. 세대별 HV 수렴 | stage3 fronts·trace, 재계산 수 분 | 할 일 |
-| G7 | 인스턴스 | BK50 seed 3·5에서 P1이 진 이유, 효과 크기와 신뢰구간 | stage3 runs·fronts | 할 일 |
-| G8 | 비교 | P1 front를 5종 PF*와 RHA 기준에 놓기 | stage2·stage3 결과 | 할 일 |
+| G3 | 이동 | Δ 분포, 어떤 그룹·구획이 옮겨지는가, 자원 순서 변경 여부 | `results/stage3-granular/` (23절) | 완료 |
+| G4 | 해 | 해 하나당 OIDT 감소량·감소율, BK15 vs BK50 | `results/stage3-granular/` (23절) | 완료 |
+| G5 | front | 이득이 front의 어디(낮은 makespan 쪽 vs 낮은 OIDT 쪽)에서 나는가. 같은 makespan에서 OIDT 비교(제안서 주 지표) | `results/stage3-granular/` (23절) | 완료 |
+| G6 | 탐색 | P0(B0 최종 front에 사후 Retiming) vs P1: 탐색 안에 넣은 효과(Baldwinian)와 후처리 효과 구분. 세대별 HV 수렴 | `results/stage3-granular/` (23절) | 완료 |
+| G7 | 인스턴스 | BK50 seed 3·5에서 P1이 진 이유, 효과 크기와 신뢰구간 | `results/stage3-granular/` (23절) | 완료 |
+| G8 | 비교 | P1 front를 5종 PF*와 RHA 기준에 놓기 | `results/stage3-granular/` (23절) | 완료 |
 
 ## 5. 일정 (12/8 – 12/14)
 

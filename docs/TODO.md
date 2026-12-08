@@ -122,13 +122,13 @@
 - [x] G1 Retiming 이동 방향과 regular measure (PROGRESS.md 19절)
 - [x] G2 Retiming 스케줄의 도달 가능성 (2026-12-08, `experiments/stage3-reachability.py`, PROGRESS.md 21절)
 
-세부 분석 (`docs/report-plan.md` 4절)
-- [ ] G3 이동: Δ 분포, 옮겨지는 그룹·구획, 자원 순서 변경 여부
-- [ ] G4 해: 해 하나당 OIDT 감소량·감소율 (요약 수치는 PROGRESS.md 21절, 그림 필요)
-- [ ] G5 front: 이득이 나는 front 위치, 같은 makespan에서 OIDT 비교
-- [ ] G6 탐색: P0(B0 최종 front에 사후 Retiming) vs P1, 세대별 HV 수렴
-- [ ] G7 인스턴스: BK50 seed 3·5 원인, 효과 크기와 신뢰구간
-- [ ] G8 비교: P1 front를 5종 PF*·RHA 기준에 놓기
+세부 분석 (`docs/report-plan.md` 4절, 통합: `experiments/stage3-granular.py` → `results/stage3-granular/`, `PROGRESS.md` 23절)
+- [x] G3 이동: Δ 분포, 옮겨지는 그룹·구획, 자원 순서 변경 여부
+- [x] G4 해: 해 하나당 OIDT 감소량·감소율 (`figures/g4-solution-gains.png`)
+- [x] G5 front: 이득이 나는 front 위치, 같은 makespan에서 OIDT 비교 (`figures/g5-front-location-and-matched-oidt.png`)
+- [x] G6 탐색: P0(B0 최종 front에 사후 Retiming) vs P1, 세대별 HV 수렴 (`figures/g6-p0-vs-p1-convergence.png`)
+- [x] G7 인스턴스: BK50 seed 3·5 원인, 효과 크기와 신뢰구간 (`figures/g7-bk50-seed35-and-effects.png`)
+- [x] G8 비교: P1 front를 5종 PF*·RHA 기준에 놓기 (`figures/g8-p1-vs-five-algorithms.png`)
 
 CP-SAT (시간이 남을 때, 순서대로)
 - [ ] BK50 makespan polish: P1 해 hint, 시간 제한. bound·gap은 보고하지 않는다
