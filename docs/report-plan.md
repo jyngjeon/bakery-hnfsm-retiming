@@ -8,7 +8,7 @@
 ## 1. 목표와 결정 (2026-12-08)
 
 - **핵심은 Retiming이다.** 보고서의 중심은 "Retiming이 BK15와 BK50에서 어떻게 나타나는가"를 보이고, 지금까지의 분석에 추가 분석을 더해 결과를 잘게(granular) 해석하는 것이다.
-- 해석의 출발점은 regular / non-regular 구분이다. 왜 makespan은 그대로이고 OIDT만 줄어드는지, 왜 BK15와 BK50에서 효과 크기가 다른지까지 이어서 설명한다.
+- 해석의 출발점은 regular / non-regular 구분이다. 왜 최종 front에서는 makespan이 유지되고 OIDT가 줄었는지(일반 보장과 구분), 왜 BK15와 BK50에서 효과 크기가 다른지까지 이어서 설명한다.
 - **CP-SAT은 보조다.** 시간이 남으면 BK15 OIDT 기준점, BK50 makespan polish를 돌려 근거를 보강한다. 보고서 핵심 주장이 CP-SAT 결과에 기대지 않게 한다.
 - k-group LNS 같은 Retiming 확장은 구현하지 않고 논의(한계·향후 과제)로만 다룬다.
 
@@ -35,28 +35,25 @@ seed 10개, 짝지은 Wilcoxon, HV는 인스턴스별 전체 front로 정규화�
 
 | | 같은 평가 횟수 (15,000) | 같은 실행시간 |
 |---|---|---|
-| BK15 | HV 0.766 → 0.938, p = 0.006, 9/10 승 | HV 0.919, p = 0.006, 9/10 승 |
-| BK50 | HV 0.818 → 0.859, p = 0.375, 8/10 승 | HV 0.831, p = 0.695, 7/10 승 |
+| BK15 | HV 0.766 → 0.938, raw p = 0.00586, Holm = 0.01172, 9/1/0 승/패/동률 | HV 0.919, raw p = 0.00586, Holm = 0.01172, 9/1/0 승/패/동률 |
+| BK50 | HV 0.818 → 0.859, raw p = 0.375, Holm = 0.75, 8/2/0 승/패/동률 | HV 0.831, raw p = 0.69531, Holm = 0.75, 7/3/0 승/패/동률 |
 
 - BK15는 두 기준 모두 유의하게 좋다. BK50은 방향은 P1 쪽이지만 유의한 차이가 없다. seed 3·5에서 P1이 크게 졌다.
-- BK50 효과 크기는 d_z = 0.28이다. 검정력 80%에는 seed 약 100개가 필요하므로 seed를 늘리지 않고 효과 크기와 신뢰구간으로 보고한다.
+- BK50 효과 크기는 d_z = 0.28, t 95% CI [-0.064,0.145]다. n80 정규 근사를 핵심 결과에서 제외하고 효과 크기·CI·공식 Holm 결과를 함께 보고한다.
 - ablation(BK15): 자원 순서를 고정하면 이득이 사라진다. 경계 그룹만 볼 때와 전체 그룹을 볼 때 결과가 같다.
 - 평가 1회 비용(방향 A 적용 후, B0 대비): BK15 ×2.7, BK50 ×1.3.
 
 ### 2.3 메커니즘 (PROGRESS 19, 21절)
 
-1. **makespan은 regular, OIDT는 non-regular.** decoder는 각 그룹을 앞선 그룹만 놓인 상태에서 가장 이른 시각에 둔다. 그래서 Retiming의 개선 이동은 모두 늦추기다(이동 825건 모두 Δ > 0).
-   - 늦추기는 어떤 완료시각도 줄이지 못하므로 makespan은 그대로다(P1 front 해 95개 중 makespan이 바뀐 해 0개).
-   - 이 사실은 결론이 아니라 "이득이 OIDT에서만 나는 이유"에 대한 설명으로 쓴다.
-2. **Retiming 스케줄은 어떤 그룹 순서로도 decoder가 만들 수 없다.**
-   - 논증: 늦춘 그룹의 원래 자리는 나머지 그룹을 모두 둔 상태에서도 비어 있다. 따라서 어떤 순서에서도 decoder는 그 그룹을 원래 자리나 그보다 이르게 둔다.
-   - 확인: 이동이 있었던 front 스케줄 237개를 새 시작시각 순서로 다시 decode했다. 같은 결과는 0개, Retiming 결과보다 같거나 좋은 결과도 0개였다.
-   - 의미: 원논문 decoder는 non-regular인 OIDT에 대해 표현 범위가 좁다. 이는 inserted idle time 문헌에서 알려진 원리이며, 이 논문 설정에서 그 손실을 측정하고 보정한 것이 우리 기여다.
-   - 한계: 스케줄 하나를 못 만든다는 것이 front 점을 못 만든다는 뜻은 아니다. front 수준의 증명은 소형 반례(CP-SAT 필요)로만 가능하다.
+1. **makespan은 regular, OIDT는 non-regular.** 늦추는 이동은 makespan을 줄일 수 없고 비악화 수락 조건하에서는 유지된다. 다만 first-fit은 각 후보 시각의 모든 자원 배정을 검사하지 않아 earliest-feasible 시작을 보장하지 않는다.
+   - 기존 Manual P1 최종 해 185개의 makespan 유지 관찰은 그대로다. 일반적인 “항상 늦추기/개선 불가” 주장은 실제 BK50 Δ=-5와 합성 makespan 9→8 반례로 수정한다(`results/stage3-counterexamples/`).
+2. **G2의 재디코딩은 한 가지 순서의 실험이다.**
+   - 이동한 237개 스케줄을 새 시작시각 순으로 다시 decode한 결과 같은 목적값/비악화 목적값은 0개였다. 모든 permutation이나 다른 스케줄의 같은 목적점까지 배제하지 않는다.
+   - 별도 합성 2그룹의 두 permutation은 (9,0)과 decoder penalty를 반환하며 Retiming은 Checker-valid (8,0)을 만든다. T2≥0와 그룹 span8로 makespan≥8, 합집합 OIDT≥0이므로 (8,0)은 이 소형 입력의 전역 Pareto 최적점이다. BK15·BK50 전역 증명으로 확대하지 않는다. CP-SAT은 필요 없다.
 3. **해 하나당 이득은 BK15에서 크고 BK50에서 작다** (P1 같은 평가 횟수 최종 front).
    - BK15: OIDT 감소 중앙값 69분, 원래 OIDT 대비 43.6%.
    - BK50: OIDT 감소 중앙값 36분, 원래 OIDT 대비 2.6%.
-   - 그룹 하나만 옮기는 방식은 그룹이 62개인 BK50에서 영향이 작다. BK50에서 유의성이 약한 것과 같은 방향의 설명이다.
+   - 2.6%는 해별 OIDT 감소 비율의 중앙값이며 1/62그룹(1.61%)과 다르다. 그룹·구획 집중, baseline OIDT 및 seed 편차를 함께 제시하되 비유의성의 원인을 단정하지 않는다.
 
 ## 3. 최종 보고서(슬라이드) 구성안
 
@@ -77,13 +74,13 @@ regular → non-regular → 이동 → 해 → front → 탐색 → 인스턴스
 
 | # | 단위 | 질문 | 자료 | 상태 |
 |---|---|---|---|---|
-| G1 | 원리 | Retiming 이동은 왜 늦추기뿐이고 makespan을 못 바꾸는가 | 19절 | 완료 |
+| G1 | 원리 | regularity와 first-fit 한계, 실제 앞당기기·합성 makespan 반례 | 19절 | 완료 |
 | G2 | 표현 범위 | Retiming 스케줄을 decoder가 만들 수 있는가 | `results/stage3-reachability/` | 완료 |
 | G3 | 이동 | Δ 분포, 어떤 그룹·구획이 옮겨지는가, 자원 순서 변경 여부 | `results/stage3-granular/` (23절) | 완료 |
 | G4 | 해 | 해 하나당 OIDT 감소량·감소율, BK15 vs BK50 | `results/stage3-granular/` (23절) | 완료 |
 | G5 | front | 이득이 front의 어디(낮은 makespan 쪽 vs 낮은 OIDT 쪽)에서 나는가. 같은 makespan에서 OIDT 비교(제안서 주 지표) | `results/stage3-granular/` (23절) | 완료 |
 | G6 | 탐색 | P0(B0 최종 front에 사후 Retiming) vs P1: 탐색 안에 넣은 효과(Baldwinian)와 후처리 효과 구분. 세대별 HV 수렴 | `results/stage3-granular/` (23절) | 완료 |
-| G7 | 인스턴스 | BK50 seed 3·5에서 P1이 진 이유, 효과 크기와 신뢰구간 | `results/stage3-granular/` (23절) | 완료 |
+| G7 | 인스턴스 | BK50 seed 3·5의 관측 경로와 해석 한계, 효과 크기와 신뢰구간 | `results/stage3-granular/` (23절) | 완료 |
 | G8 | 비교 | P1 front를 5종 PF*와 RHA 기준에 놓기 | `results/stage3-granular/` (23절) | 완료 |
 
 ## 5. 일정 (12/8 – 12/14)
@@ -100,14 +97,16 @@ regular → non-regular → 이동 → 해 → front → 탐색 → 인스턴스
 CP-SAT 작업은 순서대로 진행한다. 각 단계는 앞 단계가 끝나야 할 수 있다.
 1. BK50 makespan polish: P1 해를 시작해(hint)로 넣고 시간 제한을 둔다. 기존 모델을 그대로 써서 가장 싸다.
 2. OIDT 목적식: 합집합 OIDT를 CP-SAT으로 구현하고 checker와 대조한다.
-3. 소형 반례: front 수준에서 decoder 불완전성을 증명한다.
+3. 소형 반례는 두 permutation 전수 검사 + 하한 증명으로 완료(`stage3-counterexamples`). 추가 CP-SAT은 선택 사항이다.
 4. BK15 exact front: 2의 목적식으로 구한다.
 
 ## 6. 팀 확인 완료 (2026-12-08 확정)
 
-- [x] **보고서 주장 방식**: BK15를 주된 근거로 하고 BK50은 "방향은 같으나(8/10승) 62그룹 중 1그룹 이동(2.6%) 한계 때문에 유의하지 않음 + seed 3·5 원인 분석(G4, G7)"으로 보고한다.
-- [x] **다중비교 보정 범위(B0 vs P1)**: 인스턴스별 주 지표 HV 2비교(같은 평가 횟수·같은 실행시간)에만 Holm을 적용하고, 최소 OIDT·makespan은 보조 지표로 보정 전 p값과 승/패 seed 수를 함께 싣는다.
+- [x] **보고서 주장 방식**: BK15를 주된 근거로 하고 BK50은 "방향은 같으나(8/10승) 같은 평가 OIDT 감소율 중앙값 2.6%, 한 그룹 범위·seed 편차를 한계로 논의 + seed 3·5 관측 분석(G4, G7), 인과 단정 금지"으로 보고한다.
+- [x] **다중비교 보정 범위(B0 vs P1)**: 인스턴스별 주 지표 HV 2비교(같은 평가 횟수·같은 실행시간)에만 Holm을 적용하고, 최소 OIDT·makespan은 보조 지표로 보정 전 p값과 좋은 방향 승/패/동률 seed 수를 함께 싣는다.
 - [x] **같은 실행시간 정의**: 같은 seed B0의 `run()` 전체 실행시간을 P1 예산으로 주는 현재 방식(4프로세스 병렬)을 그대로 보고한다.
 - [x] **Table 5 미기재 4종 설정 및 SMPSO infeasible**: jMetalPy 1.9.0 기본값(archive 50, epsilon 0.0075, K 0.5)을 명시하고, SMPSO BK15 infeasible 평균 0.2%(seed 최대 1.7%)는 A2 기준 그대로 발생률 표를 제시해 작음을 어필한다.
 - [x] **재현 실험 A 보고 방식**: 주 결론은 R2(10 seeds 통계 검정)에 두고, R1(1회 실행) 순위 변화와 함께 GMM은 논문 방식(인스턴스 합침)과 인스턴스별 결과를 나란히 싣는다.
 - [x] **B5 문안**: `PROGRESS.md` 5절 및 `docs/project-overview.html` 정리 표 내용을 그대로 보고서에 확정 사용한다.
+
+슬라이드 6 보완: G3 순서 변경은 공정 쌍 기준 BK50 evals 57/64, time 55/63. G6는 공식 HV를 유지하고 P0 추가 비용과 추정 총시간을 구분한다. G7 seed5의 OIDT plateau 동안 HV·makespan 개선을 함께 표시한다. G8은 PF* 독점/공동 기여와 seed별 통계적 우위를 구분한다. B2 NONE→Manual은 audit 동시 변경을 포함한 데이터 가정 민감성 한계로만 짧게 언급한다. 별도 Stage 5는 추가하지 않는다.

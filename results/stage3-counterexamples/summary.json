@@ -1,0 +1,969 @@
+{
+  "config": {
+    "experiment": "Stage 3 G1/G2 first-fit counterexamples",
+    "synthetic": "tests/data/retiming-first-fit-counterexample.json",
+    "actual_order": "tests/data/retiming-bk50-left-shift-order.json",
+    "decoder": {
+      "oven_rule": "first_fit",
+      "cobake": "any",
+      "oidt": "union"
+    },
+    "retiming": {
+      "boundary_only": true,
+      "preserve_order": false,
+      "audit": true
+    },
+    "scope": "all two permutations only for the synthetic instance; no BK global optimality claim"
+  },
+  "source_sha256": "2c00a5f1618e029643b9dfec3f71d27142e0c7378b97694d59a71c13b084a9fd",
+  "cases": [
+    {
+      "case": "synthetic",
+      "input": "tests/data/retiming-first-fit-counterexample.json",
+      "input_sha256": "c9b6d824a25e03221d00d5cea19dce4a498f770efbe5bf62a05c45451f30cacf",
+      "order": [
+        1,
+        2
+      ],
+      "before": [
+        9,
+        0
+      ],
+      "after": [
+        8,
+        0
+      ],
+      "moved_group": 2,
+      "old_tg": 1,
+      "new_tg": 0,
+      "delta": -1,
+      "prefix_decode_tg": 1,
+      "checker_violations_before": 0,
+      "checker_violations_after": 0,
+      "invariants_valid": true,
+      "first_fit_attempt": {
+        "success": false,
+        "failed_key": [
+          2,
+          2,
+          1
+        ],
+        "trace": [
+          {
+            "key": [
+              2,
+              1,
+              1
+            ],
+            "ST": 0,
+            "CT": 4,
+            "tried": [
+              {
+                "resource": [
+                  "k",
+                  1
+                ],
+                "blockers": []
+              }
+            ],
+            "selected": [
+              "k",
+              1
+            ]
+          },
+          {
+            "key": [
+              2,
+              1,
+              2
+            ],
+            "ST": 4,
+            "CT": 8,
+            "tried": [
+              {
+                "resource": [
+                  "k",
+                  3
+                ],
+                "blockers": []
+              }
+            ],
+            "selected": [
+              "k",
+              3
+            ]
+          },
+          {
+            "key": [
+              2,
+              2,
+              1
+            ],
+            "ST": 2,
+            "CT": 3,
+            "tried": [
+              {
+                "resource": [
+                  "k",
+                  1
+                ],
+                "blockers": [
+                  {
+                    "key": [
+                      2,
+                      1,
+                      1
+                    ],
+                    "ST": 0,
+                    "CT": 4
+                  }
+                ]
+              }
+            ],
+            "selected": null
+          }
+        ]
+      },
+      "all_permutations": [
+        {
+          "order": [
+            1,
+            2
+          ],
+          "makespan": 9,
+          "oidt": 0,
+          "decoder_feasible": true
+        },
+        {
+          "order": [
+            2,
+            1
+          ],
+          "makespan": 1000000000,
+          "oidt": 1000000000,
+          "decoder_feasible": false
+        }
+      ],
+      "pareto_proof": {
+        "makespan_lower_bound": 8,
+        "oidt_lower_bound": 0,
+        "reason": "T_2 >= 0 and group 2 span = 8; union OIDT >= 0; valid (8,0) attains both.",
+        "scope": "this synthetic instance only"
+      }
+    },
+    {
+      "case": "bk50",
+      "input": "data/processed/bk50-clean.json",
+      "input_sha256": "e3b612f7bb6903a8642bfe51d94ed0cb62406de10f2f45f260f715077d3aa09e",
+      "order": [
+        36,
+        5,
+        22,
+        38,
+        20,
+        24,
+        53,
+        12,
+        2,
+        29,
+        23,
+        43,
+        27,
+        33,
+        28,
+        47,
+        11,
+        58,
+        8,
+        31,
+        59,
+        9,
+        42,
+        55,
+        39,
+        34,
+        21,
+        40,
+        30,
+        41,
+        32,
+        1,
+        13,
+        35,
+        57,
+        26,
+        54,
+        51,
+        17,
+        48,
+        37,
+        61,
+        62,
+        15,
+        52,
+        25,
+        18,
+        49,
+        16,
+        56,
+        44,
+        60,
+        45,
+        6,
+        14,
+        19,
+        4,
+        10,
+        3,
+        7,
+        46,
+        50
+      ],
+      "before": [
+        1088,
+        1630
+      ],
+      "after": [
+        1088,
+        1625
+      ],
+      "moved_group": 10,
+      "old_tg": 862,
+      "new_tg": 857,
+      "delta": -5,
+      "prefix_decode_tg": 862,
+      "checker_violations_before": 0,
+      "checker_violations_after": 0,
+      "invariants_valid": true,
+      "first_fit_attempt": {
+        "success": false,
+        "failed_key": [
+          10,
+          4,
+          3
+        ],
+        "trace": [
+          {
+            "key": [
+              10,
+              1,
+              1
+            ],
+            "ST": 857,
+            "CT": 863,
+            "tried": [
+              {
+                "resource": [
+                  "l",
+                  1
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  2
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  3
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  4
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  5
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  6
+                ],
+                "blockers": []
+              }
+            ],
+            "selected": [
+              "l",
+              6
+            ]
+          },
+          {
+            "key": [
+              10,
+              1,
+              2
+            ],
+            "ST": 863,
+            "CT": 878,
+            "tried": [
+              {
+                "resource": [
+                  "k",
+                  3
+                ],
+                "blockers": []
+              }
+            ],
+            "selected": [
+              "k",
+              3
+            ]
+          },
+          {
+            "key": [
+              10,
+              1,
+              3
+            ],
+            "ST": 878,
+            "CT": 897,
+            "tried": [
+              {
+                "resource": [
+                  "k",
+                  13
+                ],
+                "blockers": []
+              }
+            ],
+            "selected": [
+              "k",
+              13
+            ]
+          },
+          {
+            "key": [
+              10,
+              1,
+              5
+            ],
+            "ST": 942,
+            "CT": 952,
+            "tried": [
+              {
+                "resource": [
+                  "l",
+                  1
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  2
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  3
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  4
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  5
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  6
+                ],
+                "blockers": []
+              }
+            ],
+            "selected": [
+              "l",
+              6
+            ]
+          },
+          {
+            "key": [
+              10,
+              2,
+              1
+            ],
+            "ST": 1012,
+            "CT": 1014,
+            "tried": [
+              {
+                "resource": [
+                  "l",
+                  1
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  2
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  3
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  4
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  5
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  6
+                ],
+                "blockers": []
+              }
+            ],
+            "selected": [
+              "l",
+              6
+            ]
+          },
+          {
+            "key": [
+              10,
+              2,
+              2
+            ],
+            "ST": 1014,
+            "CT": 1039,
+            "tried": [
+              {
+                "resource": [
+                  "k",
+                  17
+                ],
+                "blockers": []
+              }
+            ],
+            "selected": [
+              "k",
+              17
+            ]
+          },
+          {
+            "key": [
+              10,
+              2,
+              3
+            ],
+            "ST": 1039,
+            "CT": 1042,
+            "tried": [
+              {
+                "resource": [
+                  "l",
+                  1
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  2
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  3
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  4
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  5
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  6
+                ],
+                "blockers": []
+              }
+            ],
+            "selected": [
+              "l",
+              6
+            ]
+          },
+          {
+            "key": [
+              10,
+              3,
+              1
+            ],
+            "ST": 1014,
+            "CT": 1016,
+            "tried": [
+              {
+                "resource": [
+                  "l",
+                  1
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  2
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  3
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  4
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  5
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  6
+                ],
+                "blockers": []
+              }
+            ],
+            "selected": [
+              "l",
+              6
+            ]
+          },
+          {
+            "key": [
+              10,
+              3,
+              2
+            ],
+            "ST": 1016,
+            "CT": 1041,
+            "tried": [
+              {
+                "resource": [
+                  "k",
+                  17
+                ],
+                "blockers": []
+              }
+            ],
+            "selected": [
+              "k",
+              17
+            ]
+          },
+          {
+            "key": [
+              10,
+              3,
+              3
+            ],
+            "ST": 1041,
+            "CT": 1044,
+            "tried": [
+              {
+                "resource": [
+                  "l",
+                  1
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  2
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  3
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  4
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  5
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  6
+                ],
+                "blockers": [
+                  {
+                    "key": [
+                      10,
+                      2,
+                      3
+                    ],
+                    "ST": 1039,
+                    "CT": 1042
+                  }
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  7
+                ],
+                "blockers": []
+              }
+            ],
+            "selected": [
+              "l",
+              7
+            ]
+          },
+          {
+            "key": [
+              10,
+              4,
+              1
+            ],
+            "ST": 1016,
+            "CT": 1018,
+            "tried": [
+              {
+                "resource": [
+                  "l",
+                  1
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  2
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  3
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  4
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  5
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  6
+                ],
+                "blockers": []
+              }
+            ],
+            "selected": [
+              "l",
+              6
+            ]
+          },
+          {
+            "key": [
+              10,
+              4,
+              2
+            ],
+            "ST": 1018,
+            "CT": 1043,
+            "tried": [
+              {
+                "resource": [
+                  "k",
+                  17
+                ],
+                "blockers": []
+              }
+            ],
+            "selected": [
+              "k",
+              17
+            ]
+          },
+          {
+            "key": [
+              10,
+              4,
+              3
+            ],
+            "ST": 1043,
+            "CT": 1046,
+            "tried": [
+              {
+                "resource": [
+                  "l",
+                  1
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  2
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  3
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  4
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  5
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  6
+                ],
+                "blockers": [
+                  {
+                    "key": [
+                      14,
+                      5,
+                      5
+                    ],
+                    "ST": 1044,
+                    "CT": 1046
+                  }
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  7
+                ],
+                "blockers": [
+                  {
+                    "key": [
+                      10,
+                      3,
+                      3
+                    ],
+                    "ST": 1041,
+                    "CT": 1044
+                  }
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  8
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  9
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              },
+              {
+                "resource": [
+                  "l",
+                  10
+                ],
+                "blockers": [
+                  "outside shift"
+                ]
+              }
+            ],
+            "selected": null
+          }
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "created": "2026-12-08T22:11:52",
+    "python": "3.12.0",
+    "git_rev": "8a1a34c"
+  }
+}

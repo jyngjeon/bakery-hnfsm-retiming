@@ -113,8 +113,8 @@
 **맞는 부분**
 - makespan = max CT는 완료시각에 대해 nondecreasing이므로 regular objective다.
 - OIDT_k = (마지막 종료 − 첫 시작 − 가동시간)은 non-regular objective다. 구획을 처음 여는 작업을 늦추면 값이 줄어든다. 첫 시작에는 earliness, 마지막 종료에는 tardiness 성격이 섞인 구획별 span 목적이다.
-- **Retiming의 개선 이동은 모두 늦추기(Δ > 0)다.** 이것은 regular measure 이론과 정확히 맞는다.
-  - 이유: decoder는 그룹 g를 앞선 그룹만 놓인 상태에서 가장 이른 T_g에 둔다. 나머지 그룹을 모두 고정하면 장애물이 늘기만 한다. 그래서 배정이 같으면 현재 T_g가 가장 이른 실행가능 시각이다. 예외는 first-fit이 같은 그룹 안 충돌로 실패하는 드문 경우뿐이다.
+- **당시 저장된 개선 이동은 모두 Δ>0이었다.** 일반 보장은 아니며, 12/8 실제 BK50 Δ=-5와 합성 makespan 9→8 반례로 보완했다(PROGRESS 19·21절).
+  - 당시 논증의 전제: 각 후보 시각에서 자원 배정 존재성을 완전히 판정하는 decoder라면 그룹 g를 earliest-feasible T_g에 둔다. 나머지 그룹을 모두 고정하면 장애물이 늘기만 한다. 완전한 배정 존재성 판정기라면 배정이 같을 때 현재 T_g가 earliest-feasible이다. 현재 first-fit에는 그 전제가 없다. 그러나 first-fit이 배정 조합을 완전히 탐색하지 않으므로 이 일반 논증에는 전제가 빠져 있다. 예외 빈도는 추정하지 않았다.
   - 데이터(`results/stage3-b0-p1/fronts.csv`, P1 계열 front의 이동 전부):
 
     | instance, 변형 | 이동 수 | Δ > 0 | Δ < 0 | Δ 중앙값 | Δ 최대 |
@@ -125,7 +125,7 @@
     | BK15 P1-all-fixed | 120 | 120 | 0 | 3분 | 14분 |
     | BK50 P1 | 387 | 387 | 0 | 57분 | 434분 |
 
-- 귀결: 한 그룹을 늦추면 어떤 완료시각도 줄지 않으므로 **makespan은 그대로이거나 늘어난다.** 따라서 "P1이 makespan을 개선하지 못한다"는 실험 결과가 아니라 구조상 성립하는 명제다. regular objective에서는 쓸모없는 늦추기가 non-regular objective인 OIDT에서만 쓸모 있다.
+- 귀결: 한 그룹을 늦추면 어떤 완료시각도 줄지 않으므로 **makespan은 그대로이거나 늘어난다.** 이는 늦추는 이동에 대한 명제다. 모든 Retiming 이동의 makespan 개선 불가능을 의미하지 않는다. regular objective에서는 쓸모없는 늦추기가 non-regular objective인 OIDT에서만 쓸모 있다.
 
 **과장이거나 틀린 부분**
 1. **"makespan 쪽은 decoder가 이미 완전하다"는 성립하지 않는다.**
@@ -139,7 +139,7 @@
    - 이것은 regularity와 별개의 질문이다.
    - 늦춘 그룹은 다른 그룹을 건너뛰어 순서가 바뀐다(P1 Δ 중앙값 220분). 그 결과는 다른 permutation으로 decode해도 나올 수 있다.
    - 그런 경우라면 Retiming의 효과는 표현력 확장이 아니라 탐색 가속이다.
-   - 따라서 소형 반례 실험이 필요하다. 논문 Table 1 예제나 BK15에서 그룹 6–7개를 뽑은 부분 instance에서, 모든 permutation decode 결과의 최소 OIDT와 CP-SAT 최소 OIDT를 같은 makespan 상한에서 비교한다.
+   - 따라서 소형 반례 실험이 필요하다. 논문 Table 1 예제나 BK15에서 그룹 6–7개를 뽑은 부분 instance에서, 모든 permutation decode 결과의 최소 OIDT와 CP-SAT 최소 OIDT를 같은 makespan 상한에서 비교하는 것이 당시 제안이었다. 현재 합성 2그룹에서는 CP-SAT 없이 하한을 달성한 (8,0)의 최적성과 decoder 두 permutation의 누락을 증명했다(PROGRESS 21절).
 3. **"Retiming = timetabling 보정"은 ablation과 맞지 않는다.**
    - decoder는 `T_g`를 0부터 1분씩 올리며 찾으므로, 앞선 그룹들 사이 빈틈에 배치하는 것은 이미 한다.
    - 순서를 고정하고 시각만 옮기는 순수 timetabling(P1-fixed)은 Δ 중앙값 3분이고 이득이 없었다(HV p = 0.77).
@@ -147,9 +147,9 @@
    - "P1을 탐색 안에 넣으면 이득이 커진다"는 regularity로 설명되지 않는다. 탐색 효과다.
 
 **보고서용 서술**
-1. makespan은 regular이고 OIDT는 non-regular다. decoder는 그룹마다 가장 이른 시각에 놓는다.
-2. 따라서 decoder 결과에서 한 그룹을 개선하는 이동은 늦추기뿐이다(실험 825건 모두). 늦추기는 makespan을 줄일 수 없으므로 이득은 OIDT에서만 난다.
-3. 이 늦추기가 permutation 탐색으로도 얻을 수 없는 해인지는 반례 실험으로 확인한다.
+1. makespan은 regular이고 OIDT는 non-regular다. first-fit은 모든 배정 조합을 검사하지 않아 earliest-feasible 시작을 보장하지 않는다.
+2. 당시 825건의 양수 Δ 관찰과 일반 보장을 구분한다. 늦추기는 makespan을 줄일 수 없지만, 실제 앞당기기 및 합성 makespan 개선이 확인되었다(PROGRESS 19절).
+3. 한 가지 순서 재decode는 전 permutation 증명이 아니다. 12/8 합성 2그룹 반례에서는 두 permutation 검사 + 하한으로 (8,0)의 도달 불가와 Pareto 최적성을 별도 증명했다(PROGRESS 21절).
 
 ### 3.2 CP-SAT exact model: BK15는 최우선, BK50은 보고 방식을 바꾼다
 

@@ -1,13 +1,10 @@
-"""Can the HNFSM decoder reproduce a retimed schedule from some group order?
+"""Test one specified re-decoding order for each stored retimed schedule.
 
-The decoder places each group at the earliest feasible T_g given the groups
-placed before it. A Retiming move delays one group g (Delta > 0) while every
-other group stays put, so g's old slot is still feasible given all other
-groups, hence given any subset of them. Under any order the decoder therefore
-puts g at or before its old T_g, never at the retimed one (up to the greedy
-first-fit resource choice). This script checks the argument on the stored
-stage3 P1 fronts: for every retimed front schedule it sorts the groups by
-their retimed start, decodes that order and compares.
+Groups are sorted by their retimed start time. Failure of this one order
+does not establish unreachability over all permutations or objective points.
+The first-fit decoder need not find an existential earliest feasible start.
+The separate stage3-counterexamples.py checks all two permutations and proves
+Pareto optimality only for its small synthetic instance.
 
 Usage: uv run python experiments/stage3-reachability.py
 Output: results/stage3-reachability/{summary.json, reachability.csv}
@@ -26,6 +23,7 @@ CONFIG = {
     "experiment": "Reachability of retimed schedules by the HNFSM decoder",
     "source": "results/stage3-b0-p1/fronts.csv (P1 variants, last snapshot per run)",
     "redecode_order": "groups sorted by retimed start time (min ST over the group's operations), stable",
+    "scope": "one sorted-start order per schedule; not all permutations",
     "decoder": {"oidt": "union", "oven_rule": "first_fit", "cobake": "any"},
 }
 

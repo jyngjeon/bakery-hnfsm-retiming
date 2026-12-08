@@ -1,0 +1,6 @@
+g,orig_group,batch,p,product_name,s,stage_name,ST,CT,PT,assigned_k,assigned_l,assigned_resource
+1,1,1,1,Blocker,1,Rest,0,4,4,,,NONE
+2,2,1,1,Flexible,1,Prepare,0,4,4,2.0,,M2 (k=2)
+2,2,1,2,Restricted,1,Prepare,2,3,1,1.0,,M1 (k=1)
+1,1,1,1,Blocker,2,Block,4,6,2,1.0,,M1 (k=1)
+2,2,1,1,Flexible,2,Bake,4,8,4,3.0,,Oven (k=3)

@@ -1,0 +1,62 @@
+{
+  "base_main": "8a1a34c48fd751a0b5314cad8b8f76510365c434",
+  "pytest": {
+    "command": "uv run --locked pytest -q",
+    "passed": 103,
+    "seconds": 19.72
+  },
+  "notebooks": {
+    "stage3-granular": {
+      "executed_code_cells": 13,
+      "errors": 0
+    },
+    "stage3-b0-p1": {
+      "executed_code_cells": 9,
+      "errors": 0
+    }
+  },
+  "original_local_files_preserved_sha256": 289,
+  "original_review_zips_preserved_sha256": 3,
+  "core_and_data_and_original_moea_results_unchanged": true,
+  "git_content_identical_granular_csv_files": [
+    "g3_compartment_impacts.csv",
+    "g4_solution_gains.csv",
+    "g5_matched_makespan.csv",
+    "g6_hv_by_generation.csv",
+    "g7_seed_details.csv",
+    "g8_vs_five_algos.csv"
+  ],
+  "p1_schedules_reconstructed": 185,
+  "p0_input_schedules_reconstructed": 100,
+  "checker_and_invariant_violations": 0,
+  "moea_runs_added": 0,
+  "G3_corrected_seed10_rows": 4,
+  "G4_G5_results_agree_atol_1e12": true,
+  "floating_roundoff_differences": [
+    {
+      "path": "G5/BK15/gain_vs_makespan_spearman/p_value",
+      "before": 0.2164413832599016,
+      "after": 0.2164413832599015,
+      "abs_difference": 8.326672684688674e-17
+    },
+    {
+      "path": "G5/BK50/gain_vs_makespan_spearman/p_value",
+      "before": 0.4488878980758826,
+      "after": 0.44888789807588264,
+      "abs_difference": 5.551115123125783e-17
+    }
+  ],
+  "G6_all_HV_objectives_convergence_unchanged": true,
+  "G7_effects_CIs_raw_p_unchanged": true,
+  "G8_original_axes_RHA_and_fronts_unchanged": true,
+  "G2_sorted_order_redecode_moved_cases": 237,
+  "G2_original_numeric_results_unchanged": true,
+  "counterexamples_reproduced": 2,
+  "synthetic_permutations": 2,
+  "scope": "Stage 3 corrections only; P0 timing is historical B0 plus current session estimate",
+  "meta": {
+    "created": "2026-12-08T22:19:23",
+    "python": "3.12.0",
+    "git_rev": "8a1a34c"
+  }
+}

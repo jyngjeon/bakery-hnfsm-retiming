@@ -5,7 +5,7 @@
 - G5 (Front): Where gains occur along the front, matched-makespan OIDT comparison.
 - G6 (Search): P0 (one-shot post-hoc Retiming on B0 final front) vs P1
   (Baldwinian gain = P1 - P0, post-hoc gain = P0 - B0), plus HV convergence.
-- G7 (Instance): Effect sizes (d_z), 95% t/bootstrap CIs, n_80 power, BK50 seed 3 & 5 diagnosis.
+- G7 (Instance): Effect sizes (d_z), 95% t/bootstrap CIs, BK50 seed 3 & 5 diagnosis.
 - G8 (Comparison): B0, P0, P1 placed onto the Stage 2 R2 5-algorithm PF* and RHA axes.
 
 Reads stored results only (`stage3-b0-p1`, `stage2-reproduction-a`) and runs
@@ -20,6 +20,9 @@ Output: results/stage3-granular/{summary.json, g3_moves.csv, g3_compartment_impa
 from __future__ import annotations
 
 import math
+import hashlib
+from pathlib import Path
+from time import perf_counter
 
 import matplotlib
 matplotlib.use("Agg")
@@ -46,6 +49,9 @@ CONFIG = {
     "hv_reference_vector": [1.1, 1.1],
     "bootstrap_samples": 10000,
     "bootstrap_seed": 42,
+    "primary_holm_family": "two B0/P1 HV comparisons per instance (evals, time)",
+    "auxiliary_tests": "raw p; wins/losses/ties use the better direction",
+    "p0_timing": "current-session postprocess + historical B0 time; estimate, not matched-time",
 }
 
 
@@ -84,7 +90,7 @@ def _dominates(a: tuple[float, float], b: tuple[float, float]) -> bool:
     return a[0] <= b[0] and a[1] <= b[1] and a != b
 
 
-def _effect_ci(x, y, rng: np.random.Generator, n_boot: int = 10000) -> dict:
+def _effect_ci(x, y, rng: np.random.Generator, n_boot: int = 10000, *, higher_is_better: bool = True) -> dict:
     d = np.asarray(x, dtype=float) - np.asarray(y, dtype=float)
     n = len(d)
     mean = float(d.mean())
@@ -98,8 +104,6 @@ def _effect_ci(x, y, rng: np.random.Generator, n_boot: int = 10000) -> dict:
     boot_means = d[idx].mean(axis=1)
     boot_ci = [float(np.percentile(boot_means, 2.5)), float(np.percentile(boot_means, 97.5))]
 
-    # Normal-approx sample size for 80% power at two-sided alpha=0.05: ((z_0.975 + z_0.80)/d_z)^2
-    n_80 = int(math.ceil(((1.959964 + 0.841621) / abs(dz)) ** 2)) if abs(dz) > 1e-9 else None
     return {
         "n": n,
         "mean_diff": mean,
@@ -108,35 +112,86 @@ def _effect_ci(x, y, rng: np.random.Generator, n_boot: int = 10000) -> dict:
         "d_z": dz,
         "t_ci95": t_ci,
         "boot_ci95": boot_ci,
-        "approx_n_80_power": n_80,
         "wilcoxon_p": _paired_wilcoxon(x, y)["p_value"],
-        "wins": int((d > 0).sum()),
-        "losses": int((d < 0).sum()),
+        "wins": int(((d if higher_is_better else -d) > 0).sum()),
+        "losses": int(((d if higher_is_better else -d) < 0).sum()),
         "ties": int((d == 0).sum()),
     }
 
 
-def _resource_order_changed(sched_before: pd.DataFrame, sched_after: pd.DataFrame, moved_group: int) -> dict:
-    """Check whether moved_group crossed another group on any shared machine/oven/employee."""
-    swapped_resources = []
-    for col, prefix in (("assigned_k", "k"), ("assigned_l", "l")):
-        b_sub = sched_before.dropna(subset=[col])
-        a_sub = sched_after.dropna(subset=[col])
-        for res_id, grp_df in b_sub[b_sub.g == moved_group].groupby(col):
-            rid = int(res_id)
-            b_other = b_sub[(b_sub[col] == res_id) & (b_sub.g != moved_group)]
-            a_other = a_sub[(a_sub[col] == res_id) & (a_sub.g != moved_group)]
-            if b_other.empty:
+def _resource_order_changed(sched_before: pd.DataFrame, sched_after: pd.DataFrame,
+                            moved_group: int, instance: dict) -> dict:
+    """Detect cross-group operation precedence reversals on finite resources.
+
+    Half-open intervals may touch. Group-first-ST comparisons miss later
+    operations crossing a group whose first operation is still earlier.
+    UNLIMITED resources impose no processing order.
+    """
+    after = sched_after.set_index(["g", "p", "s"])
+    swapped_resources = set()
+    pairs = 0
+    for a in sched_before[sched_before.g == moved_group].itertuples():
+        if a.CT <= a.ST:
+            continue
+        for col, prefix in (("assigned_k", "k"), ("assigned_l", "l")):
+            resource = getattr(a, col)
+            if pd.isna(resource):
                 continue
-            b_g_st = float(grp_df["ST"].min())
-            a_g_st = float(a_sub[(a_sub[col] == res_id) & (a_sub.g == moved_group)]["ST"].min())
-            for og, o_b in b_other.groupby("g"):
-                o_a = a_other[a_other.g == og]
-                o_b_st = float(o_b["ST"].min())
-                o_a_st = float(o_a["ST"].min())
-                if (b_g_st < o_b_st and a_g_st > o_a_st) or (b_g_st > o_b_st and a_g_st < o_a_st):
-                    swapped_resources.append(f"{prefix}={rid}:g{int(og)}")
-    return {"changed": bool(swapped_resources), "swaps": sorted(set(swapped_resources))}
+            rid = int(resource)
+            if prefix == "k" and instance["machines"][rid]["machine_type"] == "UNLIMITED":
+                continue
+            aa = after.loc[(a.g, a.p, a.s)]
+            others = sched_before[(sched_before.g != moved_group) & (sched_before[col] == rid)]
+            for b in others.itertuples():
+                if b.CT <= b.ST:
+                    continue
+                bb = after.loc[(b.g, b.p, b.s)]
+                if ((a.CT <= b.ST and bb.CT <= aa.ST)
+                        or (b.CT <= a.ST and aa.CT <= bb.ST)):
+                    pairs += 1
+                    swapped_resources.add(f"{prefix}={rid}:g{int(b.g)}")
+    return {"changed": bool(pairs), "swaps": sorted(swapped_resources),
+            "crossing_operation_pairs": pairs}
+
+
+def _holm(p_values):
+    order = np.argsort(p_values)
+    adjusted = np.empty(len(order))
+    running = 0.0
+    for rank, index in enumerate(order):
+        running = max(running, min(1.0, (len(order) - rank) * p_values[index]))
+        adjusted[index] = running
+    return adjusted
+
+
+def _primary_comparisons(all_runs, out):
+    """Team-approved HV family; auxiliaries retain raw p and correct W/L/T."""
+    rows = []
+    for name in CONFIG["instances"]:
+        sub = all_runs[all_runs.instance == name]
+        b0 = sub[sub.variant == "B0"].sort_values("seed")
+        instance_rows = []
+        for budget in ("evals", "time"):
+            p1 = sub[(sub.variant == "P1") & (sub.budget == budget)].sort_values("seed")
+            assert b0.seed.tolist() == p1.seed.tolist()
+            for metric in ("HV", "min_oidt", "min_makespan"):
+                difference = p1[metric].to_numpy() - b0[metric].to_numpy()
+                improvement = difference if metric == "HV" else -difference
+                instance_rows.append({
+                    "instance": name, "budget": budget, "metric": metric,
+                    "mean_diff_P1_minus_B0": float(difference.mean()),
+                    "raw_p": _paired_wilcoxon(p1[metric], b0[metric])["p_value"],
+                    "wins": int((improvement > 0).sum()),
+                    "losses": int((improvement < 0).sum()),
+                    "ties": int((improvement == 0).sum()),
+                    "direction": "higher" if metric == "HV" else "lower",
+                })
+        primary = [r for r in instance_rows if r["metric"] == "HV"]
+        for row, adjusted in zip(primary, _holm([r["raw_p"] for r in primary])):
+            row["holm_p"] = float(adjusted)
+        rows.extend(instance_rows)
+    save_csv(out / "primary_comparisons.csv", pd.DataFrame(rows))
+    return rows
 
 
 def _build_instance_context() -> dict[str, dict]:
@@ -179,6 +234,8 @@ def _run_g3_g4(fin: pd.DataFrame, ctx: dict[str, dict], out) -> tuple[pd.DataFra
             res = prep.retime(sched_b0, boundary_only=True, preserve_order=False)
             res_fix = prep.retime(sched_b0, boundary_only=True, preserve_order=True)
 
+            assert res.invariants["is_valid"] and res_fix.invariants["is_valid"]
+            assert res_fix.checker["is_valid"]
             assert res.checker["is_valid"], f"Checker failed on {inst_name} {r.budget} seed {r.seed}"
             assert (res.makespan, res.oidt) == (int(r.makespan), int(r.oidt))
             assert (b0_ms, b0_oi) == (int(r.b0_makespan), int(r.b0_oidt))
@@ -210,7 +267,7 @@ def _run_g3_g4(fin: pd.DataFrame, ctx: dict[str, dict], out) -> tuple[pd.DataFra
             if res.moved:
                 g = int(res.moved_group)
                 gm = g_meta[g]
-                swap_info = _resource_order_changed(sched_b0, res.schedule, g)
+                swap_info = _resource_order_changed(sched_b0, res.schedule, g, inst)
                 aud_b = oven_interval_details(jpath, sched_b0)
                 aud_a = oven_interval_details(jpath, res.schedule)
                 imp_comps = []
@@ -237,13 +294,14 @@ def _run_g3_g4(fin: pd.DataFrame, ctx: dict[str, dict], out) -> tuple[pd.DataFra
                     "group_span": gm["span"], "oven_categories": gm["oven_categories"],
                     "resource_order_changed": swap_info["changed"],
                     "n_swaps": len(swap_info["swaps"]),
+                    "crossing_operation_pairs": swap_info["crossing_operation_pairs"],
                     "compartments_changed": ", ".join(imp_comps),
                     "total_idle_reduction_check": sum(comp_deltas.values()),
                 })
             else:
                 row.update({
                     "orig_group": None, "batch": None, "group_span": None, "oven_categories": None,
-                    "resource_order_changed": False, "n_swaps": 0,
+                    "resource_order_changed": False, "n_swaps": 0, "crossing_operation_pairs": 0,
                     "compartments_changed": "", "total_idle_reduction_check": 0,
                 })
             move_rows.append(row)
@@ -420,13 +478,17 @@ def _run_g6(fr: pd.DataFrame, runs: pd.DataFrame, s3: dict, ctx: dict[str, dict]
         hi = s3["instances"][inst_name]["normalisation_upper"]
         b0_fin = fr[(fr.instance == inst_name) & (fr.variant == "B0") & (fr.iteration == "final")]
         for seed, grp in b0_fin.groupby("seed"):
+            started = perf_counter()
+            # Include JSON/metadata preparation in each seed's standalone P0 cost.
+            prep = PreparedRetimingInstance(jpath)
+            inst = prep.instance
             retimed_pts = []
             for _, r in grp.iterrows():
                 order = [int(x) for x in r["order"].split()]
                 _, _, sched = hnfsm_decode(inst, order, return_schedule=True)
                 res = prep.retime(sched, boundary_only=True, preserve_order=False)
                 rep = verify_schedule(jpath, res.schedule, res.makespan, res.oidt)
-                if not rep["is_valid"]:
+                if not rep["is_valid"] or not res.invariants["is_valid"]:
                     p0_checker_ok = False
                 retimed_pts.append((res.makespan, res.oidt, r["order"], res.moved_group, res.delta))
             nd_pts = pareto_front((m, o) for m, o, _, _, _ in retimed_pts)
@@ -439,13 +501,17 @@ def _run_g6(fr: pd.DataFrame, runs: pd.DataFrame, s3: dict, ctx: dict[str, dict]
                     "instance": inst_name, "variant": "P0", "budget": "evals", "seed": int(seed),
                     "makespan": int(m), "oidt": int(o), "moved_group": mg, "delta": dl, "order": ord_s,
                 })
+            postprocess_s = perf_counter() - started
+            b0_elapsed = float(runs[(runs.instance == inst_name) & (runs.variant == "B0")
+                                   & (runs.seed == seed)]["elapsed_s"].iloc[0])
             hv_val = hv2d([tuple(p) for p in normalise(nd_pts, lo, hi)], ref)
             p0_run_rows.append({
                 "instance": inst_name, "variant": "P0", "budget": "evals", "seed": int(seed),
                 "HV": hv_val, "min_makespan": nd_pts[0][0], "min_oidt": nd_pts[-1][1],
-                "front_size": len(nd_pts), "evaluations": 15000, "elapsed_s": float(
-                    runs[(runs.instance == inst_name) & (runs.variant == "B0") & (runs.seed == seed)]["elapsed_s"].iloc[0]
-                ),
+                "front_size": len(nd_pts), "evaluations": 15000,
+                "b0_elapsed_s": b0_elapsed, "postprocess_s": postprocess_s,
+                "elapsed_s": b0_elapsed + postprocess_s,
+                "timing_basis": CONFIG["p0_timing"],
             })
 
     assert p0_checker_ok, "P0 checker validation failed!"
@@ -494,6 +560,9 @@ def _run_g6(fr: pd.DataFrame, runs: pd.DataFrame, s3: dict, ctx: dict[str, dict]
         }
         g6_summary[inst_name] = {
             "p0_checker_valid": True,
+            "p0_postprocess_s": _describe(p0_r.postprocess_s),
+            "p0_total_elapsed_estimate_s": _describe(p0_r.elapsed_s),
+            "p0_timing_basis": CONFIG["p0_timing"],
             "p0_pooled_front": p0_pool,
             "means": {
                 "B0": {"HV": float(b0_r.HV.mean()), "min_oidt": float(b0_r.min_oidt.mean()), "min_makespan": float(b0_r.min_makespan.mean())},
@@ -537,8 +606,8 @@ def _run_g7(all_runs: pd.DataFrame, trace: pd.DataFrame, hv_gen_df: pd.DataFrame
             "P1_evals_minus_B0_HV": _effect_ci(p1e_r.HV, b0_r.HV, rng, CONFIG["bootstrap_samples"]),
             "P1_time_minus_B0_HV": _effect_ci(p1t_r.HV, b0_r.HV, rng, CONFIG["bootstrap_samples"]),
             "P1_evals_minus_P0_HV": _effect_ci(p1e_r.HV, p0_r.HV, rng, CONFIG["bootstrap_samples"]),
-            "P1_evals_minus_B0_min_oidt": _effect_ci(p1e_r.min_oidt, b0_r.min_oidt, rng, CONFIG["bootstrap_samples"]),
-            "P1_evals_minus_B0_min_makespan": _effect_ci(p1e_r.min_makespan, b0_r.min_makespan, rng, CONFIG["bootstrap_samples"]),
+            "P1_evals_minus_B0_min_oidt": _effect_ci(p1e_r.min_oidt, b0_r.min_oidt, rng, CONFIG["bootstrap_samples"], higher_is_better=False),
+            "P1_evals_minus_B0_min_makespan": _effect_ci(p1e_r.min_makespan, b0_r.min_makespan, rng, CONFIG["bootstrap_samples"], higher_is_better=False),
         }
 
     bk50_r = all_runs[all_runs.instance == "BK50"]
@@ -639,6 +708,8 @@ def _run_g8(fr: pd.DataFrame, p0_fronts: pd.DataFrame, s2r: dict, s2r_metrics: p
                 "pooled_dominated_by_pf5": f"{cand_dom}/{len(pool_pf)}",
                 "combined_pf_size": len(combined_pf),
                 "combined_pf_from_candidate": from_cand,
+                "combined_pf_candidate_exclusive": sum(p in set(pool_pf) and p not in set(pf5) for p in combined_pf),
+                "combined_pf_candidate_shared": sum(p in set(pool_pf) and p in set(pf5) for p in combined_pf),
                 "combined_pf": combined_pf,
             }
         g8_summary[inst_name] = {
@@ -673,7 +744,9 @@ def _make_figures(fig_dir, moves_df, g5_summary, all_runs, hv_gen_df, g6_summary
         top_g = mv["moved_group"].value_counts().head(8)
         labels = [f"G{int(g)}" for g in top_g.index]
         ax_grp.barh(labels[::-1], top_g.values[::-1], color="#e8590c", alpha=0.88)
-        ax_grp.set_title(f"{inst_name} P1 (evals): Most Frequently Moved Groups")
+        swaps = moves_df[(moves_df.instance == inst_name) & moves_df.moved].groupby("budget").resource_order_changed.agg(["sum", "size"])
+        counts = "; ".join(f"{b}: {int(swaps.loc[b, 'sum'])}/{int(swaps.loc[b, 'size'])}" for b in ("evals", "time"))
+        ax_grp.set_title(f"{inst_name}: Moved Groups (evals)\nOperation-order changes — {counts}", fontsize=10)
         ax_grp.set_xlabel("Move count across 10 seeds")
         ax_grp.grid(axis="x", linestyle=":", alpha=0.5)
     fig.suptitle("G3: Retiming Move Shifts (Δ) and Frequently Moved Groups", fontsize=13, fontweight="bold")
@@ -827,7 +900,7 @@ def _make_figures(fig_dir, moves_df, g5_summary, all_runs, hv_gen_df, g6_summary
         h2, l2 = ax_hv.get_legend_handles_labels()
         ax.legend(h1 + h2, l1 + l2, loc="upper center", ncol=2, fontsize=7.5, frameon=True, framealpha=0.9)
         ax.grid(linestyle=":", alpha=0.5)
-    fig.suptitle("G7: BK50 Seed-Level ΔHV & Why Seeds 3 and 5 Lost", fontsize=13, fontweight="bold")
+    fig.suptitle("G7: BK50 Seed-Level ΔHV & Seeds 3 and 5: Observed Trajectories", fontsize=13, fontweight="bold")
     fig.tight_layout()
     fig.savefig(fig_dir / "g7-bk50-seed35-and-effects.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
@@ -847,7 +920,7 @@ def _make_figures(fig_dir, moves_df, g5_summary, all_runs, hv_gen_df, g6_summary
             ax_rha.text(val + 0.6, idx_y, f"{val:.1f}%", va="center", fontsize=8)
         ax_rha.set_xlim(0, 115)
         ax_rha.set_title(f"{inst_name}: RHA (10-seed mean) vs Stage 2 5-Algo PF*", pad=20)
-        ax_rha.set_xlabel("RHA [%] (>100% beats 5-algorithm PF*)")
+        ax_rha.set_xlabel("RHA [%] (HV ratio to 5-algorithm PF*)")
         ax_rha.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), frameon=False, fontsize=8)
         ax_rha.grid(axis="x", linestyle=":", alpha=0.5)
 
@@ -897,6 +970,7 @@ def main() -> None:
     # Use iteration_str == 'final' for G6/G8 snapshots
     fr_str = fr.assign(iteration=fr["iteration_str"])
     p0_fronts, all_runs, hv_gen_df, g6_summary = _run_g6(fr_str, runs, s3, ctx, out, ref)
+    primary = _primary_comparisons(all_runs, out)
     g7_effects, seed_df, seed_rows, seed35_trace = _run_g7(all_runs, trace, hv_gen_df, rng, out)
     g8_df, g8_summary = _run_g8(fr_str, p0_fronts, s2r, s2r_metrics, ref, out)
 
@@ -905,6 +979,8 @@ def main() -> None:
 
     save_json(out / "summary.json", {
         "config": CONFIG,
+        "analysis_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "primary_comparisons": primary,
         "G3_moves": g3_summary,
         "G4_solutions": g4_summary,
         "G5_fronts": g5_summary,
@@ -932,7 +1008,7 @@ def main() -> None:
         print(f"G5 tightest common ms: B0={g5t['b0_mean']:.1f} vs P1={g5t['p1_mean']:.1f}, wins={g5t['p1_wins']}/10, p={g5t['wilcoxon']['p_value']:.4g}")
         print(f"G6 HV: B0={m6['B0']['HV']:.3f} -> P0={m6['P0']['HV']:.3f} (p={p6['P0_vs_B0_posthoc_gain']['wilcoxon_p']:.4g}) "
               f"-> P1_evals={m6['P1_evals']['HV']:.3f} (p={p6['P1_evals_vs_P0_baldwinian_gain']['wilcoxon_p']:.4g})")
-        print(f"G7 HV diff={e7['mean_diff']:.3f}, d_z={e7['d_z']:.2f}, t_CI95=[{e7['t_ci95'][0]:.3f}, {e7['t_ci95'][1]:.3f}], n80={e7['approx_n_80_power']}")
+        print(f"G7 HV diff={e7['mean_diff']:.3f}, d_z={e7['d_z']:.2f}, t_CI95=[{e7['t_ci95'][0]:.3f}, {e7['t_ci95'][1]:.3f}]")
         print(f"G8 RHA: P1_evals={s8['P1 (evals)']['RHA_seed_mean']:.1f}% (pooled={s8['P1 (evals)']['RHA_pooled']:.1f}%), dom={s8['P1 (evals)']['pf5_dominated_by_pooled']}")
     print(f"\nsaved -> {out}")
 

@@ -3,6 +3,7 @@
     "experiment": "Reachability of retimed schedules by the HNFSM decoder",
     "source": "results/stage3-b0-p1/fronts.csv (P1 variants, last snapshot per run)",
     "redecode_order": "groups sorted by retimed start time (min ST over the group's operations), stable",
+    "scope": "one sorted-start order per schedule; not all permutations",
     "decoder": {
       "oidt": "union",
       "oven_rule": "first_fit",
@@ -26,8 +27,8 @@
     }
   },
   "meta": {
-    "created": "2026-12-08T00:56:37",
-    "python": "3.12.9",
-    "git_rev": "16e670a"
+    "created": "2026-12-08T22:14:59",
+    "python": "3.12.0",
+    "git_rev": "8a1a34c"
   }
 }

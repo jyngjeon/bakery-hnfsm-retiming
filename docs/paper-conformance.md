@@ -28,7 +28,7 @@
 | 14 | ST ≥ start_l, CT ≤ end_l (M17, M18) | 근무 외 시간 비트 차단, `group_max_tg`, CP-SAT `OnlyEnforceIf`, checker 173행 | MATCH | infeasible 처리는 논문에 없음(3d) |
 | 15 | 기계 또는 작업자 또는 둘 다 없음 (M19) | `resource_type` 4종, checker 144–170행 | MATCH | – |
 | 16 | t: "Index of production runtime in minutes" (Table 2, p.5) | 1분 단위 | MATCH / AMBIGUOUS | 3g |
-| 17 | "products that are placed first in the order will get priority in occupying the machines and employees. The following products are scheduled according to machine availability" (p.4) | 그룹 순서대로 가장 이른 실행가능 `T_g`에 배치하고, 앞 그룹 배정은 고정 | MATCH (가장 자연스러운 해석) | – |
+| 17 | "products that are placed first in the order will get priority in occupying the machines and employees. The following products are scheduled according to machine availability" (p.4) | 그룹 순서대로 first-fit 배정이 성공한 첫 `T_g`에 배치하고, 앞 그룹 배정은 고정(모든 배정의 earliest-feasible 보장은 아님; PROGRESS 19절) | MATCH (가장 자연스러운 해석) | – |
 | 18 | SPV: 값이 작은 순서로 인덱스 정렬 (p.8, Table 3) | `np.argsort(kind="mergesort")` | MATCH | [1.22, −1.08, 1.90] → {2,1,3} 재현 |
 | 19 | 벡터 길이 = 제품 그룹 수 (p.8) | 16(BK15), 62(BK50), batch 전개 후 | AMBIGUOUS | 논문에 batch 언급 없음(3e) |
 | 20 | Table 5 (p.20): population 50, SBX rate 1, polynomial mutation 1/NG, binary tournament. GDE3 CR=1, F=0.4. OMOPSO/SMPSO 계수 | `experiments/stage2-nsga2.py` (2026-11-27). 원본 cell 23 데모는 population 20, SBX 0.9 | NSGA-II MATCH (distribution index 20은 논문에 없음) | 나머지 4종 미연결 |

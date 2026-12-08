@@ -118,7 +118,7 @@ footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 
 <header class="band hero" id="top"><div class="wrap">
 <h1>논문 재현은 정성적으로 맞았고, Retiming은 BK15에서 확실히 OIDT를 줄인다</h1>
-<p class="lede">Babor et al. (2023, <i>Scientific Reports</i> 13:235)의 베이커리 HNFSM을 5개 알고리즘으로 재현했다. 그 위에 그룹 하나를 늦추는 Event-Point Retiming을 붙인 P1은 BK15에서 B0보다 유의하게 좋고, BK50에서는 방향만 같다. 아래 그림은 실제 BK15 해에서 Retiming이 하는 일이다.</p>
+<p class="lede">Babor et al. (2023, <i>Scientific Reports</i> 13:235)의 베이커리 HNFSM을 5개 알고리즘으로 재현했다. 그 위에 그룹 하나의 시각을 이동하는 Event-Point Retiming을 붙인 P1은 BK15에서 B0보다 유의하게 좋고, BK50에서는 방향만 같다. 아래 그림은 실제 BK15 해에서 Retiming이 하는 일이다.</p>
 
 <div class="gwrap">
  <div class="gtop">
@@ -135,9 +135,9 @@ footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 
 <div class="figs">
  <div><b>471</b><span>BK15 최소 makespan, 논문 E1과 같음</span></div>
- <div><b>0.766 → 0.938</b><span>BK15 HV, B0 → P1 (p = 0.006)</span></div>
- <div><b>0.818 → 0.859</b><span>BK50 HV (p = 0.375, 유의 X)</span></div>
- <div><b>825 / 825</b><span>Retiming 이동이 늦추기(Δ &gt; 0)인 비율</span></div>
+ <div><b>0.766 → 0.938</b><span>BK15 HV, B0 → P1 (Holm p = 0.01172)</span></div>
+ <div><b>0.818 → 0.859</b><span>BK50 HV (Holm p = 0.75, 유의 X)</span></div>
+ <div><b>183 / 183</b><span>현재 P1 최종 해 이동의 Δ &gt; 0 관찰(일반 보장 아님)</span></div>
  <div><b>12/14</b><span>최종 마감, 슬라이드 보고</span></div>
 </div>
 </div></header>
@@ -190,7 +190,7 @@ CT[g,p,s] = ST[g,p,s] + PT[g,p,s]</div>
  <div class="st"><b>연속 벡터</b><span>길이 = 그룹 수 (16 / 62)</span></div>
  <div class="st"><b>SPV rule</b><span>값이 작은 순서로 정렬. [1.22, −1.08, 1.90] → 2, 1, 3 (Table 3)</span></div>
  <div class="st"><b>그룹 순서 π</b><span>앞 그룹이 자원을 먼저 차지</span></div>
- <div class="st"><b>HNFSM decoder</b><span>그룹마다 가장 이른 실행가능 <code>T_g</code>, 자원 first-fit</span></div>
+ <div class="st"><b>HNFSM decoder</b><span>자원 first-fit이 성공한 첫 <code>T_g</code>(완전한 earliest 보장 아님)</span></div>
  <div class="st"><b>(makespan, OIDT)</b><span>알고리즘에 fitness로 반환</span></div>
 </div>
 <div class="loop">↺ NSGA-II · SPEA2 · GDE3 · OMOPSO · SMPSO가 이 평가를 반복하며 Pareto front를 만든다</div>
@@ -307,7 +307,7 @@ CT[g,p,s] = ST[g,p,s] + PT[g,p,s]</div>
 </div></section>
 
 <section class="band alt" id="retiming"><div class="wrap">
-<h2>Retiming: decoder가 놓친 "일부러 늦추기"를 한 그룹에 대해 정확히 푼다</h2>
+<h2>Retiming: 한 그룹의 실행가능 시각을 Event-Point로 탐색한다</h2>
 <div class="two">
 <div>
 <h3>어디에 들어가나</h3>
@@ -340,14 +340,14 @@ CT[g,p,s] = ST[g,p,s] + PT[g,p,s]</div>
 
 <div class="two" style="margin-top:24px">
 <div class="box">
-<h3>왜 makespan은 안 줄고 OIDT만 줄까</h3>
-<p class="small">decoder는 각 그룹을 그때까지 놓인 그룹만 보고 가장 이른 <code>T_g</code>에 둔다. 다른 그룹을 모두 고정하면 장애물이 늘기만 하므로 현재 위치가 이미 가장 이르다. 그래서 개선 이동은 <b>늦추기뿐</b>이다(저장된 이동 825건 모두 Δ &gt; 0).</p>
-<p class="small">늦추면 어떤 완료시각도 줄지 않는다. makespan은 <b>regular</b> 목적이라 개선될 수 없고(P1 front 해 95개 중 makespan 변화 0), OIDT는 오븐을 늦게 켜면 줄 수 있는 <b>non-regular</b> 목적이라 이득이 여기서만 난다.</p>
+<h3>regularity와 first-fit의 한계를 구분한다</h3>
+<p class="small">Makespan은 <b>regular</b>다. 한 그룹을 늦추면 완료시각이 줄지 않아 makespan을 줄일 수 없고, 비악화 수락 조건하에서는 유지된다. OIDT는 첫 오븐 작업을 늦추어 줄일 수 있는 <b>non-regular</b> 목적이다.</p>
+<p class="small">그러나 first-fit decoder는 모든 자원 배정 조합을 확인하지 않아 earliest-feasible 시작을 보장하지 않는다. 실제 BK50 seed6 50세대에 <b>Δ=-5, (1088,1630)→(1088,1625)</b>, 합성 입력에는 <b>makespan 9→8</b> 반례가 있다. 현재 P1 최종 해 185개의 makespan 유지 관찰과 모순되지 않는다.</p>
 </div>
 <div class="box">
-<h3>decoder로는 이 스케줄을 만들 수 없다</h3>
-<p class="small">늦춘 그룹의 원래 자리는 나머지를 모두 둔 상태에서도 비어 있다. 그러니 어떤 순서를 넣어도 decoder는 그 그룹을 원래 자리나 더 이르게 둔다.</p>
-<p class="small">확인: 이동이 있던 front 스케줄 237개를 새 시작시각 순서로 다시 decode했더니 같은 결과 0개, 같거나 좋은 결과 0개. earliest-start decoder가 non-regular 목적에서 놓치는 영역을 측정하고 보정한 것이 우리 기여다. 단, front 수준의 증명은 아직 아니다(소형 반례 필요).</p>
+<h3>표현 범위: 실험의 범위와 합성 증명</h3>
+<p class="small">기존 237개 이동 해의 새 시작시각 정렬 순서 한 가지를 재decode했을 때 같은 목적값/비악화 결과는 0개였다. 모든 permutation의 도달 불가능성은 이 실험으로 증명하지 않는다.</p>
+<p class="small">별도 합성 2그룹은 두 permutation 모두 (8,0)을 생성하지 못하지만 Retiming은 Checker-valid (8,0)을 만든다. T2≥0, 그룹 span8로 makespan≥8이고 합집합 OIDT≥0이므로 소형 입력의 Pareto 최적점이다. BK 인스턴스의 전역 증명은 아니다. <a href="../results/stage3-counterexamples/summary.json">재현 근거</a> · <a href="../results/stage3-counterexamples/first-fit-counterexample.png">전후 스케줄 그림</a></p>
 </div>
 </div>
 <p class="small mute" style="margin-top:14px">부분문제 정확성: 266개 스케줄의 17,712개 그룹·정책 부분문제를 1,860만 개 정수 시각 전수탐색과 대조해 불일치 0건. NSGA-II 300세대 front(BK15 31개, BK50 73개)도 전수탐색과 일치.</p>
@@ -360,30 +360,33 @@ CT[g,p,s] = ST[g,p,s] + PT[g,p,s]</div>
 <div>
 <h3>seed별 HV, 같은 평가 횟수</h3>
 <div class="legend"><span><i style="background:var(--grey)"></i>B0</span><span><i style="background:var(--blue)"></i>P1</span></div>
-<p class="small" style="margin:8px 0 0"><b>BK15</b> 9/10 승, p = 0.006</p>
+<p class="small" style="margin:8px 0 0"><b>BK15</b> 9/1/0 승/패/동률, Holm p = 0.01172</p>
 <div class="dumb" id="d15"></div>
-<p class="small" style="margin:12px 0 0"><b>BK50</b> 8/10 승, p = 0.375. seed 3·5에서 크게 짐</p>
+<p class="small" style="margin:12px 0 0"><b>BK50</b> 8/2/0 승/패/동률, Holm p = 0.75. seed 3·5에서 최종 HV 낮음</p>
 <div class="dumb" id="d50"></div>
 <div class="dax" id="dax"></div>
 </div>
 <div class="scroll">
 <table>
-<thead><tr><th></th><th>조건</th><th class="n">평가 수</th><th class="n">HV</th><th class="n">p (승)</th><th class="n">최소 OIDT</th></tr></thead>
+<thead><tr><th></th><th>조건</th><th class="n">평가 수</th><th class="n">HV</th><th class="n">Holm p (승/패/동률)</th><th class="n">최소 OIDT</th></tr></thead>
 <tbody>
 <tr><td>BK15</td><td>B0</td><td class="n">15,000</td><td class="n">0.766</td><td class="n"></td><td class="n">92.5</td></tr>
-<tr><td></td><td>P1 같은 평가</td><td class="n">15,000</td><td class="n"><b>0.938</b></td><td class="n">0.006 (9)</td><td class="n">73.6</td></tr>
-<tr><td></td><td>P1 같은 시간</td><td class="n">6,140</td><td class="n"><b>0.919</b></td><td class="n">0.006 (9)</td><td class="n">75.0</td></tr>
+<tr><td></td><td>P1 같은 평가</td><td class="n">15,000</td><td class="n"><b>0.938</b></td><td class="n">0.01172 (9/1/0)</td><td class="n">73.6</td></tr>
+<tr><td></td><td>P1 같은 시간</td><td class="n">6,140</td><td class="n"><b>0.919</b></td><td class="n">0.01172 (9/1/0)</td><td class="n">75.0</td></tr>
 <tr><td>BK50</td><td>B0</td><td class="n">15,000</td><td class="n">0.818</td><td class="n"></td><td class="n">1331</td></tr>
-<tr><td></td><td>P1 같은 평가</td><td class="n">15,000</td><td class="n">0.859</td><td class="n">0.375 (8)</td><td class="n">1232</td></tr>
-<tr><td></td><td>P1 같은 시간</td><td class="n">11,660</td><td class="n">0.831</td><td class="n">0.695 (7)</td><td class="n">1268</td></tr>
+<tr><td></td><td>P1 같은 평가</td><td class="n">15,000</td><td class="n">0.859</td><td class="n">0.75 (8/2/0)</td><td class="n">1232</td></tr>
+<tr><td></td><td>P1 같은 시간</td><td class="n">11,660</td><td class="n">0.831</td><td class="n">0.75 (7/3/0)</td><td class="n">1268</td></tr>
 </tbody></table>
-<p class="small mute">보정 전 p. 최소 makespan은 어느 비교에서도 차이 없음(regular 목적이므로 예상대로).</p>
+<p class="small mute">HV는 인스턴스별 eval/time 두 비교의 Holm p. 보조 최소 OIDT·makespan은 raw p와 좋은 방향 승/패/동률로 보고한다. 최종 해의 Retiming 전후 makespan 유지와 B0/P1 탐색 결과 비교를 구분한다.</p>
 <h3>해 하나당 OIDT 감소 (P1 최종 front)</h3>
 <div class="bars">
  <div class="br"><span>BK15</span><div class="b" style="width:43.6%;background:var(--blue)"></div><span class="v">43.6%</span></div>
  <div class="br"><span>BK50</span><div class="b" style="width:2.6%;background:var(--blue)"></div><span class="v">2.6%</span></div>
 </div>
-<p class="small">중앙값 BK15 69분, BK50 36분. 그룹이 62개인 BK50에서 한 그룹 이동의 몫은 작다. BK50에서 유의성이 약한 것과 같은 방향의 설명이다. BK50 효과 크기 d_z = 0.28, 검정력 80%에는 seed 약 100개가 필요하다.</p>
+<p class="small">중앙값 BK15 69분, BK50 36분. 2.6%는 해별 OIDT 감소 비율의 중앙값이며 1/62그룹 이동(1.61%)과 다르다. 그룹·오븐 구획 집중과 seed 편차는 관찰되나 비유의성의 인과는 확정하지 않는다. BK50 d_z=0.28, t 95% CI [-0.064,0.145]. Seed5의 100–200세대 OIDT=1516 유지 중에도 HV 0.651912→0.742991, 최소 makespan 986→976으로 개선되었다.</p>
+<p class="small">G3 공정 쌍 순서 역전: BK50 동일 평가 <b>57/64</b>, 동일시간 <b>55/63</b>. G6 P0는 B0 최종 front 사후 적용으로 HV 0.766→0.836(BK15), 0.818→0.834(BK50); 평균 추가 비용은 BK15 0.055초·BK50 0.527초이며 <a href="../results/stage3-granular/g6_p0_vs_p1_runs.csv">seed별 비용</a>을 별도 기록한다(과거 B0 시간+현재 비용 추정, 정확한 matched-time 아님).</p>
+<p class="small">G8 기존 5종 PF* 축을 유지한다. P1-evals의 확장 PF* 기여는 BK15 독점 3·공동 1, BK50 독점 8이다. 평균 RHA 순위·pooled 기여는 seed별 통계적 우위나 전체 지배를 뜻하지 않는다. P1-time은 기존 5종과 같은 평가 수 비교가 아니다.</p>
+<p class="small">B2 NONE→Manual 전후에는 데이터와 audit 모드가 함께 바뀌었다. 단일 요인 인과 실험으로 해석하지 않으며 공식 Manual 결과를 유지한다.</p>
 <h3>Ablation (BK15)</h3>
 <ul class="c small">
 <li>경계 그룹만 vs 전체 그룹: 10 seed 모두 <b>결과 동일</b>, 경계 그룹이 6% 빠르다.</li>
@@ -397,7 +400,7 @@ CT[g,p,s] = ST[g,p,s] + PT[g,p,s]</div>
 <div><div class="fig s"><svg id="f50" role="img" aria-label="BK50 B0와 P1 합친 front"></svg></div></div>
 </div>
 <div class="legend"><span><i style="background:var(--grey)"></i>B0</span><span><i style="background:var(--blue)"></i>P1 같은 평가 횟수</span><span><i style="background:var(--ink)"></i>논문 PF*</span></div>
-<p class="small mute">BK50 P1 최소 makespan 947은 Retiming이 makespan을 줄일 수 없으므로 탐색 경로가 달라진 결과다. P1의 BK50 최소 OIDT 924는 B0 1155, 논문 E2 1243보다 낮다.</p>
+<p class="small mute">이 최종 해 표본에서는 Retiming 전후 makespan이 같아 BK50 P1 최소 makespan 947은 탐색 경로 차이로 얻었다. 일반적인 개선 불가능 정리는 아니다. P1의 BK50 최소 OIDT 924는 B0 1155, 논문 E2 1243보다 낮다.</p>
 </div></section>
 
 <section class="band alt" id="next"><div class="wrap">
@@ -406,20 +409,20 @@ CT[g,p,s] = ST[g,p,s] + PT[g,p,s]</div>
 <div>
 <h3>세부 분석 G1–G8 (슬라이드 6)</h3>
 <ul class="check" style="padding:0">
-<li class="done"><b>G1 원리</b> 왜 늦추기뿐이고 makespan을 못 바꾸는가</li>
+<li class="done"><b>G1 원리</b> regularity와 first-fit 한계, 실제 앞당기기·합성 makespan 반례</li>
 <li class="done"><b>G2 표현 범위</b> Retiming 스케줄을 decoder가 만들 수 있는가</li>
-<li><b>G3 이동</b> Δ 분포, 어떤 그룹·구획이 옮겨지나, 자원 순서 변경 여부 (위 예시처럼 BK15는 Group 12가 자주 옮겨진다)</li>
-<li><b>G4 해</b> 해 하나당 OIDT 감소량·감소율 그림 (수치는 있음)</li>
-<li><b>G5 front</b> 이득이 front의 어디서 나나, 같은 makespan에서 OIDT 비교</li>
-<li><b>G6 탐색</b> P0(B0 최종 front에 사후 Retiming) vs P1: 탐색 안에 넣은 효과와 후처리 효과 분리, 세대별 HV</li>
-<li><b>G7 인스턴스</b> BK50 seed 3·5에서 진 이유, 효과 크기와 신뢰구간</li>
-<li><b>G8 비교</b> P1 front를 5종 PF*·RHA 기준에 놓기</li>
+<li class="done"><b>G3 이동</b> Δ 분포, 어떤 그룹·구획이 옮겨지나, 자원 순서 변경 여부 (위 예시처럼 BK15는 Group 12가 자주 옮겨진다)</li>
+<li class="done"><b>G4 해</b> 해 하나당 OIDT 감소량·감소율 그림 (수치는 있음)</li>
+<li class="done"><b>G5 front</b> 이득이 front의 어디서 나나, 같은 makespan에서 OIDT 비교</li>
+<li class="done"><b>G6 탐색</b> P0(B0 최종 front에 사후 Retiming) vs P1: 탐색 안에 넣은 효과와 후처리 효과 분리, 세대별 HV</li>
+<li class="done"><b>G7 인스턴스</b> BK50 seed 3·5 관측 경로와 해석 한계, 효과 크기와 신뢰구간</li>
+<li class="done"><b>G8 비교</b> P1 front를 5종 PF*·RHA 기준에 놓기</li>
 </ul>
 <h3>CP-SAT (시간이 남으면, 순서대로)</h3>
 <ol class="c small" style="padding-left:1.2em">
 <li>BK50 makespan polish: P1 해를 hint로</li>
 <li>합집합 OIDT 목적식 구현, checker와 대조</li>
-<li>소형 반례: 모든 permutation의 decode front vs CP-SAT exact front</li>
+<li>소형 반례는 두 permutation + 하한 증명으로 완료(CP-SAT 불필요)</li>
 <li>BK15 exact front (ε-constraint)</li>
 </ol>
 <p class="small mute">k-group LNS 같은 확장은 구현하지 않고 한계·향후 과제로만 다룬다.</p>
@@ -434,13 +437,13 @@ CT[g,p,s] = ST[g,p,s] + PT[g,p,s]</div>
 <li><time>12/12</time><span>(선택) CP-SAT 반영, 전체 검토</span></li>
 <li><time>12/13–14</time><span>수정, 발표 준비</span></li>
 </ul>
-<h3>팀 확인이 필요한 것</h3>
+<h3>팀 확인 완료 및 최종 보고 기준</h3>
 <ul class="c small">
-<li>주장 방식: BK15를 주 근거로, BK50은 "방향 같음 + 원인 분석"으로</li>
-<li>B0 vs P1 다중비교 보정 범위 (현재는 보정 전 p를 보고)</li>
-<li>같은 실행시간의 정의 (같은 seed B0 전체 시간을 P1 예산으로)</li>
-<li>Table 5에 없는 4종 설정과 SMPSO BK15 infeasible 0.2%를 그대로 보고할지</li>
-<li>재현 A 보고 방식: GMM 인스턴스별 병기, 주 결론을 R2 통계 검정에 둘지</li>
+<li>주장 방식: BK15 주 근거, BK50 방향·CI·관측 한계(인과 단정 금지)</li>
+<li>B0 vs P1: 인스턴스별 HV eval/time 두 비교 Holm; 보조 지표 raw p와 승/패/동률</li>
+<li>같은 실행시간: 같은 seed B0 run() 전체 시간을 P1 예산으로, 4프로세스 병렬</li>
+<li>Table 5 미기재 설정은 jMetalPy 기본값 명시, SMPSO BK15 infeasible 0.2% 발생률 병기</li>
+<li>재현 A: GMM 인스턴스별 병기, 주 결론 R2 통계 검정(비짝지은 rank-sum 유지)</li>
 <li>보고서용 모델링 가정 문안 확정 (B5)</li>
 </ul>
 </div>
@@ -448,7 +451,7 @@ CT[g,p,s] = ST[g,p,s] + PT[g,p,s]</div>
 </div></section>
 
 <footer class="band"><div class="wrap">
-근거: <code>docs/PROGRESS.md</code> (3, 5, 9, 12, 16–21절), <code>docs/TODO.md</code>, <code>docs/report-plan.md</code>, <code>docs/paper-conformance.md</code>, <code>docs/proposal/proposal-idea-01-event-point-retiming.md</code>, <code>results/stage3-b0-p1/</code>, <code>results/stage2-reproduction-a/</code>. BK50 수치는 B2 보정 후(12/7 재실행) 값. 논문 PF*는 그림 판독값. 2026-12-08 기준.
+근거: <code>docs/PROGRESS.md</code> (3, 5, 9, 12, 16–23절), <code>docs/TODO.md</code>, <code>docs/report-plan.md</code>, <code>docs/paper-conformance.md</code>, <code>docs/proposal/proposal-idea-01-event-point-retiming.md</code>, <code>results/stage3-b0-p1/</code>, <code>results/stage2-reproduction-a/</code>. BK50 수치는 B2 보정 후(12/7 재실행) 값. 논문 PF*는 그림 판독값. 2026-12-08 기준.
 </div></footer>
 
 <script>

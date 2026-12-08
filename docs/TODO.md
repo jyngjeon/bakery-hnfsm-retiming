@@ -89,7 +89,7 @@
   - 동일 실행시간 기준: B0 1회 실행 시간을 측정해 P1에 같은 wall time을 준다. 평가 1회 시간이 B0(HNFSM, 상세 스케줄 없음) 대비 BK15 약 6.1배(2.22→13.53ms), BK50 약 1.9배(30.46→57.72ms)여서(retiming.md 6절) P1의 평가 횟수가 줄어든다.
 - [x] B0 vs P1: 같은 평가 횟수(15,000)와 같은 실행 시간 두 기준, seed 10개, Wilcoxon (2026-12-06, `results/stage3-b0-p1/`, PROGRESS.md 16절)
 - [x] 통합 후 B0·P1의 통계적 성능을 검증한다. Retiming 자체의 시간 감소를 Pareto front·HV 향상으로 해석하지 않는다. (2026-12-06, 보정 전 p와 승/패. 다중비교 보정 범위는 아래 팀 확인)
-- [x] **팀 확인 (2026-12-08 확정)**: B0 vs P1 다중비교 보정 범위 — **인스턴스별 주 지표 HV 2비교(같은 평가 횟수·같은 실행시간)에만 Holm을 적용**하고, 최소 OIDT·최소 makespan은 보조 지표로 보정 전 p값과 승/패 seed 수를 함께 보고한다.
+- [x] **팀 확인 (2026-12-08 확정)**: B0 vs P1 다중비교 보정 범위 — **인스턴스별 주 지표 HV 2비교(같은 평가 횟수·같은 실행시간)에만 Holm을 적용**하고, 최소 OIDT·최소 makespan은 보조 지표로 보정 전 p값과 좋은 방향 승/패/동률 seed 수를 함께 보고한다.
 - [x] **팀 확인 (2026-12-08 확정)**: 같은 실행시간 기준 — **같은 seed B0의 `run()` 전체 시간을 P1 예산으로 주는 현재 방식(4 프로세스 동시 실행)을 그대로 보고**한다.
 - [x] Ablation(BK15): 자원 순서 변경 허용/고정, 경계 그룹만/전체 그룹 (2026-12-06, 평가 15,000회 기준. 경계/전체 결과 동일, 순서 고정 시 이득 소멸. PROGRESS.md 16절)
 - [x] `notebooks/stage3-b0-p1.ipynb`: `results/stage3-b0-p1/`을 읽어 front 비교 그림, HV box plot, 세대별 수렴(trace)을 그린다. (2026-12-06)
@@ -127,19 +127,21 @@
 - [x] G4 해: 해 하나당 OIDT 감소량·감소율 (`figures/g4-solution-gains.png`)
 - [x] G5 front: 이득이 나는 front 위치, 같은 makespan에서 OIDT 비교 (`figures/g5-front-location-and-matched-oidt.png`)
 - [x] G6 탐색: P0(B0 최종 front에 사후 Retiming) vs P1, 세대별 HV 수렴 (`figures/g6-p0-vs-p1-convergence.png`)
-- [x] G7 인스턴스: BK50 seed 3·5 원인, 효과 크기와 신뢰구간 (`figures/g7-bk50-seed35-and-effects.png`)
+- [x] G7 인스턴스: BK50 seed 3·5 관측 경로, 효과 크기와 신뢰구간(n80 제외) (`figures/g7-bk50-seed35-and-effects.png`)
 - [x] G8 비교: P1 front를 5종 PF*·RHA 기준에 놓기 (`figures/g8-p1-vs-five-algorithms.png`)
 
 CP-SAT (시간이 남을 때, 순서대로)
 - [ ] BK50 makespan polish: P1 해 hint, 시간 제한. bound·gap은 보고하지 않는다
 - [ ] OIDT 목적식(합집합 정의, 그룹별 elementary segment BoolVar). decoder `oidt_union`·checker와 대조
-- [ ] 소형 반례: 모든 permutation decode front vs CP-SAT exact front
+- [x] 소형 반례: 두 permutation decode + Checker-valid (8,0) 및 하한 최적성 증명 (`stage3-counterexamples`, CP-SAT 불필요)
 - [ ] BK15 exact front(ε-constraint), 5종 PF*·B0·P1과 비교
 
 - [x] ~~k-group LNS~~ (2026-12-08: 구현하지 않고 보고서 논의로만 다룸)
-- [x] **팀 확인 (2026-12-08 확정)**: 보고서 주장 방식 — **BK15를 주 근거로 두고, BK50은 "방향은 같지만(8/10승) 62그룹 중 1그룹 이동(2.6%) 한계 때문에 유의하지 않음 + seed 3·5 원인 분석"**으로 보고한다.
+- [x] **팀 확인 (2026-12-08 확정)**: 보고서 주장 방식 — **BK15를 주 근거로 두고, BK50은 "방향은 같지만(8/10승) 같은 평가 OIDT 감소율 중앙값 2.6%, 한 그룹 범위·seed 편차를 한계로논의(인과 단정 금지) + seed 3·5 관측 분석"**으로 보고한다.
 
 **6. 결과 분석·보고서**
 - [ ] 최종 보고서는 슬라이드다. 구성안은 `docs/report-plan.md` 3절
 - [ ] 슬라이드 1–5(배경, 문제, 재현, 개선 아이디어, Retiming 결과) 초안
 - [ ] 슬라이드 6–8(세부 분석, 선택 CP-SAT, 결론·한계)
+
+- [x] 최종 분석 통합: 기존 Stage 3 G3–G8 구조 유지, G1/G2 반례·주장 범위, G3 공정 순서 57/64·55/63, notebook budget 분리, 공식 HV Holm·보조 지표 승/패/동률, G6 P0 비용, G7 OIDT plateau 해석, G8 독점/공동 기여 및 B2 한계 반영(2026-12-08). 기존 MOEA·원본 데이터·핵심 알고리즘 변경 없음.
