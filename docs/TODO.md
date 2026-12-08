@@ -1,4 +1,4 @@
-# TODO (2026-12-07 기준)
+# TODO (2026-12-08 기준)
 
 ## (A) 팀 결정 필요 (2026-11-26 전 항목 결정)
 
@@ -52,6 +52,7 @@
 - [x] **B4.** 원본 노트북 cell 14의 "논문 BK15 PF* 최소 makespan 약 471분" 표현. 노트북을 삭제해 해소. 보고서에는 출처를 CP-SAT 결과와 Fig. 7a 판독으로 적는다.
 - [ ] **B5.** (2026-12-07: 보고서 작성 때 처리) 모델링 가정(PROGRESS.md 5절)을 보고서용 문서로 확정한다. 대상은 OIDT 정의, batch, tie-break, co-baking, infeasible 처리다.
   - 2026-11-26: 내용은 팀 결정으로 확정했다(PROGRESS.md 5절, `decisions-A.md`). 보고서 문안 작성이 남았다.
+  - **2026-12-08 확정**: `PROGRESS.md` 5절 및 `docs/project-overview.html` 구현 결정 표 내용 그대로 슬라이드 2에 확정 반영한다.
 
 ## (C) 남은 작업 (2026-11-27 계획 변경)
 
@@ -88,8 +89,8 @@
   - 동일 실행시간 기준: B0 1회 실행 시간을 측정해 P1에 같은 wall time을 준다. 평가 1회 시간이 B0(HNFSM, 상세 스케줄 없음) 대비 BK15 약 6.1배(2.22→13.53ms), BK50 약 1.9배(30.46→57.72ms)여서(retiming.md 6절) P1의 평가 횟수가 줄어든다.
 - [x] B0 vs P1: 같은 평가 횟수(15,000)와 같은 실행 시간 두 기준, seed 10개, Wilcoxon (2026-12-06, `results/stage3-b0-p1/`, PROGRESS.md 16절)
 - [x] 통합 후 B0·P1의 통계적 성능을 검증한다. Retiming 자체의 시간 감소를 Pareto front·HV 향상으로 해석하지 않는다. (2026-12-06, 보정 전 p와 승/패. 다중비교 보정 범위는 아래 팀 확인)
-- [ ] **팀 확인**: B0 vs P1 다중비교 보정 범위. 인스턴스별 주 비교 2개(같은 평가 횟수·같은 실행시간)에 Holm을 적용하면 BK50 같은 평가 횟수 HV가 p = 0.074로 5% 유의가 아니다. 지표(HV·최소 OIDT·최소 makespan)까지 묶을지도 정한다.
-- [ ] **팀 확인**: 같은 실행시간 기준 = 같은 seed B0의 `run()` 전체 시간을 P1 예산으로 준다(4 프로세스 동시 실행). 이 정의로 보고해도 되는지 확인한다.
+- [x] **팀 확인 (2026-12-08 확정)**: B0 vs P1 다중비교 보정 범위 — **인스턴스별 주 지표 HV 2비교(같은 평가 횟수·같은 실행시간)에만 Holm을 적용**하고, 최소 OIDT·최소 makespan은 보조 지표로 보정 전 p값과 승/패 seed 수를 함께 보고한다.
+- [x] **팀 확인 (2026-12-08 확정)**: 같은 실행시간 기준 — **같은 seed B0의 `run()` 전체 시간을 P1 예산으로 주는 현재 방식(4 프로세스 동시 실행)을 그대로 보고**한다.
 - [x] Ablation(BK15): 자원 순서 변경 허용/고정, 경계 그룹만/전체 그룹 (2026-12-06, 평가 15,000회 기준. 경계/전체 결과 동일, 순서 고정 시 이득 소멸. PROGRESS.md 16절)
 - [x] `notebooks/stage3-b0-p1.ipynb`: `results/stage3-b0-p1/`을 읽어 front 비교 그림, HV box plot, 세대별 수렴(trace)을 그린다. (2026-12-06)
 
@@ -99,12 +100,12 @@
 - [x] GDE3를 연결한다(CR=1, F=0.4). (2026-12-07)
 - [x] SMPSO를 연결한다(Table 5 계수). (2026-12-07, jMetalPy 기본 계수를 Table 5 값으로 덮어씀)
 - [x] 4종 R1·R2: `experiments/stage2-nsga2.py`와 같은 seed·snapshot·출력 형식 (2026-12-07, `results/stage2-algorithms/`, front 전부 checker 통과)
-- [ ] **팀 확인**: Table 5에 없는 설정(PSO leaders archive 50, OMOPSO epsilon 0.0075, GDE3 K 0.5)과 SMPSO BK15 infeasible 0.2%(seed 최대 1.7%)를 A2 기준에서 문제없다고 볼지 (PROGRESS.md 5절 11번, 17절)
+- [x] **팀 확인 (2026-12-08 확정)**: Table 5에 없는 설정(PSO leaders archive 50, OMOPSO epsilon 0.0075, GDE3 K 0.5)은 jMetalPy 1.9.0 기본값으로 명시하고, SMPSO BK15 infeasible 0.2%(seed 최대 1.7%)는 A2 기준 그대로 두고 발생률 표로 함께 보고한다.
 - [x] 5종 합집합으로 PF*를 다시 만들고 PDS·MSF·DPF·RHA를 재계산한다. (2026-12-07, R1 = seed 1(논문 방식), R2 = 10 seeds. `experiments/stage2-reproduction-a.py`, PROGRESS.md 18절)
 - [x] PCA + GMM cluster (2026-12-07, 논문 방식(인스턴스 합침)과 인스턴스별 민감도)
 - [x] 통계 검정: Kruskal–Wallis, Wilcoxon, Holm (2026-12-07, R2, 쌍별 Wilcoxon rank-sum + Holm 10쌍)
 - [x] 논문과 경향을 비교한다(E1≠E2, front 모양, BK50 알고리즘 순위). (2026-12-07, `notebooks/stage2-reproduction-a.ipynb`, PROGRESS.md 18절)
-- [ ] **팀 확인**: 재현 실험 A 보고 방식. (1) GMM은 인스턴스를 합치면 R1에서 퇴화(A 1점)하므로 인스턴스별 결과를 함께 실을지, (2) 주 결론을 R2 통계 검정에 둘지, (3) 쌍별 검정을 unpaired rank-sum으로 한 것
+- [x] **팀 확인 (2026-12-08 확정)**: 재현 실험 A 보고 방식 — 주 결론은 **R2(10 seeds 통계 검정)**에 두고, 1회 실행(R1)은 순위 역전 사례로 비교 제시하며, **GMM은 논문 방식(인스턴스 합침)과 인스턴스별 결과를 나란히 싣는다.** (쌍별 검정은 unpaired rank-sum 유지)
 
 **추가 실험**
 - [ ] 가정 민감도: batch, oven 선택 규칙, OIDT 정의
@@ -136,7 +137,7 @@ CP-SAT (시간이 남을 때, 순서대로)
 - [ ] BK15 exact front(ε-constraint), 5종 PF*·B0·P1과 비교
 
 - [x] ~~k-group LNS~~ (2026-12-08: 구현하지 않고 보고서 논의로만 다룸)
-- [ ] **팀 확인**: 보고서 주장 방식(BK15 주 근거, BK50은 방향 + 원인 분석)
+- [x] **팀 확인 (2026-12-08 확정)**: 보고서 주장 방식 — **BK15를 주 근거로 두고, BK50은 "방향은 같지만(8/10승) 62그룹 중 1그룹 이동(2.6%) 한계 때문에 유의하지 않음 + seed 3·5 원인 분석"**으로 보고한다.
 
 **6. 결과 분석·보고서**
 - [ ] 최종 보고서는 슬라이드다. 구성안은 `docs/report-plan.md` 3절
