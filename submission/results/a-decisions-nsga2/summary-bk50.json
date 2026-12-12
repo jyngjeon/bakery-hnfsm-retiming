@@ -1,0 +1,676 @@
+{
+  "instance": "BK50",
+  "config": {
+    "algorithm": "NSGA-II",
+    "population_size": 50,
+    "offspring_population_size": 50,
+    "sbx_probability": 1.0,
+    "sbx_distribution_index": 20,
+    "mutation_probability": "1/NG",
+    "mutation_distribution_index": 20,
+    "selection": "binary tournament (jMetalPy default)",
+    "generations": 300,
+    "max_evaluations": 15000,
+    "infeasible": "(1e9, 1e9) penalty",
+    "BK15": {
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "variants": [
+        "base",
+        "A1-oidt-m2",
+        "A3-used-first",
+        "A3-min-idle",
+        "A4-same-start",
+        "A4-same-start-end",
+        "A5-no-batch",
+        "A3uf+A4sse",
+        "A3uf+A5nb",
+        "A3uf+A4sse+A5nb"
+      ]
+    },
+    "BK50": {
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "variants": [
+        "base",
+        "A1-oidt-m2",
+        "A3-used-first",
+        "A3-min-idle",
+        "A4-same-start-end",
+        "A5-no-batch",
+        "A5-g18-once"
+      ]
+    },
+    "processes": 8
+  },
+  "paper_pf_star": {
+    "E2_oidt": 1243,
+    "E1_makespan": "940-960 (figure reading)"
+  },
+  "variants": [
+    {
+      "variant": "base",
+      "options": {
+        "oidt": "union",
+        "oven_rule": "first_fit",
+        "cobake": "any",
+        "batch": "expanded"
+      },
+      "objective_oidt": "oidt_union",
+      "pooled_front": [
+        [
+          979,
+          2379
+        ],
+        [
+          980,
+          2247
+        ],
+        [
+          987,
+          1626
+        ],
+        [
+          988,
+          1484
+        ],
+        [
+          990,
+          1382
+        ],
+        [
+          992,
+          1288
+        ],
+        [
+          996,
+          1186
+        ],
+        [
+          1043,
+          1155
+        ]
+      ],
+      "min_makespan": 979,
+      "min_oidt": 1155,
+      "per_seed_min_makespan": [
+        1018,
+        979,
+        987
+      ],
+      "per_seed_min_oidt": [
+        1594,
+        1310,
+        1155
+      ],
+      "infeasible_rate": 0.0,
+      "mean_elapsed_s": 315.2,
+      "all_front_checker_valid": true
+    },
+    {
+      "variant": "A1-oidt-m2",
+      "options": {
+        "oidt": "m2",
+        "oven_rule": "first_fit",
+        "cobake": "any",
+        "batch": "expanded"
+      },
+      "objective_oidt": "oidt_m2",
+      "pooled_front": [
+        [
+          973,
+          1312
+        ],
+        [
+          974,
+          795
+        ],
+        [
+          988,
+          688
+        ],
+        [
+          997,
+          649
+        ],
+        [
+          999,
+          538
+        ],
+        [
+          1018,
+          505
+        ],
+        [
+          1028,
+          465
+        ],
+        [
+          1038,
+          336
+        ],
+        [
+          1053,
+          331
+        ],
+        [
+          1062,
+          327
+        ],
+        [
+          1083,
+          323
+        ],
+        [
+          1085,
+          251
+        ]
+      ],
+      "min_makespan": 973,
+      "min_oidt": 251,
+      "per_seed_min_makespan": [
+        988,
+        996,
+        973
+      ],
+      "per_seed_min_oidt": [
+        330,
+        251,
+        323
+      ],
+      "infeasible_rate": 0.0,
+      "mean_elapsed_s": 324.2,
+      "all_front_checker_valid": true
+    },
+    {
+      "variant": "A3-used-first",
+      "options": {
+        "oidt": "union",
+        "oven_rule": "used_first",
+        "cobake": "any",
+        "batch": "expanded"
+      },
+      "objective_oidt": "oidt_union",
+      "pooled_front": [
+        [
+          929,
+          1683
+        ],
+        [
+          930,
+          1640
+        ],
+        [
+          940,
+          1625
+        ],
+        [
+          945,
+          1605
+        ],
+        [
+          946,
+          1492
+        ],
+        [
+          950,
+          1387
+        ],
+        [
+          987,
+          1319
+        ],
+        [
+          995,
+          1266
+        ],
+        [
+          999,
+          1214
+        ]
+      ],
+      "min_makespan": 929,
+      "min_oidt": 1214,
+      "per_seed_min_makespan": [
+        1008,
+        929,
+        956
+      ],
+      "per_seed_min_oidt": [
+        1351,
+        1214,
+        1323
+      ],
+      "infeasible_rate": 0.0,
+      "mean_elapsed_s": 336.6,
+      "all_front_checker_valid": true
+    },
+    {
+      "variant": "A3-min-idle",
+      "options": {
+        "oidt": "union",
+        "oven_rule": "min_idle",
+        "cobake": "any",
+        "batch": "expanded"
+      },
+      "objective_oidt": "oidt_union",
+      "pooled_front": [
+        [
+          955,
+          1586
+        ],
+        [
+          976,
+          1583
+        ],
+        [
+          981,
+          1521
+        ],
+        [
+          1007,
+          1519
+        ],
+        [
+          1008,
+          1301
+        ],
+        [
+          1016,
+          1243
+        ],
+        [
+          1041,
+          1235
+        ],
+        [
+          1049,
+          1214
+        ],
+        [
+          1050,
+          1151
+        ]
+      ],
+      "min_makespan": 955,
+      "min_oidt": 1151,
+      "per_seed_min_makespan": [
+        977,
+        971,
+        955
+      ],
+      "per_seed_min_oidt": [
+        1482,
+        1151,
+        1445
+      ],
+      "infeasible_rate": 0.0,
+      "mean_elapsed_s": 352.3,
+      "all_front_checker_valid": true
+    },
+    {
+      "variant": "A4-same-start-end",
+      "options": {
+        "oidt": "union",
+        "oven_rule": "first_fit",
+        "cobake": "same_start_end",
+        "batch": "expanded"
+      },
+      "objective_oidt": "oidt_union",
+      "pooled_front": [
+        [
+          991,
+          2672
+        ],
+        [
+          994,
+          2547
+        ],
+        [
+          999,
+          2466
+        ],
+        [
+          1005,
+          2274
+        ],
+        [
+          1039,
+          2008
+        ],
+        [
+          1049,
+          1954
+        ],
+        [
+          1055,
+          1859
+        ],
+        [
+          1085,
+          1846
+        ]
+      ],
+      "min_makespan": 991,
+      "min_oidt": 1846,
+      "per_seed_min_makespan": [
+        1063,
+        1012,
+        991
+      ],
+      "per_seed_min_oidt": [
+        2399,
+        1846,
+        2146
+      ],
+      "infeasible_rate": 0.0,
+      "mean_elapsed_s": 351.0,
+      "all_front_checker_valid": true
+    },
+    {
+      "variant": "A5-no-batch",
+      "options": {
+        "oidt": "union",
+        "oven_rule": "first_fit",
+        "cobake": "any",
+        "batch": "no_batch"
+      },
+      "objective_oidt": "oidt_union",
+      "pooled_front": [
+        [
+          616,
+          783
+        ],
+        [
+          621,
+          774
+        ],
+        [
+          637,
+          768
+        ],
+        [
+          638,
+          758
+        ],
+        [
+          642,
+          569
+        ],
+        [
+          645,
+          461
+        ],
+        [
+          653,
+          430
+        ],
+        [
+          662,
+          407
+        ],
+        [
+          681,
+          406
+        ],
+        [
+          691,
+          394
+        ],
+        [
+          731,
+          373
+        ]
+      ],
+      "min_makespan": 616,
+      "min_oidt": 373,
+      "per_seed_min_makespan": [
+        649,
+        642,
+        616
+      ],
+      "per_seed_min_oidt": [
+        458,
+        394,
+        373
+      ],
+      "infeasible_rate": 0.0,
+      "mean_elapsed_s": 124.4,
+      "all_front_checker_valid": true
+    },
+    {
+      "variant": "A5-g18-once",
+      "options": {
+        "oidt": "union",
+        "oven_rule": "first_fit",
+        "cobake": "any",
+        "batch": "g18_once"
+      },
+      "objective_oidt": "oidt_union",
+      "pooled_front": [
+        [
+          960,
+          2074
+        ],
+        [
+          968,
+          1833
+        ],
+        [
+          980,
+          1758
+        ],
+        [
+          989,
+          1713
+        ],
+        [
+          991,
+          1670
+        ],
+        [
+          999,
+          1489
+        ],
+        [
+          1026,
+          1424
+        ],
+        [
+          1032,
+          1414
+        ],
+        [
+          1046,
+          1368
+        ],
+        [
+          1087,
+          1352
+        ]
+      ],
+      "min_makespan": 960,
+      "min_oidt": 1352,
+      "per_seed_min_makespan": [
+        980,
+        960,
+        1003
+      ],
+      "per_seed_min_oidt": [
+        1424,
+        1466,
+        1352
+      ],
+      "infeasible_rate": 0.0,
+      "mean_elapsed_s": 226.9,
+      "all_front_checker_valid": true
+    }
+  ],
+  "runs": [
+    {
+      "variant": "base",
+      "seed": 1,
+      "elapsed_s": 308.5,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "base",
+      "seed": 2,
+      "elapsed_s": 334.6,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "base",
+      "seed": 3,
+      "elapsed_s": 302.4,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "A1-oidt-m2",
+      "seed": 1,
+      "elapsed_s": 308.4,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "A1-oidt-m2",
+      "seed": 2,
+      "elapsed_s": 343.7,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "A1-oidt-m2",
+      "seed": 3,
+      "elapsed_s": 320.4,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "A3-used-first",
+      "seed": 1,
+      "elapsed_s": 335.6,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "A3-used-first",
+      "seed": 2,
+      "elapsed_s": 334.6,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "A3-used-first",
+      "seed": 3,
+      "elapsed_s": 339.7,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "A3-min-idle",
+      "seed": 1,
+      "elapsed_s": 347.0,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "A3-min-idle",
+      "seed": 2,
+      "elapsed_s": 357.1,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "A3-min-idle",
+      "seed": 3,
+      "elapsed_s": 352.8,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "A4-same-start-end",
+      "seed": 1,
+      "elapsed_s": 340.3,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "A4-same-start-end",
+      "seed": 2,
+      "elapsed_s": 362.0,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "A4-same-start-end",
+      "seed": 3,
+      "elapsed_s": 350.6,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "A5-no-batch",
+      "seed": 1,
+      "elapsed_s": 131.7,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "A5-no-batch",
+      "seed": 2,
+      "elapsed_s": 121.9,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "A5-no-batch",
+      "seed": 3,
+      "elapsed_s": 119.6,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "A5-g18-once",
+      "seed": 1,
+      "elapsed_s": 232.5,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "A5-g18-once",
+      "seed": 2,
+      "elapsed_s": 232.4,
+      "evaluations": 15000,
+      "infeasible": 0
+    },
+    {
+      "variant": "A5-g18-once",
+      "seed": 3,
+      "elapsed_s": 215.9,
+      "evaluations": 15000,
+      "infeasible": 0
+    }
+  ],
+  "meta": {
+    "created": "2026-12-07T21:38:30",
+    "python": "3.12.9",
+    "git_rev": "e223b5d"
+  }
+}

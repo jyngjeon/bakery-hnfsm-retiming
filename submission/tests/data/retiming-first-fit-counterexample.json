@@ -1,0 +1,16 @@
+{
+  "description": "First-fit can reject T=0 despite a feasible fixed assignment. No change to the production decoder.",
+  "machines": [
+    {"k": 1, "orig_machine_id": 1, "machine_name": "M1", "machine_category": "Synthetic", "machine_type": "SINGLE"},
+    {"k": 2, "orig_machine_id": 2, "machine_name": "M2", "machine_category": "Synthetic", "machine_type": "SINGLE"},
+    {"k": 3, "orig_machine_id": 3, "machine_name": "Oven", "machine_category": "Synthetic oven", "machine_type": "OVEN"}
+  ],
+  "employees": [{"l": 1, "employee_name": "E1", "start_l": 0, "end_l": 20}],
+  "operations": [
+    {"g": 1, "p": 1, "s": 1, "PT": 4, "WT": 0, "resource_type": "NONE", "eligible_k": [], "eligible_l": [], "orig_pr_group": 1, "batch_no": 1, "product_name": "Blocker", "stage_name": "Rest", "resource_category": "NONE"},
+    {"g": 1, "p": 1, "s": 2, "PT": 2, "WT": 0, "resource_type": "MACHINE", "eligible_k": [1], "eligible_l": [], "orig_pr_group": 1, "batch_no": 1, "product_name": "Blocker", "stage_name": "Block", "resource_category": "Synthetic"},
+    {"g": 2, "p": 1, "s": 1, "PT": 4, "WT": 0, "resource_type": "MACHINE", "eligible_k": [1, 2], "eligible_l": [], "orig_pr_group": 2, "batch_no": 1, "product_name": "Flexible", "stage_name": "Prepare", "resource_category": "Synthetic"},
+    {"g": 2, "p": 1, "s": 2, "PT": 4, "WT": 0, "resource_type": "OVEN", "eligible_k": [3], "eligible_l": [], "orig_pr_group": 2, "batch_no": 1, "product_name": "Flexible", "stage_name": "Bake", "resource_category": "Synthetic oven"},
+    {"g": 2, "p": 2, "s": 1, "PT": 1, "WT": 2, "resource_type": "MACHINE", "eligible_k": [1], "eligible_l": [], "orig_pr_group": 2, "batch_no": 1, "product_name": "Restricted", "stage_name": "Prepare", "resource_category": "Synthetic"}
+  ]
+}

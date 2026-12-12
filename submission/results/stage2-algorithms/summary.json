@@ -1,0 +1,493 @@
+{
+  "config": {
+    "library": "jMetalPy 1.9.0",
+    "algorithms": [
+      "SPEA2",
+      "GDE3",
+      "OMOPSO",
+      "SMPSO"
+    ],
+    "instances": [
+      "BK15",
+      "BK50"
+    ],
+    "data_files": {
+      "BK15": "data/processed/bk15-clean.json",
+      "BK50": "data/processed/bk50-clean.json"
+    },
+    "data_revision": "TODO B2 applied: BK50 Group 31 p=3 Boxing = Manual (2026-12-07)",
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "population_size": 50,
+    "mutation_probability": "1/NG",
+    "distribution_index": 20,
+    "parameters": {
+      "SPEA2": "SBX rate 1, polynomial mutation 1/NG, binary tournament (strength + kNN density)",
+      "GDE3": "CR 1, F 0.4, K 0.5 (jMetalPy default)",
+      "OMOPSO": "C1, C2 ~ U(1.5, 2), W ~ U(0.1, 0.5); uniform + non-uniform mutation 1/NG, perturbation 0.5, non-uniform max_iterations 300; leaders CrowdingDistanceArchive(50); epsilon 0.0075",
+      "SMPSO": "C1, C2 ~ U(1, 2.5), W 0.2 (overrides jMetalPy U(1.5, 2.5), 0.1); polynomial mutation 1/NG; leaders CrowdingDistanceArchive(50)"
+    },
+    "iterations": [
+      50,
+      100,
+      200,
+      300
+    ],
+    "iteration_definition": "generation; evaluations = 50 * iteration (initial population = generation 1)",
+    "max_evaluations": 15000,
+    "front_source": "nondominated feasible solutions of result(): population (SPEA2, GDE3), epsilon archive (OMOPSO), leaders archive (SMPSO)",
+    "decoder": {
+      "oidt": "union",
+      "oven_rule": "first_fit",
+      "cobake": "any",
+      "batch": "expanded"
+    },
+    "oidt_reported": [
+      "union (objective)",
+      "m2 (paper M2 as written)"
+    ],
+    "infeasible": "(1e9, 1e9) penalty",
+    "processes": 8
+  },
+  "instances": {
+    "BK15": {
+      "GDE3": {
+        "infeasible_rate": 0.00026,
+        "evaluations_per_run": [
+          15000
+        ],
+        "all_fronts_checker_valid": true,
+        "pooled_front_300": [
+          [
+            471.0,
+            100.0
+          ],
+          [
+            481.0,
+            94.0
+          ],
+          [
+            482.0,
+            78.0
+          ],
+          [
+            496.0,
+            74.0
+          ],
+          [
+            530.0,
+            67.0
+          ],
+          [
+            574.0,
+            63.0
+          ]
+        ],
+        "elapsed_s_300": {
+          "mean": 25.422000000000004,
+          "std": 1.2522672771151266
+        },
+        "min_makespan_300": {
+          "mean": 471.8,
+          "min": 471
+        },
+        "min_oidt_300": {
+          "mean": 79.3,
+          "min": 63
+        }
+      },
+      "OMOPSO": {
+        "infeasible_rate": 0.0004133333333333333,
+        "evaluations_per_run": [
+          15000
+        ],
+        "all_fronts_checker_valid": true,
+        "pooled_front_300": [
+          [
+            471.0,
+            119.0
+          ],
+          [
+            474.0,
+            111.0
+          ],
+          [
+            475.0,
+            86.0
+          ],
+          [
+            479.0,
+            73.0
+          ],
+          [
+            520.0,
+            56.0
+          ]
+        ],
+        "elapsed_s_300": {
+          "mean": 24.947,
+          "std": 2.1246597113158834
+        },
+        "min_makespan_300": {
+          "mean": 471.4,
+          "min": 471
+        },
+        "min_oidt_300": {
+          "mean": 87.8,
+          "min": 56
+        }
+      },
+      "SMPSO": {
+        "infeasible_rate": 0.00202,
+        "evaluations_per_run": [
+          15000
+        ],
+        "all_fronts_checker_valid": true,
+        "pooled_front_300": [
+          [
+            471.0,
+            119.0
+          ],
+          [
+            475.0,
+            97.0
+          ],
+          [
+            481.0,
+            85.0
+          ],
+          [
+            510.0,
+            84.0
+          ]
+        ],
+        "elapsed_s_300": {
+          "mean": 24.425,
+          "std": 2.857455161502976
+        },
+        "min_makespan_300": {
+          "mean": 472.6,
+          "min": 471
+        },
+        "min_oidt_300": {
+          "mean": 100.9,
+          "min": 84
+        }
+      },
+      "SPEA2": {
+        "infeasible_rate": 0.00024,
+        "evaluations_per_run": [
+          15000
+        ],
+        "all_fronts_checker_valid": true,
+        "pooled_front_300": [
+          [
+            471.0,
+            117.0
+          ],
+          [
+            474.0,
+            109.0
+          ],
+          [
+            475.0,
+            86.0
+          ],
+          [
+            514.0,
+            85.0
+          ],
+          [
+            520.0,
+            56.0
+          ]
+        ],
+        "elapsed_s_300": {
+          "mean": 27.947000000000003,
+          "std": 2.0707435594222883
+        },
+        "min_makespan_300": {
+          "mean": 472.6,
+          "min": 471
+        },
+        "min_oidt_300": {
+          "mean": 92.7,
+          "min": 56
+        }
+      }
+    },
+    "BK50": {
+      "GDE3": {
+        "infeasible_rate": 0.0,
+        "evaluations_per_run": [
+          15000
+        ],
+        "all_fronts_checker_valid": true,
+        "pooled_front_300": [
+          [
+            971.0,
+            2024.0
+          ],
+          [
+            1003.0,
+            1963.0
+          ],
+          [
+            1005.0,
+            1924.0
+          ],
+          [
+            1007.0,
+            1824.0
+          ],
+          [
+            1028.0,
+            1822.0
+          ],
+          [
+            1034.0,
+            1817.0
+          ],
+          [
+            1035.0,
+            1733.0
+          ],
+          [
+            1036.0,
+            1707.0
+          ],
+          [
+            1042.0,
+            1638.0
+          ],
+          [
+            1048.0,
+            1452.0
+          ],
+          [
+            1052.0,
+            1406.0
+          ],
+          [
+            1064.0,
+            1381.0
+          ],
+          [
+            1085.0,
+            1379.0
+          ],
+          [
+            1104.0,
+            1371.0
+          ],
+          [
+            1122.0,
+            1326.0
+          ],
+          [
+            1147.0,
+            1251.0
+          ],
+          [
+            1174.0,
+            1196.0
+          ]
+        ],
+        "elapsed_s_300": {
+          "mean": 338.412,
+          "std": 9.954533082414711
+        },
+        "min_makespan_300": {
+          "mean": 1010.7,
+          "min": 971
+        },
+        "min_oidt_300": {
+          "mean": 1467.3,
+          "min": 1196
+        }
+      },
+      "OMOPSO": {
+        "infeasible_rate": 0.0,
+        "evaluations_per_run": [
+          15000
+        ],
+        "all_fronts_checker_valid": true,
+        "pooled_front_300": [
+          [
+            991.0,
+            2227.0
+          ],
+          [
+            1005.0,
+            2033.0
+          ],
+          [
+            1027.0,
+            2011.0
+          ],
+          [
+            1028.0,
+            1684.0
+          ],
+          [
+            1057.0,
+            1646.0
+          ],
+          [
+            1061.0,
+            1428.0
+          ],
+          [
+            1175.0,
+            1303.0
+          ]
+        ],
+        "elapsed_s_300": {
+          "mean": 335.65200000000004,
+          "std": 7.03564227503233
+        },
+        "min_makespan_300": {
+          "mean": 1013.8,
+          "min": 991
+        },
+        "min_oidt_300": {
+          "mean": 1550.1,
+          "min": 1303
+        }
+      },
+      "SMPSO": {
+        "infeasible_rate": 0.0,
+        "evaluations_per_run": [
+          15000
+        ],
+        "all_fronts_checker_valid": true,
+        "pooled_front_300": [
+          [
+            991.0,
+            2696.0
+          ],
+          [
+            992.0,
+            2034.0
+          ],
+          [
+            999.0,
+            1951.0
+          ],
+          [
+            1002.0,
+            1834.0
+          ],
+          [
+            1007.0,
+            1470.0
+          ],
+          [
+            1029.0,
+            1376.0
+          ],
+          [
+            1045.0,
+            1288.0
+          ]
+        ],
+        "elapsed_s_300": {
+          "mean": 337.666,
+          "std": 9.865979931056007
+        },
+        "min_makespan_300": {
+          "mean": 1014.9,
+          "min": 991
+        },
+        "min_oidt_300": {
+          "mean": 1612.3,
+          "min": 1288
+        }
+      },
+      "SPEA2": {
+        "infeasible_rate": 0.0,
+        "evaluations_per_run": [
+          15000
+        ],
+        "all_fronts_checker_valid": true,
+        "pooled_front_300": [
+          [
+            972.0,
+            2819.0
+          ],
+          [
+            974.0,
+            1965.0
+          ],
+          [
+            985.0,
+            1632.0
+          ],
+          [
+            995.0,
+            1564.0
+          ],
+          [
+            996.0,
+            1403.0
+          ],
+          [
+            1029.0,
+            1381.0
+          ],
+          [
+            1032.0,
+            1360.0
+          ],
+          [
+            1047.0,
+            1300.0
+          ],
+          [
+            1053.0,
+            1231.0
+          ],
+          [
+            1058.0,
+            1135.0
+          ],
+          [
+            1059.0,
+            1128.0
+          ],
+          [
+            1097.0,
+            1095.0
+          ]
+        ],
+        "elapsed_s_300": {
+          "mean": 331.40400000000005,
+          "std": 6.269777951056604
+        },
+        "min_makespan_300": {
+          "mean": 993.8,
+          "min": 972
+        },
+        "min_oidt_300": {
+          "mean": 1334.0,
+          "min": 1095
+        }
+      }
+    }
+  },
+  "meta": {
+    "created": "2026-12-07T20:11:30",
+    "python": "3.12.9",
+    "git_rev": "e223b5d"
+  }
+}

@@ -1,0 +1,165 @@
+g,orig_group,batch,p,product_name,s,stage_name,ST,CT,PT,assigned_k,assigned_l,assigned_resource
+13,13,1,1,Product 13,1,Preparation,0,5,5,,1.0,Employee 1 (l=1)
+13,13,1,1,Product 13,2,Load kneader,5,7,2,,1.0,Employee 1 (l=1)
+13,13,1,1,Product 13,3,Kneading,7,21,14,1.0,,Kneader 1 (k=1)
+10,10,1,1,Product 10,1,Preparation,17,21,4,,1.0,Employee 1 (l=1)
+10,10,1,1,Product 10,2,Kneading,21,37,16,1.0,,Kneader 1 (k=1)
+13,13,1,1,Product 13,4,Kneading disch.,21,23,2,,1.0,Employee 1 (l=1)
+13,13,1,1,Product 13,5,Dividing,23,27,4,,1.0,Employee 1 (l=1)
+13,13,1,1,Product 13,6,Dough rest,27,57,30,,,NONE
+9,9,1,1,Product 9,1,Preparation,33,37,4,,1.0,Employee 1 (l=1)
+9,9,1,1,Product 9,2,Kneading,37,48,11,1.0,,Kneader 1 (k=1)
+10,10,1,1,Product 10,3,Cutting-forming,37,93,56,4.0,,Cutter (k=4)
+15,15,1,1,Product 15,1,Preparation,43,46,3,,1.0,Employee 1 (l=1)
+15,15,1,1,Product 15,2,Load kneader,46,48,2,,1.0,Employee 1 (l=1)
+9,9,1,1,Product 9,3,Dividing,48,60,12,3.0,,Divider (k=3)
+15,15,1,1,Product 15,3,Kneading,48,63,15,1.0,,Kneader 1 (k=1)
+12,12,1,1,Product 12A,1,Defrost,49,129,80,,,NONE
+2,2,1,1,Product 2A,1,Preparation,55,64,9,,2.0,Employee 2 (l=2)
+13,13,1,1,Product 13,7,Load baking,57,58,1,,1.0,Employee 1 (l=1)
+13,13,1,1,Product 13,8,Baking,58,103,45,10.0,,Oven B (k=10)
+9,9,1,1,Product 9,4,Dough rest,60,79,19,,,NONE
+15,15,1,1,Product 15,4,Kneading disch.,63,65,2,,1.0,Employee 1 (l=1)
+2,2,1,1,Product 2A,2,Load kneader,64,66,2,,2.0,Employee 2 (l=2)
+15,15,1,1,Product 15,5,Dividing,65,70,5,,1.0,Employee 1 (l=1)
+2,2,1,1,Product 2A,3,Kneading,66,84,18,1.0,,Kneader 1 (k=1)
+15,15,1,1,Product 15,6,Dough rest,70,90,20,,,NONE
+1,1,1,1,Product 1A,1,Preparation,74,79,5,,1.0,Employee 1 (l=1)
+1,1,1,1,Product 1A,2,Kneading,79,100,21,2.0,,Kneader 2 (k=2)
+9,9,1,1,Product 9,5,Shaping,79,84,5,,1.0,Employee 1 (l=1)
+5,5,1,1,Product 5,1,Preparation,82,93,11,,2.0,Employee 2 (l=2)
+2,2,1,1,Product 2A,4,Kneading disch.,84,86,2,,1.0,Employee 1 (l=1)
+9,9,1,1,Product 9,6,Proofing,84,204,120,,,NONE
+2,2,1,1,Product 2A,5,Dividing,86,95,9,,1.0,Employee 1 (l=1)
+15,15,1,1,Product 15,7,Shaping,90,105,15,5.0,,Shaper (k=5)
+5,5,1,1,Product 5,2,Kneading,93,103,10,1.0,,Kneader 1 (k=1)
+10,10,1,1,Product 10,4,Dough rest,93,117,24,,,NONE
+2,2,1,1,Product 2A,6,Dough rest,95,120,25,,,NONE
+2,2,1,2,Product 2B,1,Dividing,95,105,10,,2.0,Employee 2 (l=2)
+7,7,1,1,Product 7,1,Preparation,98,103,5,,1.0,Employee 1 (l=1)
+1,1,1,1,Product 1A,3,Dividing,100,116,16,3.0,,Divider (k=3)
+5,5,1,1,Product 5,3,Dough rest,103,138,35,,,NONE
+7,7,1,1,Product 7,2,Kneading,103,113,10,1.0,,Kneader 1 (k=1)
+13,13,1,1,Product 13,9,Discharge baking,103,105,2,,1.0,Employee 1 (l=1)
+2,2,1,2,Product 2B,2,Dough rest,105,135,30,,,NONE
+2,2,1,3,Product 2C,1,Dividing,105,120,15,,1.0,Employee 1 (l=1)
+13,13,1,1,Product 13,10,Cooling,105,125,20,,,NONE
+15,15,1,1,Product 15,8,Proofing,105,195,90,,,NONE
+6,6,1,1,Product 6,1,Preparation,108,113,5,,2.0,Employee 2 (l=2)
+6,6,1,1,Product 6,2,Kneading,113,122,9,1.0,,Kneader 1 (k=1)
+7,7,1,1,Product 7,3,Dough rest,113,134,21,,,NONE
+1,1,1,1,Product 1A,4,Proofing,116,221,105,,,NONE
+10,10,1,1,Product 10,5,Shaping,117,129,12,,2.0,Employee 2 (l=2)
+2,2,1,1,Product 2A,7,Load baking,120,123,3,,1.0,Employee 1 (l=1)
+2,2,1,3,Product 2C,2,Dough rest,120,165,45,,,NONE
+6,6,1,1,Product 6,3,Dough rest,122,148,26,,,NONE
+2,2,1,1,Product 2A,8,Baking,123,173,50,10.0,,Oven B (k=10)
+13,13,1,1,Product 13,11,Unmolding,125,129,4,,1.0,Employee 1 (l=1)
+10,10,1,1,Product 10,6,Proofing,129,209,80,,,NONE
+12,12,1,1,Product 12A,2,Load baking,129,132,3,,1.0,Employee 1 (l=1)
+12,12,1,1,Product 12A,3,Baking,132,150,18,7.0,,Oven A1 (k=7)
+12,12,1,2,Product 12B,1,Load baking,132,135,3,,1.0,Employee 1 (l=1)
+7,7,1,1,Product 7,4,Cutting-forming,134,182,48,4.0,,Cutter (k=4)
+2,2,1,2,Product 2B,3,Proofing,135,215,80,,,NONE
+12,12,1,2,Product 12B,2,Baking,135,153,18,7.0,,Oven A1 (k=7)
+12,12,1,3,Product 12C,1,Load baking,135,138,3,,1.0,Employee 1 (l=1)
+5,5,1,1,Product 5,4,Dividing,138,140,2,,1.0,Employee 1 (l=1)
+12,12,1,3,Product 12C,2,Baking,138,156,18,7.0,,Oven A1 (k=7)
+5,5,1,1,Product 5,5,Shaping,140,142,2,5.0,,Shaper (k=5)
+5,5,1,1,Product 5,6,Transfer to Proofing,142,143,1,,,NONE
+5,5,1,1,Product 5,7,Proofing,143,243,100,,,NONE
+4,4,1,1,Product 4,1,Preparation,146,153,7,,1.0,Employee 1 (l=1)
+6,6,1,1,Product 6,4,Dividing,148,158,10,3.0,,Divider (k=3)
+12,12,1,1,Product 12A,4,Unload baking,150,153,3,,2.0,Employee 2 (l=2)
+4,4,1,1,Product 4,2,Kneading,153,171,18,1.0,,Kneader 1 (k=1)
+12,12,1,2,Product 12B,3,Unload baking,153,156,3,,1.0,Employee 1 (l=1)
+1,1,1,2,Product 1A-2,1,Baking,156,212,56,7.0,,Oven A1 (k=7)
+1,1,1,3,Product 1A-3,1,Baking,156,212,56,7.0,,Oven A1 (k=7)
+12,12,1,3,Product 12C,3,Unload baking,156,159,3,,1.0,Employee 1 (l=1)
+6,6,1,1,Product 6,5,Freezing,158,159,1,,,NONE
+2,2,1,3,Product 2C,3,Proofing,165,280,115,,,NONE
+3,3,1,1,Product 3A,1,Preparation,169,173,4,,1.0,Employee 1 (l=1)
+4,4,1,1,Product 4,3,Dividing,171,182,11,3.0,,Divider (k=3)
+2,2,1,1,Product 2A,9,Discharge baking,173,176,3,,1.0,Employee 1 (l=1)
+3,3,1,1,Product 3A,2,Kneading,173,180,7,2.0,,Kneader 2 (k=2)
+16,6,2,1,Product 6,1,Preparation,173,178,5,,2.0,Employee 2 (l=2)
+2,2,1,1,Product 2A,10,Cooling,176,201,25,,,NONE
+16,6,2,1,Product 6,2,Kneading,178,187,9,1.0,,Kneader 1 (k=1)
+3,3,1,1,Product 3A,3,Discharge kneading,180,182,2,,1.0,Employee 1 (l=1)
+3,3,1,1,Product 3A,4,Load dividing,182,200,18,3.0,,Divider (k=3)
+4,4,1,1,Product 4,4,Cutting-forming,182,217,35,4.0,,Cutter (k=4)
+7,7,1,1,Product 7,5,Proofing,182,287,105,,,NONE
+16,6,2,1,Product 6,3,Dough rest,187,213,26,,,NONE
+8,8,1,1,Product 8,1,Preparation,188,194,6,,1.0,Employee 1 (l=1)
+8,8,1,1,Product 8,2,Kneading,194,217,23,1.0,,Kneader 1 (k=1)
+15,15,1,1,Product 15,9,Load baking,195,197,2,,1.0,Employee 1 (l=1)
+15,15,1,1,Product 15,10,Baking,197,235,38,9.0,,Oven A3 (k=9)
+3,3,1,1,Product 3A,5,Dividing,200,213,13,3.0,,Divider (k=3)
+2,2,1,1,Product 2A,11,Unmolding,201,205,4,,2.0,Employee 2 (l=2)
+9,9,1,1,Product 9,7,Load baking,204,207,3,,1.0,Employee 1 (l=1)
+9,9,1,1,Product 9,8,Baking,207,249,42,8.0,,Oven A2 (k=8)
+10,10,1,1,Product 10,7,Load baking,209,214,5,,1.0,Employee 1 (l=1)
+3,3,1,1,Product 3A,6,Dough rest,213,245,32,,,NONE
+16,6,2,1,Product 6,4,Dividing,213,223,10,3.0,,Divider (k=3)
+10,10,1,1,Product 10,8,Baking,214,256,42,7.0,,Oven A1 (k=7)
+2,2,1,2,Product 2B,4,Load baking,215,217,2,,1.0,Employee 1 (l=1)
+2,2,1,2,Product 2B,5,Baking,217,277,60,10.0,,Oven B (k=10)
+4,4,1,1,Product 4,5,Transfer to Proofing,217,218,1,,1.0,Employee 1 (l=1)
+8,8,1,1,Product 8,3,Cutting-forming,217,247,30,4.0,,Cutter (k=4)
+4,4,1,1,Product 4,6,Proofing,218,338,120,,,NONE
+11,11,1,1,Product 11,1,Preparation,218,224,6,,2.0,Employee 2 (l=2)
+1,1,1,1,Product 1A,5,Load baking,221,235,14,,1.0,Employee 1 (l=1)
+16,6,2,1,Product 6,5,Freezing,223,224,1,,,NONE
+11,11,1,1,Product 11,2,Kneading,224,247,23,1.0,,Kneader 1 (k=1)
+1,1,1,1,Product 1A,6,Baking,235,291,56,9.0,,Oven A3 (k=9)
+15,15,1,1,Product 15,11,Discharge baking,235,237,2,,1.0,Employee 1 (l=1)
+15,15,1,1,Product 15,12,Cooling,237,265,28,,,NONE
+5,5,1,1,Product 5,8,Load baking,243,249,6,,,NONE
+3,3,1,1,Product 3A,7,Load baking,245,256,11,,2.0,Employee 2 (l=2)
+8,8,1,1,Product 8,4,Dough rest,247,283,36,,,NONE
+11,11,1,1,Product 11,3,Cutting-forming,247,297,50,4.0,,Cutter (k=4)
+5,5,1,1,Product 5,9,Baking,249,291,42,8.0,,Oven A2 (k=8)
+9,9,1,1,Product 9,9,Unload baking,249,253,4,,1.0,Employee 1 (l=1)
+9,9,1,1,Product 9,10,Cold-storage,253,255,2,,1.0,Employee 1 (l=1)
+3,3,1,1,Product 3A,8,Baking,256,310,54,7.0,,Oven A1 (k=7)
+10,10,1,1,Product 10,9,Unload baking,256,261,5,,1.0,Employee 1 (l=1)
+10,10,1,1,Product 10,10,Cooling,261,341,80,,,NONE
+15,15,1,1,Product 15,13,Unmolding,265,267,2,,1.0,Employee 1 (l=1)
+2,2,1,2,Product 2B,6,Discharge baking,277,279,2,,1.0,Employee 1 (l=1)
+2,2,1,2,Product 2B,7,Cooling,279,315,36,,,NONE
+2,2,1,3,Product 2C,4,Load baking,280,283,3,,1.0,Employee 1 (l=1)
+2,2,1,3,Product 2C,5,Baking,283,341,58,10.0,,Oven B (k=10)
+8,8,1,1,Product 8,5,Load baking,283,293,10,,3.0,Employee 3 (l=3)
+7,7,1,1,Product 7,6,Load baking,287,291,4,,1.0,Employee 1 (l=1)
+1,1,1,1,Product 1A,7,Unload baking,291,308,17,,1.0,Employee 1 (l=1)
+5,5,1,1,Product 5,10,Unload baking,291,294,3,,2.0,Employee 2 (l=2)
+7,7,1,1,Product 7,7,Baking,291,316,25,8.0,,Oven A2 (k=8)
+8,8,1,1,Product 8,6,Baking,293,308,15,9.0,,Oven A3 (k=9)
+5,5,1,1,Product 5,11,Cooling,294,326,32,,,NONE
+11,11,1,1,Product 11,4,Tr. To Cold-storage,297,298,1,,2.0,Employee 2 (l=2)
+1,1,1,1,Product 1A,8,Cooling,308,309,1,,1.0,Employee 1 (l=1)
+8,8,1,1,Product 8,7,Unload baking,308,318,10,,3.0,Employee 3 (l=3)
+2,2,1,2,Product 2B,8,Unmolding,315,322,7,,1.0,Employee 1 (l=1)
+7,7,1,1,Product 7,8,Unload baking,316,319,3,,2.0,Employee 2 (l=2)
+7,7,1,1,Product 7,9,Cooling,319,339,20,,,NONE
+5,5,1,1,Product 5,12,Packaging,326,329,3,,1.0,Employee 1 (l=1)
+14,14,1,1,Product 14,1,Preparation,330,342,12,,3.0,Employee 3 (l=3)
+4,4,1,1,Product 4,7,Load baking,338,341,3,,1.0,Employee 1 (l=1)
+2,2,1,3,Product 2C,6,Discharge baking,341,343,2,,2.0,Employee 2 (l=2)
+4,4,1,1,Product 4,8,Baking,341,411,70,10.0,,Oven B (k=10)
+10,10,1,1,Product 10,11,Packaging,341,346,5,,1.0,Employee 1 (l=1)
+14,14,1,1,Product 14,2,Load kneader,342,344,2,,3.0,Employee 3 (l=3)
+2,2,1,3,Product 2C,7,Cooling,343,373,30,,,NONE
+14,14,1,1,Product 14,3,Kneading,344,354,10,1.0,,Kneader 1 (k=1)
+14,14,1,1,Product 14,4,Kneading disch.,354,356,2,,1.0,Employee 1 (l=1)
+14,14,1,1,Product 14,5,Dividing,356,363,7,,1.0,Employee 1 (l=1)
+14,14,1,1,Product 14,6,Dough rest,363,409,46,,,NONE
+2,2,1,3,Product 2C,8,Unmolding,373,376,3,,1.0,Employee 1 (l=1)
+14,14,1,1,Product 14,7,Load baking,409,411,2,,1.0,Employee 1 (l=1)
+4,4,1,1,Product 4,9,Unload baking,411,413,2,,1.0,Employee 1 (l=1)
+14,14,1,1,Product 14,8,Baking,411,459,48,10.0,,Oven B (k=10)
+4,4,1,1,Product 4,10,Cooling,413,444,31,,,NONE
+4,4,1,1,Product 4,11,Packaging,444,454,10,,1.0,Employee 1 (l=1)
+14,14,1,1,Product 14,9,Discharge baking,459,461,2,,1.0,Employee 1 (l=1)
+14,14,1,1,Product 14,10,Cooling,461,489,28,,,NONE
+14,14,1,1,Product 14,11,Unmolding,489,491,2,,1.0,Employee 1 (l=1)

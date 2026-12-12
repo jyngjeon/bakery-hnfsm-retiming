@@ -1,0 +1,13 @@
+instance,budget,metric,mean_diff_P1_minus_B0,raw_p,wins,losses,ties,direction,holm_p
+BK15,evals,HV,0.17180069930069938,0.005859375,9,1,0,higher,0.01171875
+BK15,evals,min_oidt,-18.9,0.009765625,9,1,0,lower,
+BK15,evals,min_makespan,2.0,0.1796875,2,7,1,lower,
+BK15,time,HV,0.15295745920745926,0.005859375,9,1,0,higher,0.01171875
+BK15,time,min_oidt,-17.5,0.013671875,9,1,0,lower,
+BK15,time,min_makespan,2.0,0.1796875,2,7,1,lower,
+BK50,evals,HV,0.040523623010624454,0.375,8,2,0,higher,0.75
+BK50,evals,min_oidt,-98.9,0.193359375,7,3,0,lower,
+BK50,evals,min_makespan,3.7,0.6953125,4,6,0,lower,
+BK50,time,HV,0.012125071370424113,0.6953125,7,3,0,higher,0.75
+BK50,time,min_oidt,-63.1,0.275390625,7,3,0,lower,
+BK50,time,min_makespan,8.0,0.232421875,3,7,0,lower,

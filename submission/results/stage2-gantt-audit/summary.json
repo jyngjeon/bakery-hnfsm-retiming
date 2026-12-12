@@ -1,0 +1,2144 @@
+{
+  "config": {
+    "experiment": "Gantt chart oven-idle audit & BK50 min-OIDT root-cause analysis",
+    "data_revision": "TODO B2 applied: BK50 Group 31 p=3 Boxing = Manual (2026-12-07)",
+    "nsga2_source": "results/stage2-nsga2/fronts.csv",
+    "decoder": {
+      "oidt": "union",
+      "oven_rule": "first_fit",
+      "cobake": "any",
+      "batch": "expanded"
+    }
+  },
+  "cases": {
+    "table1-example": {
+      "case_id": "table1-example",
+      "title": "Paper Table 1 Example",
+      "json_path": "tests/data/paper-table1-example.json",
+      "schedule_csv": "results/stage2-gantt-audit/schedules/table1-example.csv",
+      "figure_png": "results/stage2-gantt-audit/figures/table1-example.png",
+      "makespan": 244,
+      "oidt_union": 53,
+      "oidt_m2": 53,
+      "total_cobake_overlap": 0,
+      "checker_valid": true,
+      "order": [
+        1
+      ],
+      "compartments": [
+        {
+          "k": 2,
+          "machine_name": "Oven",
+          "machine_category": "Oven",
+          "n_ops": 2,
+          "n_groups": 1,
+          "first_st": 61,
+          "last_ct": 201,
+          "span": 140,
+          "busy_union": 87,
+          "raw_pt": 87,
+          "cobake_overlap": 0,
+          "idle": 53,
+          "m2": 53,
+          "idle_intervals": [
+            [
+              103,
+              156
+            ]
+          ]
+        }
+      ]
+    },
+    "bk15-natural": {
+      "case_id": "bk15-natural",
+      "title": "BK15 Natural Order (1..16)",
+      "json_path": "data/processed/bk15-clean.json",
+      "schedule_csv": "results/stage2-gantt-audit/schedules/bk15-natural.csv",
+      "figure_png": "results/stage2-gantt-audit/figures/bk15-natural.png",
+      "makespan": 519,
+      "oidt_union": 273,
+      "oidt_m2": 187,
+      "total_cobake_overlap": 86,
+      "checker_valid": true,
+      "order": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "compartments": [
+        {
+          "k": 7,
+          "machine_name": "Oven A1",
+          "machine_category": "Stone oven",
+          "n_ops": 6,
+          "n_groups": 4,
+          "first_st": 82,
+          "last_ct": 429,
+          "span": 347,
+          "busy_union": 217,
+          "raw_pt": 273,
+          "cobake_overlap": 56,
+          "idle": 130,
+          "m2": 74,
+          "idle_intervals": [
+            [
+              138,
+              161
+            ],
+            [
+              217,
+              265
+            ],
+            [
+              303,
+              319
+            ],
+            [
+              344,
+              387
+            ]
+          ]
+        },
+        {
+          "k": 8,
+          "machine_name": "Oven A2",
+          "machine_category": "Stone oven",
+          "n_ops": 7,
+          "n_groups": 5,
+          "first_st": 83,
+          "last_ct": 353,
+          "span": 270,
+          "busy_union": 177,
+          "raw_pt": 207,
+          "cobake_overlap": 30,
+          "idle": 93,
+          "m2": 63,
+          "idle_intervals": [
+            [
+              107,
+              116
+            ],
+            [
+              170,
+              172
+            ],
+            [
+              187,
+              209
+            ],
+            [
+              251,
+              311
+            ]
+          ]
+        },
+        {
+          "k": 9,
+          "machine_name": "Oven A3",
+          "machine_category": "Stone oven",
+          "n_ops": 0,
+          "n_groups": 0,
+          "first_st": null,
+          "last_ct": null,
+          "span": 0,
+          "busy_union": 0,
+          "raw_pt": 0,
+          "cobake_overlap": 0,
+          "idle": 0,
+          "m2": 0,
+          "idle_intervals": []
+        },
+        {
+          "k": 10,
+          "machine_name": "Oven B",
+          "machine_category": "Baking chamber",
+          "n_ops": 6,
+          "n_groups": 4,
+          "first_st": 68,
+          "last_ct": 449,
+          "span": 381,
+          "busy_union": 331,
+          "raw_pt": 331,
+          "cobake_overlap": 0,
+          "idle": 50,
+          "m2": 50,
+          "idle_intervals": [
+            [
+              118,
+              162
+            ],
+            [
+              222,
+              228
+            ]
+          ]
+        }
+      ]
+    },
+    "bk15-nsga2-e1": {
+      "case_id": "bk15-nsga2-e1",
+      "title": "BK15 NSGA-II E1 (seed 2)",
+      "json_path": "data/processed/bk15-clean.json",
+      "schedule_csv": "results/stage2-gantt-audit/schedules/bk15-nsga2-e1.csv",
+      "figure_png": "results/stage2-gantt-audit/figures/bk15-nsga2-e1.png",
+      "makespan": 471,
+      "oidt_union": 119,
+      "oidt_m2": 33,
+      "total_cobake_overlap": 86,
+      "checker_valid": true,
+      "order": [
+        13,
+        2,
+        16,
+        9,
+        3,
+        10,
+        4,
+        15,
+        14,
+        5,
+        6,
+        7,
+        12,
+        1,
+        8,
+        11
+      ],
+      "compartments": [
+        {
+          "k": 7,
+          "machine_name": "Oven A1",
+          "machine_category": "Stone oven",
+          "n_ops": 8,
+          "n_groups": 6,
+          "first_st": 115,
+          "last_ct": 379,
+          "span": 264,
+          "busy_union": 202,
+          "raw_pt": 232,
+          "cobake_overlap": 30,
+          "idle": 62,
+          "m2": 32,
+          "idle_intervals": [
+            [
+              139,
+              140
+            ],
+            [
+              194,
+              200
+            ],
+            [
+              242,
+              257
+            ],
+            [
+              299,
+              321
+            ],
+            [
+              336,
+              354
+            ]
+          ]
+        },
+        {
+          "k": 8,
+          "machine_name": "Oven A2",
+          "machine_category": "Stone oven",
+          "n_ops": 2,
+          "n_groups": 2,
+          "first_st": 231,
+          "last_ct": 325,
+          "span": 94,
+          "busy_union": 94,
+          "raw_pt": 94,
+          "cobake_overlap": 0,
+          "idle": 0,
+          "m2": 0,
+          "idle_intervals": []
+        },
+        {
+          "k": 9,
+          "machine_name": "Oven A3",
+          "machine_category": "Stone oven",
+          "n_ops": 3,
+          "n_groups": 2,
+          "first_st": 190,
+          "last_ct": 295,
+          "span": 105,
+          "busy_union": 98,
+          "raw_pt": 154,
+          "cobake_overlap": 56,
+          "idle": 7,
+          "m2": -49,
+          "idle_intervals": [
+            [
+              246,
+              253
+            ]
+          ]
+        },
+        {
+          "k": 10,
+          "machine_name": "Oven B",
+          "machine_category": "Baking chamber",
+          "n_ops": 6,
+          "n_groups": 4,
+          "first_st": 58,
+          "last_ct": 439,
+          "span": 381,
+          "busy_union": 331,
+          "raw_pt": 331,
+          "cobake_overlap": 0,
+          "idle": 50,
+          "m2": 50,
+          "idle_intervals": [
+            [
+              153,
+              197
+            ],
+            [
+              257,
+              263
+            ]
+          ]
+        }
+      ]
+    },
+    "bk15-nsga2-e2": {
+      "case_id": "bk15-nsga2-e2",
+      "title": "BK15 NSGA-II E2 (seed 6)",
+      "json_path": "data/processed/bk15-clean.json",
+      "schedule_csv": "results/stage2-gantt-audit/schedules/bk15-nsga2-e2.csv",
+      "figure_png": "results/stage2-gantt-audit/figures/bk15-nsga2-e2.png",
+      "makespan": 491,
+      "oidt_union": 74,
+      "oidt_m2": -12,
+      "total_cobake_overlap": 86,
+      "checker_valid": true,
+      "order": [
+        13,
+        10,
+        9,
+        15,
+        1,
+        5,
+        2,
+        3,
+        7,
+        4,
+        6,
+        12,
+        14,
+        8,
+        16,
+        11
+      ],
+      "compartments": [
+        {
+          "k": 7,
+          "machine_name": "Oven A1",
+          "machine_category": "Stone oven",
+          "n_ops": 7,
+          "n_groups": 4,
+          "first_st": 132,
+          "last_ct": 310,
+          "span": 178,
+          "busy_union": 176,
+          "raw_pt": 262,
+          "cobake_overlap": 86,
+          "idle": 2,
+          "m2": -84,
+          "idle_intervals": [
+            [
+              212,
+              214
+            ]
+          ]
+        },
+        {
+          "k": 8,
+          "machine_name": "Oven A2",
+          "machine_category": "Stone oven",
+          "n_ops": 3,
+          "n_groups": 3,
+          "first_st": 207,
+          "last_ct": 316,
+          "span": 109,
+          "busy_union": 109,
+          "raw_pt": 109,
+          "cobake_overlap": 0,
+          "idle": 0,
+          "m2": 0,
+          "idle_intervals": []
+        },
+        {
+          "k": 9,
+          "machine_name": "Oven A3",
+          "machine_category": "Stone oven",
+          "n_ops": 3,
+          "n_groups": 3,
+          "first_st": 197,
+          "last_ct": 308,
+          "span": 111,
+          "busy_union": 109,
+          "raw_pt": 109,
+          "cobake_overlap": 0,
+          "idle": 2,
+          "m2": 2,
+          "idle_intervals": [
+            [
+              291,
+              293
+            ]
+          ]
+        },
+        {
+          "k": 10,
+          "machine_name": "Oven B",
+          "machine_category": "Baking chamber",
+          "n_ops": 6,
+          "n_groups": 4,
+          "first_st": 58,
+          "last_ct": 459,
+          "span": 401,
+          "busy_union": 331,
+          "raw_pt": 331,
+          "cobake_overlap": 0,
+          "idle": 70,
+          "m2": 70,
+          "idle_intervals": [
+            [
+              103,
+              123
+            ],
+            [
+              173,
+              217
+            ],
+            [
+              277,
+              283
+            ]
+          ]
+        }
+      ]
+    },
+    "bk50-natural": {
+      "case_id": "bk50-natural",
+      "title": "BK50 Natural Order (1..62)",
+      "json_path": "data/processed/bk50-clean.json",
+      "schedule_csv": "results/stage2-gantt-audit/schedules/bk50-natural.csv",
+      "figure_png": "results/stage2-gantt-audit/figures/bk50-natural.png",
+      "makespan": 1277,
+      "oidt_union": 3646,
+      "oidt_m2": 2607,
+      "total_cobake_overlap": 1039,
+      "checker_valid": true,
+      "order": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ],
+      "compartments": [
+        {
+          "k": 14,
+          "machine_name": "Oven 1",
+          "machine_category": "Oven A",
+          "n_ops": 22,
+          "n_groups": 11,
+          "first_st": 105,
+          "last_ct": 1209,
+          "span": 1104,
+          "busy_union": 524,
+          "raw_pt": 841,
+          "cobake_overlap": 317,
+          "idle": 580,
+          "m2": 263,
+          "idle_intervals": [
+            [
+              185,
+              202
+            ],
+            [
+              217,
+              240
+            ],
+            [
+              307,
+              310
+            ],
+            [
+              337,
+              353
+            ],
+            [
+              405,
+              409
+            ],
+            [
+              453,
+              465
+            ],
+            [
+              535,
+              677
+            ],
+            [
+              707,
+              849
+            ],
+            [
+              892,
+              1093
+            ],
+            [
+              1145,
+              1165
+            ]
+          ]
+        },
+        {
+          "k": 15,
+          "machine_name": "Oven 2",
+          "machine_category": "Oven A",
+          "n_ops": 6,
+          "n_groups": 4,
+          "first_st": 116,
+          "last_ct": 1184,
+          "span": 1068,
+          "busy_union": 215,
+          "raw_pt": 227,
+          "cobake_overlap": 12,
+          "idle": 853,
+          "m2": 841,
+          "idle_intervals": [
+            [
+              144,
+              157
+            ],
+            [
+              172,
+              200
+            ],
+            [
+              255,
+              292
+            ],
+            [
+              357,
+              1132
+            ]
+          ]
+        },
+        {
+          "k": 16,
+          "machine_name": "Oven 3",
+          "machine_category": "Oven A",
+          "n_ops": 2,
+          "n_groups": 2,
+          "first_st": 165,
+          "last_ct": 382,
+          "span": 217,
+          "busy_union": 107,
+          "raw_pt": 107,
+          "cobake_overlap": 0,
+          "idle": 110,
+          "m2": 110,
+          "idle_intervals": [
+            [
+              220,
+              330
+            ]
+          ]
+        },
+        {
+          "k": 17,
+          "machine_name": "Oven 4",
+          "machine_category": "Oven B",
+          "n_ops": 27,
+          "n_groups": 13,
+          "first_st": 125,
+          "last_ct": 1156,
+          "span": 1031,
+          "busy_union": 561,
+          "raw_pt": 1047,
+          "cobake_overlap": 486,
+          "idle": 470,
+          "m2": -16,
+          "idle_intervals": [
+            [
+              151,
+              184
+            ],
+            [
+              219,
+              244
+            ],
+            [
+              304,
+              337
+            ],
+            [
+              377,
+              517
+            ],
+            [
+              572,
+              573
+            ],
+            [
+              637,
+              666
+            ],
+            [
+              714,
+              717
+            ],
+            [
+              778,
+              822
+            ],
+            [
+              856,
+              911
+            ],
+            [
+              946,
+              1022
+            ],
+            [
+              1051,
+              1062
+            ],
+            [
+              1088,
+              1108
+            ]
+          ]
+        },
+        {
+          "k": 18,
+          "machine_name": "Oven 5",
+          "machine_category": "Oven B",
+          "n_ops": 10,
+          "n_groups": 8,
+          "first_st": 186,
+          "last_ct": 1070,
+          "span": 884,
+          "busy_union": 365,
+          "raw_pt": 411,
+          "cobake_overlap": 46,
+          "idle": 519,
+          "m2": 473,
+          "idle_intervals": [
+            [
+              215,
+              279
+            ],
+            [
+              339,
+              355
+            ],
+            [
+              389,
+              495
+            ],
+            [
+              535,
+              641
+            ],
+            [
+              701,
+              769
+            ],
+            [
+              829,
+              900
+            ],
+            [
+              960,
+              1048
+            ]
+          ]
+        },
+        {
+          "k": 19,
+          "machine_name": "Oven 6",
+          "machine_category": "Oven B",
+          "n_ops": 6,
+          "n_groups": 4,
+          "first_st": 199,
+          "last_ct": 923,
+          "span": 724,
+          "busy_union": 140,
+          "raw_pt": 180,
+          "cobake_overlap": 40,
+          "idle": 584,
+          "m2": 544,
+          "idle_intervals": [
+            [
+              239,
+              282
+            ],
+            [
+              322,
+              361
+            ],
+            [
+              387,
+              889
+            ]
+          ]
+        },
+        {
+          "k": 20,
+          "machine_name": "Oven 8",
+          "machine_category": "Oven B",
+          "n_ops": 0,
+          "n_groups": 0,
+          "first_st": null,
+          "last_ct": null,
+          "span": 0,
+          "busy_union": 0,
+          "raw_pt": 0,
+          "cobake_overlap": 0,
+          "idle": 0,
+          "m2": 0,
+          "idle_intervals": []
+        },
+        {
+          "k": 21,
+          "machine_name": "Oven 9",
+          "machine_category": "Oven C",
+          "n_ops": 12,
+          "n_groups": 9,
+          "first_st": 2,
+          "last_ct": 861,
+          "span": 859,
+          "busy_union": 420,
+          "raw_pt": 558,
+          "cobake_overlap": 138,
+          "idle": 439,
+          "m2": 301,
+          "idle_intervals": [
+            [
+              53,
+              105
+            ],
+            [
+              132,
+              154
+            ],
+            [
+              249,
+              312
+            ],
+            [
+              357,
+              393
+            ],
+            [
+              443,
+              455
+            ],
+            [
+              500,
+              647
+            ],
+            [
+              689,
+              796
+            ]
+          ]
+        },
+        {
+          "k": 22,
+          "machine_name": "Oven 10",
+          "machine_category": "Oven C",
+          "n_ops": 3,
+          "n_groups": 3,
+          "first_st": 186,
+          "last_ct": 432,
+          "span": 246,
+          "busy_union": 155,
+          "raw_pt": 155,
+          "cobake_overlap": 0,
+          "idle": 91,
+          "m2": 91,
+          "idle_intervals": [
+            [
+              231,
+              250
+            ],
+            [
+              315,
+              387
+            ]
+          ]
+        }
+      ]
+    },
+    "bk50-nsga2-min-ms": {
+      "case_id": "bk50-nsga2-min-ms",
+      "title": "BK50 NSGA-II Min Makespan (seed 5)",
+      "json_path": "data/processed/bk50-clean.json",
+      "schedule_csv": "results/stage2-gantt-audit/schedules/bk50-nsga2-min-ms.csv",
+      "figure_png": "results/stage2-gantt-audit/figures/bk50-nsga2-min-ms.png",
+      "makespan": 962,
+      "oidt_union": 1411,
+      "oidt_m2": 352,
+      "total_cobake_overlap": 1059,
+      "checker_valid": true,
+      "order": [
+        38,
+        43,
+        55,
+        18,
+        41,
+        22,
+        3,
+        29,
+        60,
+        32,
+        26,
+        62,
+        44,
+        34,
+        48,
+        30,
+        14,
+        59,
+        36,
+        28,
+        17,
+        5,
+        19,
+        31,
+        10,
+        40,
+        52,
+        20,
+        47,
+        8,
+        51,
+        23,
+        16,
+        24,
+        11,
+        15,
+        46,
+        39,
+        49,
+        13,
+        9,
+        21,
+        53,
+        45,
+        2,
+        27,
+        56,
+        57,
+        6,
+        33,
+        1,
+        54,
+        25,
+        37,
+        4,
+        7,
+        35,
+        61,
+        50,
+        58,
+        42,
+        12
+      ],
+      "compartments": [
+        {
+          "k": 14,
+          "machine_name": "Oven 1",
+          "machine_category": "Oven A",
+          "n_ops": 18,
+          "n_groups": 10,
+          "first_st": 218,
+          "last_ct": 931,
+          "span": 713,
+          "busy_union": 470,
+          "raw_pt": 718,
+          "cobake_overlap": 248,
+          "idle": 243,
+          "m2": -5,
+          "idle_intervals": [
+            [
+              262,
+              296
+            ],
+            [
+              348,
+              364
+            ],
+            [
+              434,
+              483
+            ],
+            [
+              538,
+              539
+            ],
+            [
+              594,
+              663
+            ],
+            [
+              690,
+              710
+            ],
+            [
+              738,
+              742
+            ],
+            [
+              785,
+              787
+            ],
+            [
+              839,
+              887
+            ]
+          ]
+        },
+        {
+          "k": 15,
+          "machine_name": "Oven 2",
+          "machine_category": "Oven A",
+          "n_ops": 10,
+          "n_groups": 5,
+          "first_st": 309,
+          "last_ct": 770,
+          "span": 461,
+          "busy_union": 247,
+          "raw_pt": 340,
+          "cobake_overlap": 93,
+          "idle": 214,
+          "m2": 121,
+          "idle_intervals": [
+            [
+              376,
+              527
+            ],
+            [
+              579,
+              584
+            ],
+            [
+              639,
+              669
+            ],
+            [
+              697,
+              719
+            ],
+            [
+              749,
+              755
+            ]
+          ]
+        },
+        {
+          "k": 16,
+          "machine_name": "Oven 3",
+          "machine_category": "Oven A",
+          "n_ops": 2,
+          "n_groups": 2,
+          "first_st": 661,
+          "last_ct": 800,
+          "span": 139,
+          "busy_union": 117,
+          "raw_pt": 117,
+          "cobake_overlap": 0,
+          "idle": 22,
+          "m2": 22,
+          "idle_intervals": [
+            [
+              713,
+              735
+            ]
+          ]
+        },
+        {
+          "k": 17,
+          "machine_name": "Oven 4",
+          "machine_category": "Oven B",
+          "n_ops": 21,
+          "n_groups": 12,
+          "first_st": 99,
+          "last_ct": 945,
+          "span": 846,
+          "busy_union": 548,
+          "raw_pt": 872,
+          "cobake_overlap": 324,
+          "idle": 298,
+          "m2": -26,
+          "idle_intervals": [
+            [
+              179,
+              209
+            ],
+            [
+              273,
+              283
+            ],
+            [
+              318,
+              380
+            ],
+            [
+              414,
+              417
+            ],
+            [
+              477,
+              479
+            ],
+            [
+              519,
+              533
+            ],
+            [
+              593,
+              650
+            ],
+            [
+              690,
+              706
+            ],
+            [
+              740,
+              816
+            ],
+            [
+              856,
+              884
+            ]
+          ]
+        },
+        {
+          "k": 18,
+          "machine_name": "Oven 5",
+          "machine_category": "Oven B",
+          "n_ops": 17,
+          "n_groups": 9,
+          "first_st": 125,
+          "last_ct": 850,
+          "span": 725,
+          "busy_union": 390,
+          "raw_pt": 606,
+          "cobake_overlap": 216,
+          "idle": 335,
+          "m2": 119,
+          "idle_intervals": [
+            [
+              151,
+              160
+            ],
+            [
+              208,
+              248
+            ],
+            [
+              303,
+              350
+            ],
+            [
+              398,
+              405
+            ],
+            [
+              434,
+              466
+            ],
+            [
+              495,
+              513
+            ],
+            [
+              548,
+              577
+            ],
+            [
+              637,
+              790
+            ]
+          ]
+        },
+        {
+          "k": 19,
+          "machine_name": "Oven 6",
+          "machine_category": "Oven B",
+          "n_ops": 5,
+          "n_groups": 3,
+          "first_st": 246,
+          "last_ct": 416,
+          "span": 170,
+          "busy_union": 120,
+          "raw_pt": 160,
+          "cobake_overlap": 40,
+          "idle": 50,
+          "m2": 10,
+          "idle_intervals": [
+            [
+              280,
+              317
+            ],
+            [
+              377,
+              390
+            ]
+          ]
+        },
+        {
+          "k": 20,
+          "machine_name": "Oven 8",
+          "machine_category": "Oven B",
+          "n_ops": 0,
+          "n_groups": 0,
+          "first_st": null,
+          "last_ct": null,
+          "span": 0,
+          "busy_union": 0,
+          "raw_pt": 0,
+          "cobake_overlap": 0,
+          "idle": 0,
+          "m2": 0,
+          "idle_intervals": []
+        },
+        {
+          "k": 21,
+          "machine_name": "Oven 9",
+          "machine_category": "Oven C",
+          "n_ops": 9,
+          "n_groups": 8,
+          "first_st": 24,
+          "last_ct": 633,
+          "span": 609,
+          "busy_union": 385,
+          "raw_pt": 423,
+          "cobake_overlap": 38,
+          "idle": 224,
+          "m2": 186,
+          "idle_intervals": [
+            [
+              75,
+              139
+            ],
+            [
+              166,
+              241
+            ],
+            [
+              306,
+              313
+            ],
+            [
+              358,
+              374
+            ],
+            [
+              419,
+              422
+            ],
+            [
+              464,
+              497
+            ],
+            [
+              542,
+              568
+            ]
+          ]
+        },
+        {
+          "k": 22,
+          "machine_name": "Oven 10",
+          "machine_category": "Oven C",
+          "n_ops": 6,
+          "n_groups": 4,
+          "first_st": 410,
+          "last_ct": 625,
+          "span": 215,
+          "busy_union": 190,
+          "raw_pt": 290,
+          "cobake_overlap": 100,
+          "idle": 25,
+          "m2": -75,
+          "idle_intervals": [
+            [
+              505,
+              530
+            ]
+          ]
+        }
+      ]
+    },
+    "bk50-nsga2-seed1-e2": {
+      "case_id": "bk50-nsga2-seed1-e2",
+      "title": "BK50 NSGA-II Seed 1 Min OIDT = 1594 (R1 protocol)",
+      "json_path": "data/processed/bk50-clean.json",
+      "schedule_csv": "results/stage2-gantt-audit/schedules/bk50-nsga2-seed1-e2.csv",
+      "figure_png": "results/stage2-gantt-audit/figures/bk50-nsga2-seed1-e2.png",
+      "makespan": 1177,
+      "oidt_union": 1594,
+      "oidt_m2": 535,
+      "total_cobake_overlap": 1059,
+      "checker_valid": true,
+      "order": [
+        8,
+        7,
+        55,
+        33,
+        47,
+        30,
+        57,
+        3,
+        27,
+        21,
+        44,
+        9,
+        49,
+        5,
+        56,
+        41,
+        39,
+        29,
+        46,
+        36,
+        45,
+        43,
+        12,
+        28,
+        38,
+        16,
+        13,
+        18,
+        31,
+        58,
+        17,
+        23,
+        10,
+        26,
+        42,
+        32,
+        15,
+        59,
+        25,
+        14,
+        11,
+        1,
+        35,
+        22,
+        62,
+        4,
+        40,
+        61,
+        20,
+        48,
+        51,
+        34,
+        53,
+        37,
+        2,
+        6,
+        24,
+        54,
+        50,
+        52,
+        60,
+        19
+      ],
+      "compartments": [
+        {
+          "k": 14,
+          "machine_name": "Oven 1",
+          "machine_category": "Oven A",
+          "n_ops": 17,
+          "n_groups": 10,
+          "first_st": 167,
+          "last_ct": 904,
+          "span": 737,
+          "busy_union": 490,
+          "raw_pt": 724,
+          "cobake_overlap": 234,
+          "idle": 247,
+          "m2": 13,
+          "idle_intervals": [
+            [
+              211,
+              255
+            ],
+            [
+              307,
+              325
+            ],
+            [
+              377,
+              382
+            ],
+            [
+              425,
+              428
+            ],
+            [
+              443,
+              447
+            ],
+            [
+              517,
+              577
+            ],
+            [
+              642,
+              666
+            ],
+            [
+              718,
+              734
+            ],
+            [
+              801,
+              874
+            ]
+          ]
+        },
+        {
+          "k": 15,
+          "machine_name": "Oven 2",
+          "machine_category": "Oven A",
+          "n_ops": 6,
+          "n_groups": 4,
+          "first_st": 233,
+          "last_ct": 486,
+          "span": 253,
+          "busy_union": 178,
+          "raw_pt": 254,
+          "cobake_overlap": 76,
+          "idle": 75,
+          "m2": -1,
+          "idle_intervals": [
+            [
+              277,
+              280
+            ],
+            [
+              332,
+              344
+            ],
+            [
+              399,
+              459
+            ]
+          ]
+        },
+        {
+          "k": 16,
+          "machine_name": "Oven 3",
+          "machine_category": "Oven A",
+          "n_ops": 7,
+          "n_groups": 3,
+          "first_st": 182,
+          "last_ct": 411,
+          "span": 229,
+          "busy_union": 166,
+          "raw_pt": 197,
+          "cobake_overlap": 31,
+          "idle": 63,
+          "m2": 32,
+          "idle_intervals": [
+            [
+              237,
+              254
+            ],
+            [
+              309,
+              342
+            ],
+            [
+              370,
+              383
+            ]
+          ]
+        },
+        {
+          "k": 17,
+          "machine_name": "Oven 4",
+          "machine_category": "Oven B",
+          "n_ops": 27,
+          "n_groups": 14,
+          "first_st": 125,
+          "last_ct": 1177,
+          "span": 1052,
+          "busy_union": 625,
+          "raw_pt": 1073,
+          "cobake_overlap": 448,
+          "idle": 427,
+          "m2": -21,
+          "idle_intervals": [
+            [
+              151,
+              182
+            ],
+            [
+              217,
+              233
+            ],
+            [
+              294,
+              350
+            ],
+            [
+              384,
+              407
+            ],
+            [
+              462,
+              465
+            ],
+            [
+              505,
+              510
+            ],
+            [
+              544,
+              578
+            ],
+            [
+              618,
+              710
+            ],
+            [
+              758,
+              775
+            ],
+            [
+              835,
+              840
+            ],
+            [
+              880,
+              887
+            ],
+            [
+              935,
+              1067
+            ],
+            [
+              1131,
+              1137
+            ]
+          ]
+        },
+        {
+          "k": 18,
+          "machine_name": "Oven 5",
+          "machine_category": "Oven B",
+          "n_ops": 14,
+          "n_groups": 8,
+          "first_st": 201,
+          "last_ct": 926,
+          "span": 725,
+          "busy_union": 338,
+          "raw_pt": 470,
+          "cobake_overlap": 132,
+          "idle": 387,
+          "m2": 255,
+          "idle_intervals": [
+            [
+              230,
+              243
+            ],
+            [
+              303,
+              322
+            ],
+            [
+              362,
+              403
+            ],
+            [
+              463,
+              612
+            ],
+            [
+              641,
+              698
+            ],
+            [
+              724,
+              795
+            ],
+            [
+              829,
+              866
+            ]
+          ]
+        },
+        {
+          "k": 19,
+          "machine_name": "Oven 6",
+          "machine_category": "Oven B",
+          "n_ops": 1,
+          "n_groups": 1,
+          "first_st": 198,
+          "last_ct": 233,
+          "span": 35,
+          "busy_union": 35,
+          "raw_pt": 35,
+          "cobake_overlap": 0,
+          "idle": 0,
+          "m2": 0,
+          "idle_intervals": []
+        },
+        {
+          "k": 20,
+          "machine_name": "Oven 8",
+          "machine_category": "Oven B",
+          "n_ops": 1,
+          "n_groups": 1,
+          "first_st": 199,
+          "last_ct": 259,
+          "span": 60,
+          "busy_union": 60,
+          "raw_pt": 60,
+          "cobake_overlap": 0,
+          "idle": 0,
+          "m2": 0,
+          "idle_intervals": []
+        },
+        {
+          "k": 21,
+          "machine_name": "Oven 9",
+          "machine_category": "Oven C",
+          "n_ops": 13,
+          "n_groups": 11,
+          "first_st": 14,
+          "last_ct": 934,
+          "span": 920,
+          "busy_union": 525,
+          "raw_pt": 613,
+          "cobake_overlap": 88,
+          "idle": 395,
+          "m2": 307,
+          "idle_intervals": [
+            [
+              65,
+              112
+            ],
+            [
+              139,
+              180
+            ],
+            [
+              225,
+              251
+            ],
+            [
+              296,
+              299
+            ],
+            [
+              364,
+              445
+            ],
+            [
+              487,
+              511
+            ],
+            [
+              556,
+              623
+            ],
+            [
+              688,
+              730
+            ],
+            [
+              775,
+              812
+            ],
+            [
+              857,
+              884
+            ]
+          ]
+        },
+        {
+          "k": 22,
+          "machine_name": "Oven 10",
+          "machine_category": "Oven C",
+          "n_ops": 2,
+          "n_groups": 1,
+          "first_st": 427,
+          "last_ct": 477,
+          "span": 50,
+          "busy_union": 50,
+          "raw_pt": 100,
+          "cobake_overlap": 50,
+          "idle": 0,
+          "m2": -50,
+          "idle_intervals": []
+        }
+      ]
+    },
+    "bk50-nsga2-min-oidt": {
+      "case_id": "bk50-nsga2-min-oidt",
+      "title": "BK50 NSGA-II Min OIDT = 1155 (seed 3)",
+      "json_path": "data/processed/bk50-clean.json",
+      "schedule_csv": "results/stage2-gantt-audit/schedules/bk50-nsga2-min-oidt.csv",
+      "figure_png": "results/stage2-gantt-audit/figures/bk50-nsga2-min-oidt.png",
+      "makespan": 1043,
+      "oidt_union": 1155,
+      "oidt_m2": 104,
+      "total_cobake_overlap": 1051,
+      "checker_valid": true,
+      "order": [
+        17,
+        3,
+        47,
+        28,
+        26,
+        20,
+        29,
+        36,
+        38,
+        52,
+        23,
+        37,
+        54,
+        5,
+        22,
+        51,
+        39,
+        56,
+        32,
+        10,
+        42,
+        24,
+        16,
+        11,
+        18,
+        53,
+        31,
+        61,
+        49,
+        12,
+        35,
+        60,
+        59,
+        19,
+        7,
+        34,
+        2,
+        48,
+        55,
+        21,
+        57,
+        13,
+        58,
+        44,
+        9,
+        15,
+        62,
+        25,
+        43,
+        40,
+        50,
+        27,
+        1,
+        4,
+        41,
+        8,
+        33,
+        45,
+        14,
+        46,
+        30,
+        6
+      ],
+      "compartments": [
+        {
+          "k": 14,
+          "machine_name": "Oven 1",
+          "machine_category": "Oven A",
+          "n_ops": 20,
+          "n_groups": 11,
+          "first_st": 194,
+          "last_ct": 1018,
+          "span": 824,
+          "busy_union": 530,
+          "raw_pt": 743,
+          "cobake_overlap": 213,
+          "idle": 294,
+          "m2": 81,
+          "idle_intervals": [
+            [
+              224,
+              241
+            ],
+            [
+              293,
+              294
+            ],
+            [
+              321,
+              335
+            ],
+            [
+              387,
+              467
+            ],
+            [
+              510,
+              536
+            ],
+            [
+              564,
+              581
+            ],
+            [
+              596,
+              686
+            ],
+            [
+              730,
+              750
+            ],
+            [
+              815,
+              836
+            ],
+            [
+              891,
+              898
+            ],
+            [
+              950,
+              951
+            ]
+          ]
+        },
+        {
+          "k": 15,
+          "machine_name": "Oven 2",
+          "machine_category": "Oven A",
+          "n_ops": 9,
+          "n_groups": 5,
+          "first_st": 424,
+          "last_ct": 751,
+          "span": 327,
+          "busy_union": 249,
+          "raw_pt": 377,
+          "cobake_overlap": 128,
+          "idle": 78,
+          "m2": -50,
+          "idle_intervals": [
+            [
+              494,
+              495
+            ],
+            [
+              523,
+              526
+            ],
+            [
+              581,
+              635
+            ],
+            [
+              687,
+              707
+            ]
+          ]
+        },
+        {
+          "k": 16,
+          "machine_name": "Oven 3",
+          "machine_category": "Oven A",
+          "n_ops": 1,
+          "n_groups": 1,
+          "first_st": 493,
+          "last_ct": 548,
+          "span": 55,
+          "busy_union": 55,
+          "raw_pt": 55,
+          "cobake_overlap": 0,
+          "idle": 0,
+          "m2": 0,
+          "idle_intervals": []
+        },
+        {
+          "k": 17,
+          "machine_name": "Oven 4",
+          "machine_category": "Oven B",
+          "n_ops": 25,
+          "n_groups": 13,
+          "first_st": 116,
+          "last_ct": 987,
+          "span": 871,
+          "busy_union": 559,
+          "raw_pt": 961,
+          "cobake_overlap": 402,
+          "idle": 312,
+          "m2": -90,
+          "idle_intervals": [
+            [
+              156,
+              157
+            ],
+            [
+              186,
+              199
+            ],
+            [
+              254,
+              289
+            ],
+            [
+              349,
+              382
+            ],
+            [
+              446,
+              448
+            ],
+            [
+              474,
+              536
+            ],
+            [
+              570,
+              637
+            ],
+            [
+              663,
+              673
+            ],
+            [
+              707,
+              749
+            ],
+            [
+              784,
+              791
+            ],
+            [
+              851,
+              873
+            ],
+            [
+              908,
+              926
+            ]
+          ]
+        },
+        {
+          "k": 18,
+          "machine_name": "Oven 5",
+          "machine_category": "Oven B",
+          "n_ops": 14,
+          "n_groups": 8,
+          "first_st": 251,
+          "last_ct": 759,
+          "span": 508,
+          "busy_union": 333,
+          "raw_pt": 503,
+          "cobake_overlap": 170,
+          "idle": 175,
+          "m2": 5,
+          "idle_intervals": [
+            [
+              311,
+              330
+            ],
+            [
+              370,
+              374
+            ],
+            [
+              403,
+              434
+            ],
+            [
+              456,
+              515
+            ],
+            [
+              541,
+              567
+            ],
+            [
+              627,
+              650
+            ],
+            [
+              698,
+              711
+            ]
+          ]
+        },
+        {
+          "k": 19,
+          "machine_name": "Oven 6",
+          "machine_category": "Oven B",
+          "n_ops": 2,
+          "n_groups": 2,
+          "first_st": 328,
+          "last_ct": 436,
+          "span": 108,
+          "busy_union": 100,
+          "raw_pt": 100,
+          "cobake_overlap": 0,
+          "idle": 8,
+          "m2": 8,
+          "idle_intervals": [
+            [
+              388,
+              396
+            ]
+          ]
+        },
+        {
+          "k": 20,
+          "machine_name": "Oven 8",
+          "machine_category": "Oven B",
+          "n_ops": 2,
+          "n_groups": 2,
+          "first_st": 316,
+          "last_ct": 424,
+          "span": 108,
+          "busy_union": 74,
+          "raw_pt": 74,
+          "cobake_overlap": 0,
+          "idle": 34,
+          "m2": 34,
+          "idle_intervals": [
+            [
+              350,
+              384
+            ]
+          ]
+        },
+        {
+          "k": 21,
+          "machine_name": "Oven 9",
+          "machine_category": "Oven C",
+          "n_ops": 9,
+          "n_groups": 7,
+          "first_st": 15,
+          "last_ct": 523,
+          "span": 508,
+          "busy_union": 325,
+          "raw_pt": 413,
+          "cobake_overlap": 88,
+          "idle": 183,
+          "m2": 95,
+          "idle_intervals": [
+            [
+              66,
+              118
+            ],
+            [
+              190,
+              191
+            ],
+            [
+              236,
+              265
+            ],
+            [
+              307,
+              344
+            ],
+            [
+              409,
+              473
+            ]
+          ]
+        },
+        {
+          "k": 22,
+          "machine_name": "Oven 10",
+          "machine_category": "Oven C",
+          "n_ops": 6,
+          "n_groups": 5,
+          "first_st": 131,
+          "last_ct": 452,
+          "span": 321,
+          "busy_union": 250,
+          "raw_pt": 300,
+          "cobake_overlap": 50,
+          "idle": 71,
+          "m2": 21,
+          "idle_intervals": [
+            [
+              226,
+              259
+            ],
+            [
+              304,
+              315
+            ],
+            [
+              380,
+              407
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "bk50_min_oidt_analysis": {
+    "paper_e2": {
+      "makespan": 995,
+      "oidt": 1243,
+      "compartments": 10
+    },
+    "repro_seed1_r1_min_oidt": {
+      "makespan": 1177,
+      "oidt_union": 1594,
+      "oidt_m2": 535
+    },
+    "repro_overall_min_oidt": {
+      "seed": 3,
+      "makespan": 1043,
+      "oidt_union": 1155,
+      "oidt_m2": 104,
+      "cobake_overlap": 1051
+    },
+    "seed_distribution_min_oidt_iter300": {
+      "seeds_reaching_below_1243": [
+        3,
+        5,
+        6,
+        8
+      ],
+      "min": 1155,
+      "median": 1289.5,
+      "max": 1594
+    },
+    "compartments_9_vs_10_on_iter300_fronts": {
+      "total_front_orders": 69,
+      "unchanged_when_oven7_inserted_before_oven8": 40,
+      "unchanged_when_oven7_appended_last": 40,
+      "order_min_oidt_9vs10": {
+        "seed": 3,
+        "order": "17 3 47 28 26 20 29 36 38 52 23 37 54 5 22 51 39 56 32 10 42 24 16 11 18 53 31 61 49 12 35 60 59 19 7 34 2 48 55 21 57 13 58 44 9 15 62 25 43 40 50 27 1 4 41 8 33 45 14 46 30 6",
+        "ms_9": 1043,
+        "oidt_9": 1155,
+        "oidt_m2_9": 104,
+        "ms_10_mid": 1043,
+        "oidt_10_mid": 1646,
+        "ms_10_end": 1043,
+        "oidt_10_end": 1646,
+        "changed_mid": true,
+        "changed_end": true
+      },
+      "order_seed1_9vs10": {
+        "seed": 1,
+        "order": "8 7 55 33 47 30 57 3 27 21 44 9 49 5 56 41 39 29 46 36 45 43 12 28 38 16 13 18 31 58 17 23 10 26 42 32 15 59 25 14 11 1 35 22 62 4 40 61 20 48 51 34 53 37 2 6 24 54 50 52 60 19",
+        "ms_9": 1177,
+        "oidt_9": 1594,
+        "oidt_m2_9": 535,
+        "ms_10_mid": 1177,
+        "oidt_10_mid": 1594,
+        "ms_10_end": 1177,
+        "oidt_10_end": 1594,
+        "changed_mid": false,
+        "changed_end": false
+      }
+    },
+    "findings": [
+      "OIDT definition: the min-OIDT order has union OIDT 1155; literal M2 on the same schedule is 104 (1051 min co-bake overlap). Paper E2 (1243) is on the union scale, not raw M2 with unrestricted overlap.",
+      "9 vs 10 compartments on the min-OIDT order: (1043, 1155) -> (1043, 1646) with Oven 7 inserted before Oven 8, (1043, 1646) with Oven 7 appended last.",
+      "9 vs 10 compartments on the seed-1 order: (1177, 1594) -> (1177, 1594) / (1177, 1594). Unchanged on 40 of 69 front orders (insert before Oven 8).",
+      "Seed pool: under the paper's 1-run protocol (seed 1), min OIDT is 1594 (makespan 1177). Over 10 seeds the min is 1155 (seed 3, makespan 1043); seeds below 1243: [3, 5, 6, 8]."
+    ]
+  },
+  "meta": {
+    "created": "2026-12-07T21:46:52",
+    "python": "3.12.9",
+    "git_rev": "e223b5d"
+  }
+}

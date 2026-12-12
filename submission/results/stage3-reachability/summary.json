@@ -1,0 +1,34 @@
+{
+  "config": {
+    "experiment": "Reachability of retimed schedules by the HNFSM decoder",
+    "source": "results/stage3-b0-p1/fronts.csv (P1 variants, last snapshot per run)",
+    "redecode_order": "groups sorted by retimed start time (min ST over the group's operations), stable",
+    "scope": "one sorted-start order per schedule; not all permutations",
+    "decoder": {
+      "oidt": "union",
+      "oven_rule": "first_fit",
+      "cobake": "any"
+    }
+  },
+  "instances": {
+    "BK15": {
+      "front_schedules": 143,
+      "moved": 121,
+      "redecode_same_objectives": 0,
+      "redecode_weakly_dominates_retimed": 0,
+      "moved_group_placed_earlier": 117
+    },
+    "BK50": {
+      "front_schedules": 116,
+      "moved": 116,
+      "redecode_same_objectives": 0,
+      "redecode_weakly_dominates_retimed": 0,
+      "moved_group_placed_earlier": 116
+    }
+  },
+  "meta": {
+    "created": "2026-12-12T22:32:06",
+    "python": "3.12.9",
+    "git_rev": "78caba8"
+  }
+}
